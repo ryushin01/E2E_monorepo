@@ -65,8 +65,9 @@ export function e2eBrand(app: AppName): Plugin {
       }
     },
     transformIndexHtml(html) {
-      const title = textOf(html, /<title>([^<]*)<\/title>/);
-      const description = textOf(html, /<meta name="description" content="([^"]*)"/);
+      const title = textOf(html, /<title>\s*([^<]*?)\s*<\/title>/);
+      // Prettier가 속성을 여러 줄로 나눌 수 있어 공백·줄바꿈을 모두 허용
+      const description = textOf(html, /<meta\s+name="description"\s+content="([^"]*)"/);
       const image = `${origin}${base}og-image.png`;
       const imageAlt = "팬케이크 일러스트와 E2E, 발주에서 정산까지 식당의 하루를 한 줄로";
       const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({

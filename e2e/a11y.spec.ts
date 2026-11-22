@@ -138,6 +138,10 @@ test.describe("로고·파비콘·OG", () => {
       );
       expect(await meta('meta[property="og:url"]')).toBe(`https://ryushin01.github.io${appUrl}`);
       expect(await meta('meta[property="og:title"]')).toMatch(/ · E2E$/);
+      expect(await meta('meta[property="og:description"]')).toBe(
+        await meta('meta[name="description"]'),
+      );
+      expect((await meta('meta[property="og:description"]'))?.length).toBeGreaterThan(10);
       expect(await meta('meta[name="twitter:card"]')).toBe("summary_large_image");
     }
   });

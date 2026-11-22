@@ -46,6 +46,17 @@ describe("브랜드 플러그인", () => {
     expect(json).toContain('"content":"피킹 태블릿 · E2E"');
     expect(json).toContain('"content":"summary_large_image"');
   });
+
+  it("Prettier가 여러 줄로 나눈 <meta name=description>에서도 설명을 읽는다", async () => {
+    const hook = e2eBrand("hub").transformIndexHtml;
+    const handler = typeof hook === "function" ? hook : hook?.handler;
+    if (!handler) throw new Error("transformIndexHtml 없음");
+    const html =
+      '<meta\n      name="description"\n      content="여러 줄 설명"\n    />\n<title>첫 화면 · E2E</title>';
+    const json = JSON.stringify(await Reflect.apply(handler, {}, [html, {}]));
+    expect(json).toContain('"property":"og:description","content":"여러 줄 설명"');
+    expect(json).toContain('"name":"twitter:description","content":"여러 줄 설명"');
+  });
 });
 
 describe("TextField", () => {
