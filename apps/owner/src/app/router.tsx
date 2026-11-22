@@ -21,7 +21,7 @@ const routes = [
 export function createAppRouter(options: { basepath?: string; history?: RouterHistory } = {}) {
   return createRouter({
     routeTree: rootRoute.addChildren(routes),
-    basepath: options.basepath ?? "/owner",
+    basepath: options.basepath ?? import.meta.env.BASE_URL,
     ...(options.history ? { history: options.history } : {}),
   });
 }

@@ -71,7 +71,7 @@ describe("피킹 태블릿", () => {
   });
 
   it("없는 주문", async () => {
-    setup("/orders/NOPE");
+    setup("/order?id=NOPE");
     expect(await screen.findByRole("heading", { name: "주문 없음" })).toBeInTheDocument();
   });
 });

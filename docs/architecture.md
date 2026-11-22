@@ -13,7 +13,7 @@ libs/
   data/      상태 스키마, 리듀서, 데모 시드, 저장소, React 훅, 선택자
   ui/        디자인 토큰, 웹 공통 컴포넌트(Emotion), 글꼴, 로고(brand/logo.svg), 파비콘 플러그인
 e2e/         Playwright(흐름·접근성·오프라인)
-scripts/     사이트 조립(assemble-site.mjs), 로컬 정적 서버(serve-site.mjs)
+scripts/     사이트 조립(assemble-site.mjs: 앱 합치기·화면 경로별 index.html·404.html), GitHub Pages 흉내 로컬 서버(serve-site.mjs)
 ```
 
 라이브러리는 빌드하지 않고 소스(`src/index.ts`)를 그대로 내보내며, 앱의 Vite가 함께 번들합니다. Nx는 각 패키지의 `package.json` 스크립트(`build`, `test`, `typecheck`, `lint:fsd`)를 작업으로 읽고 결과를 캐시합니다(`nx.json`).
@@ -21,6 +21,11 @@ scripts/     사이트 조립(assemble-site.mjs), 로컬 정적 서버(serve-sit
 ## 앱 안의 층(FSD)
 
 `app`(진입점·라우터·레이아웃) → `pages`(화면, 한 화면에서만 쓰는 UI 포함) → `widgets`(두 화면 이상에서 쓰는 큰 조각, 예: 어드민 `OrderTable`) → `shared`(설정·저장소 인스턴스·RN 공용 UI). 여러 앱이 함께 쓰는 엔티티 로직은 `libs`에 둡니다.
+
+## 주소
+
+- 사이트 하위 경로 `VITE_SITE_BASE`(기본 `/E2E_monorepo/`) 아래에 첫 화면, `owner/`, `picking/`, `admin/`이 있습니다. 각 앱의 Vite `base`와 라우터 `basepath`가 이 값에서 나옵니다(`appBase()`).
+- 화면 경로: 점주 `/`·`/stock`·`/orders`, 피킹 `/`·`/order?id=`, 어드민 `/`·`/orders?status=`·`/order?id=`·`/inventory`·`/settlements`. 검색 값은 zod로 검증합니다.
 
 ## 데이터 흐름
 

@@ -4,16 +4,16 @@ import { HtmlValidate } from "html-validate";
 
 /** 공개 데모의 모든 화면(세 화면 축 + 첫 화면) */
 export const PAGES = [
-  { name: "첫 화면", path: "/", heading: /End to\s*End/i },
-  { name: "점주 발주", path: "/owner/", heading: "Order" },
-  { name: "점주 재고", path: "/owner/stock", heading: "Stock" },
-  { name: "점주 주문", path: "/owner/orders", heading: "Orders" },
-  { name: "피킹 대기열", path: "/picking/", heading: "Picking" },
-  { name: "피킹 목록", path: "/picking/orders/PO-1122-006", heading: null },
-  { name: "어드민 흐름", path: "/admin/", heading: "The flow" },
-  { name: "어드민 발주", path: "/admin/orders", heading: "발주" },
-  { name: "어드민 창고", path: "/admin/inventory", heading: "창고 재고" },
-  { name: "어드민 정산", path: "/admin/settlements", heading: "정산" },
+  { name: "첫 화면", path: "", heading: /End to\s*End/i },
+  { name: "점주 발주", path: "owner/", heading: "Order" },
+  { name: "점주 재고", path: "owner/stock", heading: "Stock" },
+  { name: "점주 주문", path: "owner/orders", heading: "Orders" },
+  { name: "피킹 대기열", path: "picking/", heading: "Picking" },
+  { name: "피킹 목록", path: "picking/order?id=__PICKING__", heading: null },
+  { name: "어드민 흐름", path: "admin/", heading: "The flow" },
+  { name: "어드민 발주", path: "admin/orders", heading: "발주" },
+  { name: "어드민 창고", path: "admin/inventory", heading: "창고 재고" },
+  { name: "어드민 정산", path: "admin/settlements", heading: "정산" },
 ] as const;
 
 export async function expectNoAxeViolations(page: Page) {
@@ -55,8 +55,8 @@ export async function expectValidHtml(page: Page) {
 
 /** 데모 PO 번호는 날짜에 따라 바뀌므로 실제 피킹 중 주문 주소를 찾음 */
 export async function resolvePath(page: Page, path: string): Promise<string> {
-  if (!path.includes("PO-1122-006")) return path;
-  await page.goto("/picking/");
+  if (!path.includes("__PICKING__")) return path;
+  await page.goto("picking/");
   const href = await page
     .getByRole("link", { name: /이어서 담기/ })
     .first()

@@ -38,7 +38,7 @@ export function OrderTable({ state, orders, caption, label }: Props) {
             return (
               <tr key={order.id}>
                 <th scope="row">
-                  <Link to="/orders/$orderId" params={{ orderId: order.id }}>
+                  <Link to="/order" search={{ id: order.id }}>
                     {order.id}
                   </Link>
                 </th>

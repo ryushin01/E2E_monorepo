@@ -61,7 +61,7 @@ export function QueuePage() {
   const start = (order: Order) => {
     const result = store.dispatch({ type: "startPicking", orderId: order.id });
     if (!result.ok) return setMessage({ text: result.message, tone: "error" });
-    void navigate({ to: "/orders/$orderId", params: { orderId: order.id } });
+    void navigate({ to: "/order", search: { id: order.id } });
   };
   const ship = (order: Order) => {
     const result = store.dispatch({ type: "ship", orderId: order.id });
@@ -106,11 +106,7 @@ export function QueuePage() {
                 title={storeName(state, order.storeId)}
                 meta={`${meta(order)} · ${summary.doneLines}/${summary.totalLines}줄 담음`}
                 aside={
-                  <Link
-                    to="/orders/$orderId"
-                    params={{ orderId: order.id }}
-                    css={buttonStyle("outline")}
-                  >
+                  <Link to="/order" search={{ id: order.id }} css={buttonStyle("outline")}>
                     이어서 담기<span className="visually-hidden"> · {order.id}</span>
                   </Link>
                 }
@@ -143,11 +139,7 @@ export function QueuePage() {
               title={storeName(state, order.storeId)}
               meta={meta(order)}
               aside={
-                <Link
-                  to="/orders/$orderId"
-                  params={{ orderId: order.id }}
-                  css={buttonStyle("ghost")}
-                >
+                <Link to="/order" search={{ id: order.id }} css={buttonStyle("ghost")}>
                   내역<span className="visually-hidden"> · {order.id}</span>
                 </Link>
               }

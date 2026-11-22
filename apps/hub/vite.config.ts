@@ -1,18 +1,19 @@
-import { e2eFavicon } from "@e2e/ui/vite";
+import { appBase, e2eFavicon, e2eSecurityMeta, siteBase, siteBaseDefine } from "@e2e/ui/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  base: "/",
-  plugins: [react({ jsxImportSource: "@emotion/react" }), e2eFavicon()],
+  base: appBase("hub"),
+  plugins: [react({ jsxImportSource: "@emotion/react" }), e2eFavicon(), e2eSecurityMeta()],
+  define: siteBaseDefine(),
   server: {
     port: 4200,
     strictPort: true,
     // 개발 중에도 세 앱을 같은 출처(localhost:4200)에서 열어 브라우저 저장소를 함께 쓰게 함
     proxy: {
-      "/owner": { target: "http://localhost:4201", ws: true },
-      "/picking": { target: "http://localhost:4202", ws: true },
-      "/admin": { target: "http://localhost:4203", ws: true },
+      [`${siteBase()}owner`]: { target: "http://localhost:4201", ws: true },
+      [`${siteBase()}picking`]: { target: "http://localhost:4202", ws: true },
+      [`${siteBase()}admin`]: { target: "http://localhost:4203", ws: true },
     },
   },
   preview: { port: 4200, strictPort: true },

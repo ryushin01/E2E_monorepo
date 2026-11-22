@@ -21,10 +21,10 @@ import { useState } from "react";
 import { ingredientOf, storeName } from "@e2e/data";
 import { PickLineControl } from "./pick-line-control";
 
-const route = getRouteApi("/orders/$orderId");
+const route = getRouteApi("/order");
 
 export function PickPage() {
-  const { orderId } = route.useParams();
+  const { id: orderId } = route.useSearch();
   const state = useAppState();
   const store = useAppStore();
   const [message, setMessage] = useState<{ text: string; tone: "info" | "error" }>({

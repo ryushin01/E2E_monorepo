@@ -26,10 +26,10 @@ import { getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 
-const route = getRouteApi("/orders/$orderId");
+const route = getRouteApi("/order");
 
 export function OrderDetailPage() {
-  const { orderId } = route.useParams();
+  const { id: orderId } = route.useSearch();
   const state = useAppState();
   const store = useAppStore();
   const [message, setMessage] = useState<{ text: string; tone: "info" | "error" }>({

@@ -1,4 +1,4 @@
-import { e2eFavicon } from "@e2e/ui/vite";
+import { appBase, e2eFavicon, e2eSecurityMeta, siteBaseDefine } from "@e2e/ui/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
@@ -17,13 +17,14 @@ const webExtensions = [
 ];
 
 export default defineConfig({
-  base: "/owner/",
-  plugins: [react(), e2eFavicon()],
+  base: appBase("owner"),
+  plugins: [react(), e2eFavicon(), e2eSecurityMeta()],
   resolve: {
     alias: [{ find: /^react-native$/, replacement: "react-native-web" }],
     extensions: webExtensions,
   },
   define: {
+    ...siteBaseDefine(),
     __DEV__: JSON.stringify(process.env.NODE_ENV !== "production"),
   },
   optimizeDeps: {
