@@ -31,3 +31,11 @@
 - 가로로 넘치는 표는 이름 있는 `role="region"`(`tabIndex=0`)으로 감싸 키보드로 스크롤
 - `prefers-reduced-motion`이면 등장 연출과 전환을 멈춤
 - 자동 검사: ESLint jsx-a11y(웹), axe(Playwright, WCAG 2.2 AA 태그), html-validate. 점주 앱의 RN 컴포넌트는 jsx-a11y 대상이 아니라 axe로 봅니다.
+
+## 로고
+
+- 팬케이크 일러스트: [Pancake with honey and butter vector illustration](https://www.vecteezy.com/vector-art/20560547-pancake-with-honey-and-butter-vector-illustration) — DnD Food Illustrator, [Vecteezy](https://www.vecteezy.com/)(Free License, 저작자 표기 필요). 표기는 README 서드파티 고지와 첫 화면 바닥글에 있습니다(`logoCredit`).
+- 원본 `libs/ui/src/brand/logo-original.jpg`(1920×1920, 갈색 바탕)에서 가장자리와 이어진 바탕색(그림자 포함)만 지우고 가장자리를 부드럽게 해 투명 이미지로 만들었습니다. 어두운 사이트 바탕(`#050608`)에서 주황·크림색 팬케이크가 또렷이 보입니다.
+- 파일: `logo-160/320/640.webp`(웹 `srcset`), `logo-640.png`(네이티브), `favicon.ico`(16·32·48, 투명, 여백 없이 크게), `icon-512.png`·`apple-touch-icon.png`(사이트 바탕 위), `og-image.png`(1200×630, 로고 + E2E + 한 줄 소개, 저장소 글꼴로 렌더링)
+- 다시 만들 때: Pillow로 바탕 지우기(색 거리 약 46 이하, 가장자리에서 이어진 영역) → 크기별 저장, OG는 Playwright로 HTML을 찍어 만듭니다. 같은 이름으로 바꾸면 웹·점주 앱·파비콘·OG가 모두 따라 바뀝니다.
+- 대체 텍스트는 "E2E". 머리글처럼 옆에 "E2E" 글자가 있으면 장식(`alt=""`)으로 둡니다.

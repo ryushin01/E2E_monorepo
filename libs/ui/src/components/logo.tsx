@@ -1,30 +1,27 @@
-import { logoShape } from "../brand";
+import { logoImage, logoSrcSet, logoWidthFor } from "../brand";
 
 interface LogoProps {
   /** 높이(px). 너비는 비율대로 */
   size?: number;
-  /** 넣으면 이름 있는 이미지, 없으면 장식(aria-hidden) */
-  title?: string;
+  /** 옆에 "E2E" 글자가 없으면 true(대체 텍스트 "E2E"), 있으면 장식(alt="") */
+  labelled?: boolean;
   className?: string;
 }
 
-/** 로고 모양은 brand/logo.svg 한 곳에서만 옵니다 */
-export function Logo({ size = 24, title, className }: LogoProps) {
-  const width = Math.round((size * logoShape.width) / logoShape.height);
-  const a11y = title ? { role: "img", "aria-label": title } : { "aria-hidden": true };
+/** 로고 이미지는 brand 폴더 한 곳에서만 옵니다(번들에 들어가 오프라인에서도 보임) */
+export function Logo({ size = 24, labelled = false, className }: LogoProps) {
+  const width = logoWidthFor(size);
+  const fallback = logoImage.sources[1] ?? logoImage.sources[0];
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox={logoShape.viewBox}
+    <img
+      src={fallback?.src}
+      srcSet={logoSrcSet()}
+      sizes={`${width}px`}
       width={width}
       height={size}
+      alt={labelled ? logoImage.alt : ""}
+      decoding="async"
       className={className}
-      focusable="false"
-      {...a11y}
-    >
-      {logoShape.paths.map((d) => (
-        <path key={d} d={d} fill="#fff" />
-      ))}
-    </svg>
+    />
   );
 }

@@ -11,7 +11,7 @@ apps/
 libs/
   domain/    계산 순수 함수, zod 스키마, 기본 카탈로그
   data/      상태 스키마, 리듀서, 데모 시드, 저장소, React 훅, 선택자
-  ui/        디자인 토큰, 웹 공통 컴포넌트(Emotion), 글꼴, 로고(brand/logo.svg), 파비콘 플러그인
+  ui/        디자인 토큰, 웹 공통 컴포넌트(Emotion), 글꼴, 로고·파비콘·OG 이미지(brand/), 브랜드 플러그인
 e2e/         Playwright(흐름·접근성·오프라인)
 scripts/     사이트 조립(assemble-site.mjs: 앱 합치기·화면 경로별 index.html·404.html), GitHub Pages 흉내 로컬 서버(serve-site.mjs)
 ```
@@ -52,5 +52,5 @@ scripts/     사이트 조립(assemble-site.mjs: 앱 합치기·화면 경로별
 ## 점주 앱(React Native)
 
 - 화면은 `react-native`의 `View`·`Text`·`TextInput`·`ScrollView`·`Pressable`로 씁니다. 웹 데모는 Vite 별칭으로 `react-native-web`을 씁니다.
-- 웹에서 HTML 규칙에 어긋나거나 네이티브 모듈을 끌어오는 부분은 플랫폼 파일로 나눕니다: `shared/ui/button.web.tsx`(실제 `<button>`), `shared/ui/brand.web.tsx`(DOM SVG 로고, `lucide-react`).
-- 네이티브 진입점은 `index.native.tsx`(메모리 저장소, 메모리 라우터 기록)입니다. Metro 설정과 기기 빌드는 v1.0.0 범위 밖이며 검증하지 않았습니다. Metro에서 로고(`logo.svg?raw`)를 읽으려면 원문 문자열 변환기가 필요합니다.
+- 웹에서 HTML 규칙에 어긋나거나 네이티브 모듈을 끌어오는 부분은 플랫폼 파일로 나눕니다: `shared/ui/button.web.tsx`(실제 `<button>`), `shared/ui/brand.web.tsx`(DOM `<img srcset>` 로고, `lucide-react`).
+- 네이티브 진입점은 `index.native.tsx`(메모리 저장소, 메모리 라우터 기록)입니다. Metro 설정과 기기 빌드는 v1.0.0 범위 밖이며 검증하지 않았습니다. 네이티브 로고는 `Image`로 `logo-640.png`를 읽습니다(Metro에서는 이미지 가져오기 방식 확인 필요).

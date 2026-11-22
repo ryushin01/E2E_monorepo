@@ -14,6 +14,7 @@ import {
   serifLead,
   usePageTitle,
 } from "@e2e/ui";
+import { logoCredit } from "@e2e/ui/brand";
 import { ArrowRight, Monitor, Smartphone, Tablet } from "lucide-react";
 import { useState } from "react";
 
@@ -163,7 +164,7 @@ export function LandingPage() {
       <main id="main" tabIndex={-1} css={{ outline: "none" }}>
         <section css={intro} aria-labelledby="hub-title">
           <div css={stagger(0)}>
-            <Logo size={56} title="E2E 로고" />
+            <Logo size={104} labelled />
           </div>
           <h1
             id="hub-title"
@@ -308,9 +309,34 @@ export function LandingPage() {
             </dl>
           </section>
 
-          <footer css={[caption, { color: colors.subtle, fontFamily: fonts.display }]}>
-            E2E · 포트폴리오 프로젝트 · 매장·식자재·주문은 모두 가상의 한식 체인 ‘한끼’의
-            데이터입니다
+          <footer
+            css={[
+              caption,
+              {
+                color: colors.subtle,
+                fontFamily: fonts.display,
+                display: "grid",
+                gap: 6,
+                "& a": { color: colors.muted, textUnderlineOffset: 3 },
+                "& a:hover": { color: colors.ink },
+              },
+            ]}
+          >
+            <p>
+              E2E · 포트폴리오 프로젝트 · 매장·식자재·주문은 모두 가상의 한식 체인 ‘한끼’의
+              데이터입니다
+            </p>
+            <p>
+              로고 일러스트:{" "}
+              <a href={logoCredit.url} lang="en">
+                {logoCredit.title}
+              </a>{" "}
+              · <span lang="en">{logoCredit.author}</span> ·{" "}
+              <a href={logoCredit.siteUrl} lang="en">
+                {logoCredit.site}
+              </a>{" "}
+              (무료 라이선스, 저작자 표기)
+            </p>
           </footer>
         </div>
       </main>

@@ -1,10 +1,10 @@
-import { appBase, e2eFavicon, e2eSecurityMeta, siteBaseDefine } from "@e2e/ui/vite";
+import { appBase, e2eBrand, e2eSecurityMeta, siteBaseDefine } from "@e2e/ui/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   base: appBase("admin"),
-  plugins: [react({ jsxImportSource: "@emotion/react" }), e2eFavicon(), e2eSecurityMeta()],
+  plugins: [react({ jsxImportSource: "@emotion/react" }), e2eBrand("admin"), e2eSecurityMeta()],
   define: siteBaseDefine(),
   server: { port: 4203, strictPort: true },
   preview: { port: 4203, strictPort: true },
