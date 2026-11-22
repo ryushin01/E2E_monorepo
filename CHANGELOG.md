@@ -2,6 +2,24 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.0.2 - 2026-11-22
+
+### 변경
+
+- 로고를 흰 쉐브론 SVG에서 버터·꿀 팬케이크 일러스트로 바꿈. 원본(1920×1920 갈색 바탕)에서 바탕을 걷어 낸 투명 WebP(160·320·640, `srcset`)와 PNG를 `libs/ui/src/brand` 한 곳에 두고 웹·점주 앱(RN)·파비콘이 모두 여기서 읽음. 대체 텍스트 "E2E"
+- 파비콘을 `favicon.ico`(16·32·48, 작은 크기에서도 보이게 팬케이크만 크게)로 바꾸고 `icon-512.png`·`apple-touch-icon.png`를 더함
+- 브랜드 플러그인(`e2eBrand`)이 파비콘·아이콘 링크를 넣고, 허브 빌드가 이 파일들을 사이트 루트에 내보냄
+
+### 추가
+
+- 공유 미리보기: OG 이미지(1200×630, 로고 + E2E + 한 줄 소개)와 og·twitter 메타를 네 앱에 넣음(GitHub Pages 하위 경로 기준 절대 주소)
+- 로고 일러스트 출처(Vecteezy, DnD Food Illustrator) 표기를 README 서드파티 고지와 첫 화면 바닥글에 넣음
+- E2E: 파비콘·아이콘·OG 이미지 200, 네 앱의 OG·트위터 메타, 로고 이미지가 실제로 그려지는지와 대체 텍스트
+
+### 제거
+
+- 흰 쉐브론 로고(`logo.svg`)와 SVG 파비콘 생성 코드
+
 ## 1.0.1 - 2026-11-22
 
 ### 변경

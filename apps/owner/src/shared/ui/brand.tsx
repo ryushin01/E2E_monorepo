@@ -1,17 +1,18 @@
-// 네이티브: react-native-svg로 그림. 웹은 brand.web.tsx
-import { logoShape } from "@e2e/ui/brand";
+// 네이티브: React Native Image. 웹 데모는 brand.web.tsx
+import { logoImage, logoWidthFor } from "@e2e/ui/brand";
 import { ClipboardList, Minus, Package, Plus, ShoppingBasket } from "lucide-react-native";
-import Svg, { Path } from "react-native-svg";
+import { Image } from "react-native";
 
-/** 로고 모양은 @e2e/ui의 logo.svg 한 곳에서만 옵니다 */
-export function Logo({ size = 22 }: { size?: number }) {
-  const width = Math.round((size * logoShape.width) / logoShape.height);
+/** 로고 이미지는 @e2e/ui의 brand 폴더 한 곳에서만 옵니다. 옆에 "E2E" 글자가 있으면 장식 */
+export function Logo({ size = 22, labelled = false }: { size?: number; labelled?: boolean }) {
   return (
-    <Svg width={width} height={size} viewBox={logoShape.viewBox} aria-hidden>
-      {logoShape.paths.map((d) => (
-        <Path key={d} d={d} fill="#fff" />
-      ))}
-    </Svg>
+    <Image
+      source={{ uri: logoImage.png, width: logoWidthFor(size), height: size }}
+      style={{ width: logoWidthFor(size), height: size }}
+      accessibilityLabel={labelled ? logoImage.alt : undefined}
+      accessible={labelled}
+      resizeMode="contain"
+    />
   );
 }
 

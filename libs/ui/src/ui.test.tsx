@@ -4,35 +4,47 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { createFaviconSvg, logoShape, parseLogoSvg } from "./brand";
-import logoRaw from "./brand/logo.svg?raw";
+import { logoCredit, logoImage, logoSrcSet, logoWidthFor } from "./brand";
+import { e2eBrand } from "./brand/vite-plugin";
 import { TextField } from "./components/field";
 import { Logo } from "./components/logo";
 import { Shell } from "./components/shell";
 
 describe("로고", () => {
-  it("logo.svg 한 파일에서 모양을 읽고, 원본은 흰색이다", () => {
-    expect(logoRaw).toContain('fill="#fff"');
-    expect(logoShape).toMatchObject({ viewBox: "0 0 1054.37 718", width: 1054.37, height: 718 });
-    expect(logoShape.paths).toHaveLength(1);
+  it("brand 폴더의 이미지(여러 크기)를 쓰고 비율을 지킨다", () => {
+    expect(logoImage.sources.map((source) => source.width)).toEqual([160, 320, 640]);
+    expect(logoSrcSet()).toMatch(/160w, .*320w, .*640w$/);
+    expect(logoWidthFor(100)).toBe(Math.round((100 * 1454) / 1157));
   });
 
-  it("viewBox나 path가 없으면 오류", () => {
-    expect(() => parseLogoSvg("<svg></svg>")).toThrow("viewBox");
-    expect(() => parseLogoSvg('<svg viewBox="0 0 10 10"></svg>')).toThrow("path");
-  });
-
-  it("파비콘은 어두운 바탕 위에 흰 로고", () => {
-    const svg = createFaviconSvg(logoShape, { background: "#050608", foreground: "#fff" });
-    expect(svg).toContain('<rect width="64" height="64" rx="14" fill="#050608"/>');
-    expect(svg).toContain('fill="#fff"');
-  });
-
-  it("이름을 주면 이미지, 아니면 장식", () => {
-    const { rerender } = render(<Logo title="E2E" />);
-    expect(screen.getByRole("img", { name: "E2E" })).toBeInTheDocument();
+  it("옆에 글자가 없으면 대체 텍스트 E2E, 있으면 장식", () => {
+    const { rerender } = render(<Logo labelled size={40} />);
+    const image = screen.getByRole("img", { name: "E2E" });
+    expect(image).toHaveAttribute("height", "40");
+    expect(image).toHaveAttribute("srcset", logoSrcSet());
     rerender(<Logo />);
-    expect(screen.queryByRole("img")).toBeNull();
+    expect(screen.queryByRole("img", { name: "E2E" })).toBeNull();
+  });
+
+  it("출처는 Vecteezy 원본 주소", () => {
+    expect(logoCredit.url).toMatch(/^https:\/\/www\.vecteezy\.com\/vector-art\/20560547-/);
+  });
+});
+
+describe("브랜드 플러그인", () => {
+  it("파비콘·아이콘 링크와 OG·트위터 메타를 사이트 절대 주소로 넣는다", async () => {
+    const plugin = e2eBrand("picking");
+    const hook = plugin.transformIndexHtml;
+    const handler = typeof hook === "function" ? hook : hook?.handler;
+    if (!handler) throw new Error("transformIndexHtml 없음");
+    const html = '<title>피킹 태블릿 · E2E</title><meta name="description" content="설명">';
+    const tags = await Reflect.apply(handler, {}, [html, {}]);
+    const json = JSON.stringify(tags);
+    expect(json).toContain('"href":"/E2E_monorepo/favicon.ico"');
+    expect(json).toContain('"content":"https://ryushin01.github.io/E2E_monorepo/og-image.png"');
+    expect(json).toContain('"content":"https://ryushin01.github.io/E2E_monorepo/picking/"');
+    expect(json).toContain('"content":"피킹 태블릿 · E2E"');
+    expect(json).toContain('"content":"summary_large_image"');
   });
 });
 

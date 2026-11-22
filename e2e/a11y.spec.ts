@@ -112,3 +112,54 @@ test.describe("GitHub Pages처럼 새로 고쳐도 열림", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/End to\s*End/i);
   });
 });
+
+test.describe("로고·파비콘·OG", () => {
+  for (const file of ["favicon.ico", "icon-512.png", "apple-touch-icon.png", "og-image.png"]) {
+    test(`${file}이 사이트 루트에서 200`, async ({ request }) => {
+      const response = await request.get(file);
+      expect(response.status()).toBe(200);
+      expect((await response.body()).length).toBeGreaterThan(1000);
+    });
+  }
+
+  test("네 앱 모두 파비콘 링크와 절대 주소 OG·트위터 메타가 있다", async ({ page }) => {
+    for (const [path, appUrl] of [
+      ["", "/E2E_monorepo/"],
+      ["owner/", "/E2E_monorepo/owner/"],
+      ["picking/", "/E2E_monorepo/picking/"],
+      ["admin/", "/E2E_monorepo/admin/"],
+    ] as const) {
+      await page.goto(path);
+      const meta = (selector: string) => page.locator(selector).getAttribute("content");
+      await expect(page.locator('link[rel="icon"][href$="favicon.ico"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
+      expect(await meta('meta[property="og:image"]')).toBe(
+        "https://ryushin01.github.io/E2E_monorepo/og-image.png",
+      );
+      expect(await meta('meta[property="og:url"]')).toBe(`https://ryushin01.github.io${appUrl}`);
+      expect(await meta('meta[property="og:title"]')).toMatch(/ · E2E$/);
+      expect(await meta('meta[name="twitter:card"]')).toBe("summary_large_image");
+    }
+  });
+
+  test("로고 이미지가 실제로 그려지고 첫 화면에서는 대체 텍스트가 E2E", async ({ page }) => {
+    await page.goto("");
+    const logo = page.getByRole("img", { name: "E2E" });
+    await expect(logo).toBeVisible();
+    await expect
+      .poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    await expect(page.getByRole("link", { name: "Vecteezy", exact: true })).toHaveAttribute(
+      "href",
+      "https://www.vecteezy.com/",
+    );
+    for (const path of ["owner/", "picking/", "admin/"]) {
+      await page.goto(path);
+      const header = page.locator("img").first();
+      await expect(header).toHaveAttribute("alt", "");
+      await expect
+        .poll(() => header.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+  });
+});
