@@ -16,6 +16,10 @@
 - 로고 일러스트 출처(Vecteezy, DnD Food Illustrator) 표기를 README 서드파티 고지와 첫 화면 바닥글에 넣음
 - E2E: 파비콘·아이콘·OG 이미지 200, 네 앱의 OG·트위터 메타, 로고 이미지가 실제로 그려지는지와 대체 텍스트
 
+### 수정
+
+- og·twitter 설명이 비어 있던 문제: Prettier가 여러 줄로 나눈 `<meta name="description">`을 읽지 못했음(+단위·E2E 테스트)
+
 ### 제거
 
 - 흰 쉐브론 로고(`logo.svg`)와 SVG 파비콘 생성 코드
