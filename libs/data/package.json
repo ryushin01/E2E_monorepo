@@ -1,0 +1,28 @@
+{
+  "name": "@e2e/data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "브라우저 저장소 기반 상태·리듀서·데모 시드",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@e2e/domain": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

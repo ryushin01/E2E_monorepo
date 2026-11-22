@@ -1,0 +1,43 @@
+{
+  "name": "@e2e/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "로고·디자인 토큰·웹 공통 컴포넌트(Emotion)",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens": "./src/tokens.ts",
+    "./brand": "./src/brand/index.ts",
+    "./vite": "./src/brand/vite-plugin.ts",
+    "./fonts.css": "./src/fonts.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@e2e/data": "workspace:*",
+    "@e2e/domain": "workspace:*",
+    "@emotion/react": "^11.14.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/pt-serif": "^5.3.0",
+    "lucide-react": "^1.77.0"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

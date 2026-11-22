@@ -1,0 +1,42 @@
+import { e2eFavicon } from "@e2e/ui/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
+
+/** react-native 코드를 react-native-web으로 바꿔 브라우저에서 돌림(점주 앱 웹 데모) */
+const webExtensions = [
+  ".web.tsx",
+  ".web.ts",
+  ".web.mjs",
+  ".web.js",
+  ".tsx",
+  ".ts",
+  ".mjs",
+  ".js",
+  ".jsx",
+  ".json",
+];
+
+export default defineConfig({
+  base: "/owner/",
+  plugins: [react(), e2eFavicon()],
+  resolve: {
+    alias: [{ find: /^react-native$/, replacement: "react-native-web" }],
+    extensions: webExtensions,
+  },
+  define: {
+    __DEV__: JSON.stringify(process.env.NODE_ENV !== "production"),
+  },
+  optimizeDeps: {
+    rolldownOptions: { resolve: { extensions: webExtensions } },
+  },
+  server: { port: 4201, strictPort: true },
+  preview: { port: 4201, strictPort: true },
+  // react-native-web이 커서 경고 기준만 조금 올림(gzip 약 170kB)
+  build: { chunkSizeWarningLimit: 600 },
+  test: {
+    environment: "jsdom",
+    include: ["src/**/*.test.{ts,tsx}"],
+    setupFiles: ["./src/shared/lib/test-setup.ts"],
+    server: { deps: { inline: ["react-native-web", "react-native-svg", "lucide-react-native"] } },
+  },
+});

@@ -1,0 +1,46 @@
+{
+  "name": "e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "식당 식자재 발주 → 창고 피킹 → 출고·납품 → 정산을 잇는 모노레포",
+  "packageManager": "pnpm@12.16.1",
+  "type": "module",
+  "scripts": {
+    "dev": "nx run-many -t dev --parallel=4",
+    "dev:hub": "nx run hub:dev",
+    "dev:owner": "nx run owner:dev",
+    "dev:picking": "nx run picking:dev",
+    "dev:admin": "nx run admin:dev",
+    "build": "nx run-many -t build && node scripts/assemble-site.mjs",
+    "preview": "node scripts/serve-site.mjs",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fsd": "nx run-many -t lint:fsd",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "nx run-many -t typecheck",
+    "test": "nx run-many -t test",
+    "validate:html": "html-validate \"dist/site/**/*.html\"",
+    "e2e": "playwright test",
+    "check": "pnpm lint && pnpm lint:fsd && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm validate:html && pnpm e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.2",
+    "eslint": "^10.15.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "html-validate": "^11.21.1",
+    "nx": "^24.0.6",
+    "prettier": "^3.10.1",
+    "steiger": "^0.10.0",
+    "@feature-sliced/steiger-plugin": "^0.8.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
