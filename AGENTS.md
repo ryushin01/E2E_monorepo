@@ -6,12 +6,12 @@
 
 - E2E(End-to-End): 식당의 일일 식자재 발주 → 창고 피킹 → 출고·납품 → 정산과 유통기한 기준 재고를 하나로 잇는 서비스입니다. 매장·식자재·주문은 모두 가상의 한식 체인 '한끼'의 데이터입니다.
 - 화면 축: 점주 모바일 앱(React Native, `/owner/`) · 피킹 태블릿 앱(`/picking/`) · 유통사 어드민 웹(`/admin/`), 그리고 세 축으로 들어가는 첫 화면(`/`)
-- 운영(공개 데모): `https://e2e-ryushin01.netlify.app/` 예정(네 앱을 한 사이트에 올려 브라우저 저장소를 함께 씀). 2026-11-22 현재 Netlify 계정 사용 한도 초과로 사이트를 만들지 못해 배포 대기 중입니다.
+- 운영(공개 데모): https://ryushin01.github.io/E2E_monorepo/ — GitHub Pages, 네 앱을 한 사이트(`/E2E_monorepo/` 아래)에 올려 브라우저 저장소를 함께 씀. Netlify 설정(`netlify.toml`)은 준비만 되어 있음(2026-11-22 계정 사용 한도로 사이트를 만들지 못함)
 - 백엔드가 없습니다. 데이터는 브라우저 `localStorage`(네이티브는 메모리)에만 둡니다. 백엔드를 새로 만들게 되면 먼저 보고합니다.
 
 ## 2. 기술 스택과 구조
 
-- Nx 24 + pnpm workspaces, Vite 8, React 19, TypeScript 6(strict), TanStack Router(코드 기반 라우트), Emotion(웹), React Native 0.88 + react-native-web(점주 앱), Lucide 아이콘, SVG 로고, zod 4, Netlify, html-validate
+- Nx 24 + pnpm workspaces, Vite 8, React 19, TypeScript 6(strict), TanStack Router(코드 기반 라우트), Emotion(웹), React Native 0.88 + react-native-web(점주 앱), Lucide 아이콘, SVG 로고, zod 4, GitHub Pages(Netlify 설정 준비), html-validate
 - `libs/domain`: 계산 순수 함수(레시피 필요량, FEFO 할당, 발주 계획, 피킹, 납품 검수, 정산·부가세, 상태 전이)와 zod 스키마·카탈로그. 화면 코드 없이 단위 테스트로만 검증합니다.
 - `libs/data`: 전체 상태 스키마, 순수 리듀서(`reduce`), 데모 시드(`createDemoState`, 리듀서로 만듦), 저장소(`createAppStore`·`createBrowserStore`, 다른 탭 변경 반영), React 훅(`@e2e/data/react`), 선택자
 - `libs/ui`: 디자인 토큰(`@e2e/ui/tokens`, RN과 공용), 웹 공통 컴포넌트(Emotion), 글꼴(`@e2e/ui/fonts.css`), 로고(`src/brand/logo.svg` 한 파일이 원본, `@e2e/ui/brand`), 파비콘 Vite 플러그인(`@e2e/ui/vite`)
@@ -22,20 +22,20 @@
 ## 3. 설치·개발 명령
 
 - 패키지 매니저: pnpm(`packageManager` 고정), Node.js 24 이상(`.node-version`)
-- `pnpm install` → `pnpm dev`(네 앱, http://localhost:4200 에서 프록시로 같은 출처) / 하나만: `pnpm dev:owner` 등
-- `pnpm build`: Nx로 네 앱을 빌드하고 `scripts/assemble-site.mjs`가 `dist/site`로 모읍니다. `pnpm preview`: `dist/site`를 http://localhost:4300 에 띄움(보안 헤더 포함)
-- 환경 변수(이름만): `VITE_DEMO`(기본 켜짐, `0`이면 데모 안내 없이 카탈로그만 있는 빈 상태). 비밀 값은 없습니다. `.env` 없이 clone → install → dev/build만으로 시드 데이터로 모든 화면이 동작합니다.
+- `pnpm install` → `pnpm dev`(네 앱, http://localhost:4200/E2E_monorepo/ 에서 프록시로 같은 출처) / 하나만: `pnpm dev:owner` 등
+- `pnpm build`: Nx로 네 앱을 빌드하고 `scripts/assemble-site.mjs`가 `dist/site`로 모읍니다. `pnpm preview`: `dist/site`를 GitHub Pages처럼(하위 경로, SPA 대체 없음, 없는 주소는 404.html) http://localhost:4300/E2E_monorepo/ 에 띄움
+- 환경 변수(이름만): `VITE_SITE_BASE`(기본 `/E2E_monorepo/`, `libs/ui/src/brand/vite-plugin.ts`의 `siteBase()`), `VITE_DEMO`(기본 켜짐, `0`이면 데모 안내 없이 카탈로그만 있는 빈 상태). 비밀 값은 없습니다. `.env` 없이 clone → install → dev/build만으로 시드 데이터로 모든 화면이 동작합니다.
 
 ## 4. 검사·테스트 명령
 
-| 명령                                | 내용                                                                                      |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- |
-| `pnpm lint` / `pnpm lint:fsd`       | ESLint(경고 0, jsx-a11y·react-hooks·`as` 금지) / Steiger(FSD)                             |
-| `pnpm format:check`                 | Prettier                                                                                  |
-| `pnpm typecheck` / `pnpm test`      | 프로젝트마다 `tsc` / Vitest(도메인·데이터 단위, 앱 컴포넌트)                              |
-| `pnpm build` / `pnpm validate:html` | 사이트 빌드 / 빌드한 HTML을 html-validate(`.htmlvalidate.json`)로 검사                    |
-| `pnpm e2e`                          | Playwright(먼저 `pnpm build`): 흐름·axe·렌더링 DOM html-validate·키보드·넘침·CSP·오프라인 |
-| `pnpm check`                        | 위 전부를 차례로                                                                          |
+| 명령                                | 내용                                                                                                        |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `pnpm lint` / `pnpm lint:fsd`       | ESLint(경고 0, jsx-a11y·react-hooks·`as` 금지) / Steiger(FSD)                                               |
+| `pnpm format:check`                 | Prettier                                                                                                    |
+| `pnpm typecheck` / `pnpm test`      | 프로젝트마다 `tsc` / Vitest(도메인·데이터 단위, 앱 컴포넌트)                                                |
+| `pnpm build` / `pnpm validate:html` | 사이트 빌드 / 빌드한 HTML을 html-validate(`.htmlvalidate.json`)로 검사                                      |
+| `pnpm e2e`                          | Playwright(먼저 `pnpm build`): 흐름·axe·렌더링 DOM html-validate·키보드·넘침·CSP·새로 고침 200·404·오프라인 |
+| `pnpm check`                        | 위 전부를 차례로                                                                                            |
 
 - E2E 전에 한 번 `pnpm exec playwright install chromium`
 - 오프라인 E2E(`e2e/offline.spec.ts`, `offline` 프로젝트)는 localhost 밖 요청을 모두 끊고 모든 화면이 내용·글꼴과 함께 뜨는지, 외부 요청이 0건인지 봅니다. 외부 요청을 새로 만들면 짧은 시간 제한 뒤 내장 데이터로 대신하고 `role="status"` 안내를 띄우는 방식을 함께 둡니다(`docs/demo-offline.md`).
@@ -45,7 +45,8 @@
 ## 5. 코드 스타일
 
 - Prettier(`.prettierrc`): 너비 100, 큰따옴표, 세미콜론, trailing comma all
-- TypeScript strict(`noUncheckedIndexedAccess` 포함). `any`·`as` 단언(`as const`만 허용)·`@ts-ignore` 금지. 외부 입력(브라우저 저장소, 주소의 검색 값, 폼)은 zod로 검증합니다(`appStateSchema`, 어드민 `/orders?status=`, 입고 폼).
+- TypeScript strict(`noUncheckedIndexedAccess` 포함). `any`·`as` 단언(`as const`만 허용)·`@ts-ignore` 금지. 외부 입력(브라우저 저장소, 주소의 검색 값, 폼)은 zod로 검증합니다(`appStateSchema`, 어드민 `/orders?status=`, 주문 상세 `/order?id=`, 입고 폼).
+- 정적 호스팅에서 새로 고쳐도 열리도록 화면 경로는 고정 경로만 씁니다(바뀌는 값은 `?id=` 같은 검색 값). 새 화면 경로를 만들면 `scripts/assemble-site.mjs`의 경로 목록에 더합니다(그 경로에 `index.html` 복사본을 만듦).
 - 상태 변경은 모두 `store.dispatch(action)` → 순수 리듀서로 합니다. 규칙 위반은 `DomainError` 메시지로 돌려 화면에 보여 줍니다.
 - 접근성(WCAG 2.2·KWCAG 2.2): 네이티브 요소 먼저, 텍스트 대비 4.5:1(토큰 주석 참고), 초점 `:focus-visible` 외곽선, 조작 크기 44px, 입력칸 레이블과 오류의 `aria-invalid`·`aria-describedby` 연결 및 첫 오류 칸으로 초점, 바뀌는 안내는 `role="status"`, 페이지마다 고유한 `<title>`, 본문 바로가기, 움직임 줄이기 존중
 - 디자인은 The Last Reviews(허락받은 레퍼런스)의 구도·연출을 따릅니다. 토큰과 규칙은 `docs/design.md`.
@@ -61,8 +62,9 @@
 
 ## 7. 배포·릴리스
 
-- Netlify 사이트 `e2e-ryushin01`(GitHub 연결, `main`만 운영 배포, PR 미리보기·브랜치 배포 끔). 설정은 `netlify.toml`(빌드 `pnpm build`, 게시 `dist/site`, 앱별 SPA 리디렉션, CSP 등 보안 헤더). 유료 기능이 필요한 설정은 하지 않고 보고합니다.
-- 배포 뒤 `/`, `/owner/`, `/picking/`, `/admin/`과 하위 경로가 200인지, 화면이 실제로 그려지는지 확인합니다.
+- GitHub Pages: `.github/workflows/pages.yml`이 main 푸시 때 빌드(`VITE_SITE_BASE=/E2E_monorepo/`, `VITE_DEMO=1`) → `validate:html` → `actions/deploy-pages`로 올립니다. 저장소 Pages 설정은 `build_type=workflow`. Pages는 응답 헤더를 정할 수 없어 CSP를 빌드한 HTML의 `<meta http-equiv>`로 넣습니다(`e2eSecurityMeta`, `frame-ancestors`는 meta에서 무시되어 뺌).
+- Netlify(준비만 됨): `netlify.toml`(도메인 루트용 `VITE_SITE_BASE=/`, 앱별 리디렉션, 보안 헤더). 쓰게 되면 GitHub 연결·main만 배포로 사이트 `e2e-ryushin01`을 만듭니다. 유료 기능이 필요한 설정은 하지 않고 보고합니다.
+- 배포 뒤 `/E2E_monorepo/`, `owner/`, `picking/`, `admin/`과 하위 화면(새로 고침 포함)이 200인지, 화면이 실제로 그려지는지 확인합니다.
 - 릴리스: 병합 뒤 태그·GitHub 릴리스 `vX.Y.Z`(대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 해당 절) → `bash ~/Documents/Archive/Backup/backup.sh` → 보관함 `E2E_monorepo v1.0.0 고도화 계획.md`에 진행 기록 → 소개가 바뀌면 프로필 README 표 갱신
 
 ## 8. 보안·주의사항

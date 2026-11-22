@@ -116,8 +116,8 @@ export function DashboardPage() {
                       <RuledRow
                         title={
                           <Link
-                            to="/orders/$orderId"
-                            params={{ orderId: order.id }}
+                            to="/order"
+                            search={{ id: order.id }}
                             css={{
                               textDecoration: "none",
                               display: "inline-flex",

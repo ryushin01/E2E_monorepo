@@ -61,10 +61,9 @@ function DemoBar() {
 export function RootLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const navigate = useNavigate();
-  const current =
-    TABS.find(
-      (tab) => pathname === tab.to || pathname.endsWith(tab.to === "/" ? "/owner/" : tab.to),
-    ) ?? TABS[0];
+  // 새로 고침하면 GitHub Pages가 끝에 /를 붙이므로(…/stock/) 떼고 비교
+  const path = pathname.replace(/\/+$/, "");
+  const current = TABS.find((tab) => tab.to !== "/" && path.endsWith(tab.to)) ?? TABS[0];
 
   useEffect(() => {
     if (Platform.OS === "web") document.title = `${current.title} · 점주 앱 · E2E`;

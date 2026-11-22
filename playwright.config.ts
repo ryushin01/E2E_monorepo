@@ -14,14 +14,15 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    // GitHub Pages와 같은 하위 경로. 테스트의 주소는 모두 이 기준의 상대 경로("owner/" 등)
+    baseURL: `http://localhost:${PORT}/E2E_monorepo/`,
     trace: "retain-on-failure",
     locale: "ko-KR",
     timezoneId: "Asia/Seoul",
   },
   webServer: {
     command: "node scripts/serve-site.mjs",
-    url: `http://localhost:${PORT}`,
+    url: `http://localhost:${PORT}/E2E_monorepo/`,
     reuseExistingServer: !process.env.CI,
     env: { PORT: String(PORT) },
   },

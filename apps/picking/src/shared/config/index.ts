@@ -4,10 +4,13 @@
  */
 export const DEMO = import.meta.env.VITE_DEMO !== "0";
 
-/** 세 화면 축의 주소. 같은 출처에 두어 브라우저 저장소를 함께 씀 */
+/** 사이트 하위 경로(GitHub Pages: /E2E_monorepo/) */
+export const SITE_BASE = import.meta.env.VITE_SITE_BASE;
+
+/** 세 화면 축의 주소. 같은 출처·같은 하위 경로에 두어 브라우저 저장소를 함께 씀 */
 export const ROUTES = {
-  hub: "/",
-  owner: "/owner/",
-  picking: "/picking/",
-  admin: "/admin/",
+  hub: SITE_BASE,
+  owner: `${SITE_BASE}owner/`,
+  picking: `${SITE_BASE}picking/`,
+  admin: `${SITE_BASE}admin/`,
 } as const;

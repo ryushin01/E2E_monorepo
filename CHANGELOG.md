@@ -2,6 +2,20 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.0.1 - 2026-11-22
+
+### 변경
+
+- 배포를 GitHub Pages(https://ryushin01.github.io/E2E_monorepo/)로 옮김. main에 병합되면 `.github/workflows/pages.yml`이 빌드·HTML 검사 뒤 올림. Netlify 설정(`netlify.toml`)은 준비만 해 둠(계정 사용 한도로 사이트를 만들지 못함)
+- 사이트를 하위 경로 `/E2E_monorepo/` 아래에 둠: 앱 base·라우터 basepath·첫 화면 링크·글꼴 경로를 한 설정(`VITE_SITE_BASE`, 기본 `/E2E_monorepo/`)에서 만듦
+- 주문 상세 주소를 `/orders/PO-…`에서 `/order?id=PO-…`로 바꿈(피킹·어드민). 정적 호스팅에서 새로 고쳐도 열리게 하려고, 화면 경로마다 `index.html` 복사본을 만들고 그 밖의 주소는 `404.html`(첫 화면 링크)로 안내
+- 보안 정책(CSP)을 응답 헤더 대신 빌드한 HTML의 `<meta http-equiv>`로 넣음(Pages는 헤더를 정할 수 없음). 개발 서버에는 넣지 않음
+
+### 추가
+
+- E2E: 모든 화면을 바로 열었을 때(새로 고침) 200, 끝에 `/`가 붙은 주소, 없는 주소의 404 안내, CSP `<meta>` 아래 콘솔 오류 0건. 로컬 미리보기 서버가 Pages처럼 하위 경로·301·404.html로 응답
+- 점주 앱 탭이 끝 `/`가 붙은 주소에서도 맞는 탭을 고름
+
 ## 1.0.0 - 2026-11-22
 
 ### 추가

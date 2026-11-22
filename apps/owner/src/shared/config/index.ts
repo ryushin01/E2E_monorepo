@@ -4,5 +4,5 @@
  */
 export const DEMO = import.meta.env.VITE_DEMO !== "0";
 
-/** 웹 데모에서 첫 화면(허브) 주소 */
-export const HUB_URL = "/";
+/** 웹 데모에서 첫 화면(허브) 주소(사이트 하위 경로) */
+export const HUB_URL = import.meta.env.VITE_SITE_BASE;

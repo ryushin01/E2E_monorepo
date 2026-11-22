@@ -23,15 +23,15 @@ describe("첫 화면", () => {
     const nav = screen.getByRole("navigation", { name: "화면 축 둘러보기" });
     expect(within(nav).getByRole("link", { name: "점주로 둘러보기" })).toHaveAttribute(
       "href",
-      "/owner/",
+      "/E2E_monorepo/owner/",
     );
     expect(within(nav).getByRole("link", { name: "피커로 둘러보기" })).toHaveAttribute(
       "href",
-      "/picking/",
+      "/E2E_monorepo/picking/",
     );
     expect(within(nav).getByRole("link", { name: "유통사로 둘러보기" })).toHaveAttribute(
       "href",
-      "/admin/",
+      "/E2E_monorepo/admin/",
     );
     expect(document.title).toBe("발주에서 정산까지 · 첫 화면 · E2E");
 
