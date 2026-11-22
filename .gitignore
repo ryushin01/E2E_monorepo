@@ -1,0 +1,30 @@
+# 의존성
+node_modules/
+
+# 빌드 결과
+dist/
+coverage/
+*.tsbuildinfo
+
+# Nx
+.nx/
+tmp/
+
+# 테스트
+test-results/
+playwright-report/
+blob-report/
+
+# 환경 변수
+.env
+.env.*
+!.env.example
+
+# Netlify
+.netlify/
+
+# 기타
+.DS_Store
+.playwright-mcp/
+.vite/
+*.log
