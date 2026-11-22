@@ -1,0 +1,85 @@
+# E2E_monorepo — 에이전트 작업 안내
+
+이 파일은 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/architecture.md`, `docs/demo-offline.md`, `docs/design.md`, `CHANGELOG.md`에 있습니다.
+
+## 1. 프로젝트 개요
+
+- E2E(End-to-End): 식당의 일일 식자재 발주 → 창고 피킹 → 출고·납품 → 정산과 유통기한 기준 재고를 하나로 잇는 서비스입니다. 매장·식자재·주문은 모두 가상의 한식 체인 '한끼'의 데이터입니다.
+- 화면 축: 점주 모바일 앱(React Native, `/owner/`) · 피킹 태블릿 앱(`/picking/`) · 유통사 어드민 웹(`/admin/`), 그리고 세 축으로 들어가는 첫 화면(`/`)
+- 운영(공개 데모): https://e2e-ryushin01.netlify.app/ (네 앱을 한 사이트에 올려 브라우저 저장소를 함께 씀)
+- 백엔드가 없습니다. 데이터는 브라우저 `localStorage`(네이티브는 메모리)에만 둡니다. 백엔드를 새로 만들게 되면 먼저 보고합니다.
+
+## 2. 기술 스택과 구조
+
+- Nx 24 + pnpm workspaces, Vite 8, React 19, TypeScript 6(strict), TanStack Router(코드 기반 라우트), Emotion(웹), React Native 0.88 + react-native-web(점주 앱), Lucide 아이콘, SVG 로고, zod 4, Netlify, html-validate
+- `libs/domain`: 계산 순수 함수(레시피 필요량, FEFO 할당, 발주 계획, 피킹, 납품 검수, 정산·부가세, 상태 전이)와 zod 스키마·카탈로그. 화면 코드 없이 단위 테스트로만 검증합니다.
+- `libs/data`: 전체 상태 스키마, 순수 리듀서(`reduce`), 데모 시드(`createDemoState`, 리듀서로 만듦), 저장소(`createAppStore`·`createBrowserStore`, 다른 탭 변경 반영), React 훅(`@e2e/data/react`), 선택자
+- `libs/ui`: 디자인 토큰(`@e2e/ui/tokens`, RN과 공용), 웹 공통 컴포넌트(Emotion), 글꼴(`@e2e/ui/fonts.css`), 로고(`src/brand/logo.svg` 한 파일이 원본, `@e2e/ui/brand`), 파비콘 Vite 플러그인(`@e2e/ui/vite`)
+- `apps/hub`(4200) · `apps/owner`(4201, RN) · `apps/picking`(4202) · `apps/admin`(4203). 앱 안은 Feature-Sliced Design(`app → pages → widgets → features → entities → shared`)이고 Steiger(`pnpm lint:fsd`)가 검사합니다. 한 페이지에서만 쓰는 UI는 그 페이지 슬라이스에 둡니다.
+- 점주 앱: 화면은 React Native 컴포넌트로 쓰고, 웹 데모는 Vite에서 `react-native` → `react-native-web` 별칭으로 빌드합니다. 웹에서 HTML이 어긋나는 부분(버튼·탭·로고·아이콘)은 `*.web.tsx` 플랫폼 파일로 나눕니다. 네이티브 진입점은 `apps/owner/index.native.tsx`(Metro 설정·기기 빌드는 아직 없음).
+- 로고를 바꿀 때는 `libs/ui/src/brand/logo.svg`만 바꿉니다(웹·네이티브 로고와 파비콘이 모두 이 파일을 읽음). 로고는 흰색(`#fff`)이고 파비콘은 어두운 바탕 위에 그립니다.
+
+## 3. 설치·개발 명령
+
+- 패키지 매니저: pnpm(`packageManager` 고정), Node.js 24 이상(`.node-version`)
+- `pnpm install` → `pnpm dev`(네 앱, http://localhost:4200 에서 프록시로 같은 출처) / 하나만: `pnpm dev:owner` 등
+- `pnpm build`: Nx로 네 앱을 빌드하고 `scripts/assemble-site.mjs`가 `dist/site`로 모읍니다. `pnpm preview`: `dist/site`를 http://localhost:4300 에 띄움(보안 헤더 포함)
+- 환경 변수(이름만): `VITE_DEMO`(기본 켜짐, `0`이면 데모 안내 없이 카탈로그만 있는 빈 상태). 비밀 값은 없습니다. `.env` 없이 clone → install → dev/build만으로 시드 데이터로 모든 화면이 동작합니다.
+
+## 4. 검사·테스트 명령
+
+| 명령                                | 내용                                                                                      |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| `pnpm lint` / `pnpm lint:fsd`       | ESLint(경고 0, jsx-a11y·react-hooks·`as` 금지) / Steiger(FSD)                             |
+| `pnpm format:check`                 | Prettier                                                                                  |
+| `pnpm typecheck` / `pnpm test`      | 프로젝트마다 `tsc` / Vitest(도메인·데이터 단위, 앱 컴포넌트)                              |
+| `pnpm build` / `pnpm validate:html` | 사이트 빌드 / 빌드한 HTML을 html-validate(`.htmlvalidate.json`)로 검사                    |
+| `pnpm e2e`                          | Playwright(먼저 `pnpm build`): 흐름·axe·렌더링 DOM html-validate·키보드·넘침·CSP·오프라인 |
+| `pnpm check`                        | 위 전부를 차례로                                                                          |
+
+- E2E 전에 한 번 `pnpm exec playwright install chromium`
+- 오프라인 E2E(`e2e/offline.spec.ts`, `offline` 프로젝트)는 localhost 밖 요청을 모두 끊고 모든 화면이 내용·글꼴과 함께 뜨는지, 외부 요청이 0건인지 봅니다. 외부 요청을 새로 만들면 짧은 시간 제한 뒤 내장 데이터로 대신하고 `role="status"` 안내를 띄우는 방식을 함께 둡니다(`docs/demo-offline.md`).
+- CI(`.github/workflows/ci.yml`, push main·pull_request): `check`(lint → lint:fsd → format:check → typecheck → test), `e2e`(build → validate:html → e2e)
+- 테스트 원칙(Testing Library): 사용자가 보는 동작을 검사하고 요소는 역할·이름(`getByRole`)으로 찾습니다. 계산 로직을 바꾸면 `libs/domain` 단위 테스트를 먼저 고칩니다. 버그를 고치면 고치기 전에 실패하는 테스트를 함께 넣습니다.
+
+## 5. 코드 스타일
+
+- Prettier(`.prettierrc`): 너비 100, 큰따옴표, 세미콜론, trailing comma all
+- TypeScript strict(`noUncheckedIndexedAccess` 포함). `any`·`as` 단언(`as const`만 허용)·`@ts-ignore` 금지. 외부 입력(브라우저 저장소, 주소의 검색 값, 폼)은 zod로 검증합니다(`appStateSchema`, 어드민 `/orders?status=`, 입고 폼).
+- 상태 변경은 모두 `store.dispatch(action)` → 순수 리듀서로 합니다. 규칙 위반은 `DomainError` 메시지로 돌려 화면에 보여 줍니다.
+- 접근성(WCAG 2.2·KWCAG 2.2): 네이티브 요소 먼저, 텍스트 대비 4.5:1(토큰 주석 참고), 초점 `:focus-visible` 외곽선, 조작 크기 44px, 입력칸 레이블과 오류의 `aria-invalid`·`aria-describedby` 연결 및 첫 오류 칸으로 초점, 바뀌는 안내는 `role="status"`, 페이지마다 고유한 `<title>`, 본문 바로가기, 움직임 줄이기 존중
+- 디자인은 The Last Reviews(허락받은 레퍼런스)의 구도·연출을 따릅니다. 토큰과 규칙은 `docs/design.md`.
+
+## 6. Git·PR
+
+- GitHub Flow: `main`에 직접 커밋·푸시하지 않고 최신 `main`에서 `feat/…`·`fix/…`·`docs/…`·`chore/…` 등 브랜치를 만들어 PR로 병합합니다. PR은 목적 하나로 작게, 본문에 무엇·왜·검사 결과를 적습니다.
+- 커밋: Conventional Commits `<타입>: <한국어 요약> x.y.z`(버전을 올린 PR만 끝에 버전). squash 병합이 `(#PR)`을 덧붙입니다.
+- 기여자는 ryushin01만 남깁니다. 커밋 작성자는 `ryushin0 <141554987+ryushin01@users.noreply.github.com>`이고, 이 저장소는 백엔드 코드가 없어 `Co-Authored-By` 줄을 넣지 않습니다. Actions가 커밋하면 작성자를 ryushin01로, Dependabot PR은 같은 변경을 ryushin01 커밋으로 다시 만들어 병합합니다.
+- 버전: SemVer. 루트와 모든 앱·패키지의 `package.json` `version`을 같은 값으로 맞춥니다. 문서만 바뀐 PR은 버전을 올리지 않습니다.
+- 변경 기록: Keep a Changelog(`CHANGELOG.md`, `## x.y.z - YYYY-MM-DD` 아래 `### 추가`·`### 변경`·`### 수정`·`### 제거`)
+- 병합은 squash. CI가 통과하면 병합하고 리뷰 봇은 기다리지 않습니다.
+
+## 7. 배포·릴리스
+
+- Netlify 사이트 `e2e-ryushin01`(GitHub 연결, `main`만 운영 배포, PR 미리보기·브랜치 배포 끔). 설정은 `netlify.toml`(빌드 `pnpm build`, 게시 `dist/site`, 앱별 SPA 리디렉션, CSP 등 보안 헤더). 유료 기능이 필요한 설정은 하지 않고 보고합니다.
+- 배포 뒤 `/`, `/owner/`, `/picking/`, `/admin/`과 하위 경로가 200인지, 화면이 실제로 그려지는지 확인합니다.
+- 릴리스: 병합 뒤 태그·GitHub 릴리스 `vX.Y.Z`(대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 해당 절) → `bash ~/Documents/Archive/Backup/backup.sh` → 보관함 `E2E_monorepo v1.0.0 고도화 계획.md`에 진행 기록 → 소개가 바뀌면 프로필 README 표 갱신
+
+## 8. 보안·주의사항
+
+- 비밀 값이 없습니다. `.env*`를 커밋하지 않습니다. 데모에 실제 DB 접속 정보·유료 API 키를 넣지 않습니다.
+- 외부 글꼴·CDN·API를 들이지 않습니다(CSP가 `'self'`만 허용하고, 오프라인 E2E가 실패함). 글꼴은 `@fontsource`(OFL)로 번들에 넣습니다.
+- 레퍼런스 사이트의 글꼴 파일·스톡 사진 같은 제3자 자료는 쓰지 않습니다. 새 자료는 라이선스를 확인하고 README 서드파티 고지에 적습니다.
+- 먼저 묻기: 백엔드·서버리스 함수 추가, 새 런타임 의존성, 배포 설정 변경
+- 절대 금지: `eslint-disable`·`--no-verify`로 검사 우회, `main`에 직접 푸시
+
+## 9. 공통 규칙
+
+규칙은 3계층입니다. 1층 전역(`~/.claude/CLAUDE.md`, OpenCode는 `~/.config/opencode/AGENTS.md`로 같은 파일) → 2층 ryushin01 공통(`~/Documents/GitHub/CLAUDE.md`, Claude Code만 읽음) → 3층 이 파일. 충돌하면 이 파일이 우선합니다. 2층을 읽지 못하는 도구를 위해 핵심을 요약합니다.
+
+- 답변·커밋·PR·문서·주석은 한국어로 씁니다(코드·명령·식별자·고유명사 제외).
+- 허락을 묻지 않고 끝까지 진행한 뒤 결과를 한 번에 보고합니다. 비용·비밀값 생성·디자인 결정·되돌리기 어려운 일·다른 조직 저장소에 공개로 글 올리기는 진행 전에 보고하고 결정을 받습니다.
+- 사용자의 진행 중인 작업을 보호합니다. 커밋하지 않은 변경이나 원격에 없는 브랜치가 있으면 `git worktree add`로 따로 작업하고 끝나면 지웁니다.
+- 기여자는 ryushin01만 남깁니다(6절). "끝났다·통과했다"는 명령 결과나 실제 주소 확인으로만 말합니다.
+- 공개 데모는 플래그로 켜지는 데모 모드에서 시드 데이터로 모든 화면 축을 보여 주고, 데모 모드가 꺼지면 원래 동작이 그대로여야 합니다.
+- 병합 뒤 릴리스·백업·보관함 기록·프로필 README 갱신은 7절을 따릅니다. 다른 세션 공지는 ryushin01 그룹 세션에만 보냅니다.

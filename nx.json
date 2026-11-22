@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "neverConnectToCloud": true,
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "production": [
+      "default",
+      "!{projectRoot}/**/*.test.{ts,tsx}",
+      "!{projectRoot}/vitest.config.ts"
+    ],
+    "sharedGlobals": ["{workspaceRoot}/tsconfig.base.json", "{workspaceRoot}/.node-version"]
+  },
+  "targetDefaults": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["production", "^production", { "env": "VITE_DEMO" }],
+      "outputs": ["{projectRoot}/dist"],
+      "cache": true
+    },
+    "typecheck": { "inputs": ["default", "^production"], "cache": true },
+    "test": { "inputs": ["default", "^production"], "cache": true },
+    "lint:fsd": { "inputs": ["default"], "cache": true }
+  }
+}

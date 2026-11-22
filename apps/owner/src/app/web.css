@@ -1,0 +1,115 @@
+/* 웹 데모: 화면 높이를 채우고 아래 탭 막대를 늘 보이게 함 */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #050608;
+  color-scheme: dark;
+}
+/* 세로로 쌓아 화면 높이를 채우고, 본문(ScrollView)만 스크롤 */
+#root {
+  display: flex;
+  flex-direction: column;
+}
+:focus-visible {
+  outline: 2px solid #f4e04d;
+  outline-offset: 3px;
+}
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 10;
+  padding: 12px 16px;
+  background: #ece6dc;
+  color: #050608;
+  font-family: system-ui, sans-serif;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* 점주 앱 버튼(button.web.tsx). 웹 공용 Button(@e2e/ui)과 같은 모양 */
+.rn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(236, 230, 220, 0.68);
+  border-radius: 0;
+  background: transparent;
+  color: #ece6dc;
+  font-family:
+    "Barlow Condensed", "Arial Narrow", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.3s cubic-bezier(0.2, 0, 0, 1),
+    color 0.3s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+.rn-btn:hover {
+  background: #f4e04d;
+  border-color: #f4e04d;
+  color: #050608;
+}
+.rn-btn--compact {
+  padding: 10px;
+}
+.rn-btn--solid {
+  background: #ece6dc;
+  border-color: #ece6dc;
+  color: #050608;
+}
+.rn-btn--ghost {
+  border-color: transparent;
+  color: #aaa59d;
+}
+.rn-btn--danger {
+  border-color: #ff7a6b;
+  color: #ff7a6b;
+}
+.rn-btn--danger:hover {
+  background: #ff7a6b;
+  border-color: #ff7a6b;
+}
+.rn-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  background: transparent;
+  border: 1px dashed rgba(236, 230, 220, 0.16);
+  color: #aaa59d;
+}
+.rn-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: #aaa59d;
+  font-family:
+    "Barlow Condensed", "Arial Narrow", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.rn-tab[aria-selected="true"] {
+  color: #ece6dc;
+}
+.rn-tab span {
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+.rn-tab[aria-selected="true"] span {
+  border-bottom-color: #f4e04d;
+}
