@@ -75,7 +75,32 @@ export function e2eBrand(app: AppName): Plugin {
         attrs,
         injectTo: "head",
       });
+      const jsonLd: HtmlTagDescriptor[] =
+        app === "hub"
+          ? [
+              {
+                tag: "script",
+                attrs: { type: "application/ld+json" },
+                // 데이터 블록이라 CSP(script-src 'self')에 막히지 않음. </script> 끼어듦 방지로 < 이스케이프
+                children: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "WebSite",
+                  name: "E2E",
+                  url: `${origin}${appBase(app)}`,
+                  description,
+                  inLanguage: "ko",
+                }).replaceAll("<", "\\u003c"),
+                injectTo: "head",
+              },
+            ]
+          : [];
       return [
+        {
+          tag: "link",
+          attrs: { rel: "canonical", href: `${origin}${appBase(app)}` },
+          injectTo: "head",
+        },
+        ...jsonLd,
         {
           tag: "link",
           attrs: { rel: "icon", href: `${base}favicon.ico`, sizes: "48x48" },

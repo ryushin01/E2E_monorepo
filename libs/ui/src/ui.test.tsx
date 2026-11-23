@@ -45,6 +45,31 @@ describe("브랜드 플러그인", () => {
     expect(json).toContain('"content":"https://ryushin01.github.io/E2E_monorepo/picking/"');
     expect(json).toContain('"content":"피킹 태블릿 · E2E"');
     expect(json).toContain('"content":"summary_large_image"');
+    expect(json).toContain(
+      '"rel":"canonical","href":"https://ryushin01.github.io/E2E_monorepo/picking/"',
+    );
+    expect(json).not.toContain("ld+json");
+  });
+
+  it("허브에만 JSON-LD WebSite를 넣는다", async () => {
+    const hook = e2eBrand("hub").transformIndexHtml;
+    const handler = typeof hook === "function" ? hook : hook?.handler;
+    if (!handler) throw new Error("transformIndexHtml 없음");
+    const html = '<title>첫 화면 · E2E</title><meta name="description" content="설명 <b>">';
+    const tags: unknown = await Reflect.apply(handler, {}, [html, {}]);
+    const script = Array.isArray(tags)
+      ? tags.find((tag) => tag?.tag === "script" && tag.attrs?.type === "application/ld+json")
+      : undefined;
+    if (!script) throw new Error("JSON-LD 없음");
+    expect(script.children).not.toContain("<");
+    expect(JSON.parse(script.children)).toEqual({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "E2E",
+      url: "https://ryushin01.github.io/E2E_monorepo/",
+      description: "설명 <b>",
+      inLanguage: "ko",
+    });
   });
 
   it("Prettier가 여러 줄로 나눈 <meta name=description>에서도 설명을 읽는다", async () => {

@@ -1,6 +1,6 @@
 {
   "name": "@e2e/ui",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "로고·디자인 토큰·웹 공통 컴포넌트(Emotion)",
