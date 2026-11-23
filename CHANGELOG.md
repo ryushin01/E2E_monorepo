@@ -2,6 +2,16 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.1.0 - 2026-11-23
+
+### 추가
+
+- 네 앱 `index.html`에 `<link rel="canonical">`(절대 주소, `/E2E_monorepo/` 포함)을 브랜드 플러그인으로 넣음. 고유한 title·description은 기존 값 유지
+- 허브에 JSON-LD `WebSite`(name·url·description·inLanguage `ko`)와, 자바스크립트 없이도 읽히는 시각적으로 숨긴 `<h1>`(앱이 그려지면 React가 대체해 화면의 h1은 기존 "End to End" 하나)
+- 빌드 산출물 생성기 `scripts/generate-seo.mjs`: `pnpm build` 끝에 `dist/site/sitemap.xml`(허브·점주·피킹·어드민 4개 주소, `lastmod`는 빌드 날짜)을 만들고 `og-image.png`가 1200×630 PNG인지 확인. 외부 요청 없음
+- 테스트: `scripts/seo.test.mjs`(sitemap·og-image·index.html 메타·h1, `pnpm test`에 포함), `e2e/seo.spec.ts`(빌드 결과의 sitemap·메타·canonical·h1·JSON-LD), 플러그인 단위 테스트
+- 문서 `docs/seo.md`(sitemap 주소, 하위 경로 사이트라 `robots.txt`는 두지 않는 이유)
+
 ## 1.0.2 - 2026-11-22
 
 ### 변경
