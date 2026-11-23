@@ -164,6 +164,20 @@ export function siteBaseDefine(): Record<string, string> {
 export const CONTENT_SECURITY_POLICY =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
 
+/**
+ * Zero 연결 모드로 빌드할 때만 zero-cache(웹소켓·HTTP) 주소를 connect-src에 더함.
+ * 기본 빌드의 정책은 그대로 `'self'`입니다.
+ */
+function contentSecurityPolicy(): string {
+  if (process.env["VITE_SYNC"] !== "zero") return CONTENT_SECURITY_POLICY;
+  const server = new URL(process.env["VITE_ZERO_SERVER"] ?? "http://localhost:4848");
+  const ws = server.protocol === "https:" ? "wss:" : "ws:";
+  return CONTENT_SECURITY_POLICY.replace(
+    "connect-src 'self'",
+    `connect-src 'self' ${server.origin} ${ws}//${server.host}`,
+  );
+}
+
 export function e2eSecurityMeta(): Plugin {
   return {
     name: "e2e-security-meta",
@@ -172,7 +186,7 @@ export function e2eSecurityMeta(): Plugin {
       return [
         {
           tag: "meta",
-          attrs: { "http-equiv": "Content-Security-Policy", content: CONTENT_SECURITY_POLICY },
+          attrs: { "http-equiv": "Content-Security-Policy", content: contentSecurityPolicy() },
           injectTo: "head-prepend",
         },
         {

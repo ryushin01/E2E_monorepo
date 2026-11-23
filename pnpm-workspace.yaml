@@ -4,3 +4,6 @@ packages:
 allowBuilds:
   esbuild: true
   nx: true
+  # Zero 클라이언트·서버 어댑터만 쓰고 zero-cache는 Docker로 돌리므로 네이티브 빌드는 하지 않음
+  "@rocicorp/zero-sqlite3": false
+  protobufjs: false

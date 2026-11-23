@@ -1,0 +1,29 @@
+{
+  "name": "@e2e/sync-zero",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero(Rocicorp) 연결 모드: 스키마·mutator·저장소 어댑터. 앱은 동적 import로만 불러옴",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./server": "./src/server.ts"
+  },
+  "scripts": {
+    "api": "tsx src/server.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@e2e/data": "workspace:*",
+    "@e2e/domain": "workspace:*",
+    "@rocicorp/zero": "1.12.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

@@ -2,6 +2,20 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.2.0 - 2026-11-23
+
+### 추가
+
+- Zero(Rocicorp) 연결 모드(선택, 로컬 Docker 필요): `VITE_SYNC=zero`로 빌드·실행하면 발주(주문)가 다른 기기·브라우저 컨텍스트로 실시간 동기화됨. 1단계는 발주 한 가지(점주 발주 → 피킹 태블릿 대기열)까지
+- `libs/sync-zero`: Zero 스키마(`orders`)·mutator(`orders.put`)·질의·저장소 어댑터·질의/변경 API 서버. 앱은 동적 import로만 불러와 기본 번들에 Zero 코드가 들어가지 않음
+- `libs/data`: `createSwitchableStore`·`bindSyncStatus`. 서버에 3초 안에 닿지 않으면 기본 모드로 남고 `role="status"`로 안내(기본 모드에서는 화면·DOM 변화 없음)
+- `docker-compose.zero.yml`(Postgres 18 논리 복제 + zero-cache 1.12.0, 데모 전용 접속 정보), `pnpm sync:up`·`sync:down`·`sync:api`·`sync:verify`(두 컨텍스트 동기화 검증, CI 제외)
+- 문서 `docs/sync-zero.md`
+
+### 변경
+
+- 세 앱의 저장소를 `createSwitchableStore`로 감쌈(동작 동일, 앱별 JS +약 0.9 kB). Nx 빌드 캐시 입력에 `VITE_SYNC`·`VITE_ZERO_SERVER` 추가. Zero 모드 빌드일 때만 CSP `connect-src`에 zero-cache 주소를 더함
+
 ## 1.1.0 - 2026-11-23
 
 ### 추가

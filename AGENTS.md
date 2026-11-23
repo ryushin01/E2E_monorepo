@@ -7,7 +7,7 @@
 - E2E(End-to-End): 식당의 일일 식자재 발주 → 창고 피킹 → 출고·납품 → 정산과 유통기한 기준 재고를 하나로 잇는 서비스입니다. 매장·식자재·주문은 모두 가상의 한식 체인 '한끼'의 데이터입니다.
 - 화면 축: 점주 모바일 앱(React Native, `/owner/`) · 피킹 태블릿 앱(`/picking/`) · 유통사 어드민 웹(`/admin/`), 그리고 세 축으로 들어가는 첫 화면(`/`)
 - 운영(공개 데모): https://ryushin01.github.io/E2E_monorepo/ — GitHub Pages, 네 앱을 한 사이트(`/E2E_monorepo/` 아래)에 올려 브라우저 저장소를 함께 씀. Netlify 설정(`netlify.toml`)은 준비만 되어 있음(2026-11-22 계정 사용 한도로 사이트를 만들지 못함)
-- 백엔드가 없습니다. 데이터는 브라우저 `localStorage`(네이티브는 메모리)에만 둡니다. 백엔드를 새로 만들게 되면 먼저 보고합니다.
+- 기본 모드는 백엔드가 없습니다(선택 모드: 로컬 Docker의 Zero 연결, `docs/sync-zero.md`). 데이터는 브라우저 `localStorage`(네이티브는 메모리)에만 둡니다. 백엔드를 새로 만들게 되면 먼저 보고합니다.
 
 ## 2. 기술 스택과 구조
 
@@ -24,7 +24,7 @@
 - 패키지 매니저: pnpm(`packageManager` 고정), Node.js 24 이상(`.node-version`)
 - `pnpm install` → `pnpm dev`(네 앱, http://localhost:4200/E2E_monorepo/ 에서 프록시로 같은 출처) / 하나만: `pnpm dev:owner` 등
 - `pnpm build`: Nx로 네 앱을 빌드하고 `scripts/assemble-site.mjs`가 `dist/site`로 모읍니다. `pnpm preview`: `dist/site`를 GitHub Pages처럼(하위 경로, SPA 대체 없음, 없는 주소는 404.html) http://localhost:4300/E2E_monorepo/ 에 띄움
-- 환경 변수(이름만): `VITE_SITE_BASE`(기본 `/E2E_monorepo/`, `libs/ui/src/brand/vite-plugin.ts`의 `siteBase()`), `VITE_SITE_ORIGIN`(OG 절대 주소의 출처, 기본 `https://ryushin01.github.io`), `VITE_DEMO`(기본 켜짐, `0`이면 데모 안내 없이 카탈로그만 있는 빈 상태). 비밀 값은 없습니다. `.env` 없이 clone → install → dev/build만으로 시드 데이터로 모든 화면이 동작합니다.
+- 환경 변수(이름만): `VITE_SITE_BASE`(기본 `/E2E_monorepo/`, `libs/ui/src/brand/vite-plugin.ts`의 `siteBase()`), `VITE_SITE_ORIGIN`(OG 절대 주소의 출처, 기본 `https://ryushin01.github.io`), `VITE_SYNC=zero`·`VITE_ZERO_SERVER`(Zero 연결 모드, 기본 꺼짐, 켜면 Docker 필요, 꺼져 있으면 번들에 Zero 코드 없음), `VITE_DEMO`(기본 켜짐, `0`이면 데모 안내 없이 카탈로그만 있는 빈 상태). 비밀 값은 없습니다. `.env` 없이 clone → install → dev/build만으로 시드 데이터로 모든 화면이 동작합니다.
 
 ## 4. 검사·테스트 명령
 
@@ -37,6 +37,7 @@
 | `pnpm e2e`                          | Playwright(먼저 `pnpm build`): 흐름·axe·렌더링 DOM html-validate·키보드·넘침·CSP·새로 고침 200·404·오프라인 |
 | `pnpm check`                        | 위 전부를 차례로                                                                                            |
 
+- Zero 모드 로컬 검증(CI 제외): `pnpm sync:up` → `pnpm sync:api` → `pnpm sync:verify`
 - E2E 전에 한 번 `pnpm exec playwright install chromium`
 - 오프라인 E2E(`e2e/offline.spec.ts`, `offline` 프로젝트)는 localhost 밖 요청을 모두 끊고 모든 화면이 내용·글꼴과 함께 뜨는지, 외부 요청이 0건인지 봅니다. 외부 요청을 새로 만들면 짧은 시간 제한 뒤 내장 데이터로 대신하고 `role="status"` 안내를 띄우는 방식을 함께 둡니다(`docs/demo-offline.md`).
 - CI(`.github/workflows/ci.yml`, push main·pull_request): `check`(lint → lint:fsd → format:check → typecheck → test), `e2e`(build → validate:html → e2e)

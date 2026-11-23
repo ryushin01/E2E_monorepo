@@ -1,6 +1,6 @@
 {
   "name": "e2e",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "식당 식자재 발주 → 창고 피킹 → 출고·납품 → 정산을 잇는 모노레포",
   "packageManager": "pnpm@12.16.1",
@@ -19,6 +19,10 @@
     "format:check": "prettier --check .",
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test && node --test scripts/seo.test.mjs",
+    "sync:up": "docker compose -f docker-compose.zero.yml up -d",
+    "sync:down": "docker compose -f docker-compose.zero.yml down -v",
+    "sync:api": "pnpm --filter @e2e/sync-zero api",
+    "sync:verify": "node scripts/verify-sync.mjs",
     "validate:html": "html-validate \"dist/site/**/*.html\"",
     "e2e": "playwright test",
     "check": "pnpm lint && pnpm lint:fsd && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm validate:html && pnpm e2e"

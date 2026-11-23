@@ -1,0 +1,51 @@
+# Zero 연결 모드를 로컬에서만 켜는 구성(Postgres 논리 복제 + zero-cache).
+# 아래 접속 정보(e2e / e2e-demo)는 이 로컬 컨테이너 전용 데모 값이며 운영 비밀값이 아닙니다.
+# 켜기: pnpm sync:up  → pnpm sync:api(다른 터미널) → VITE_SYNC=zero pnpm dev
+services:
+  postgres:
+    image: postgres:18
+    command: ["postgres", "-c", "wal_level=logical"]
+    environment:
+      POSTGRES_USER: e2e
+      POSTGRES_PASSWORD: e2e-demo
+      POSTGRES_DB: e2e_zero
+    ports:
+      - "5433:5432"
+    configs:
+      - source: init_sql
+        target: /docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U e2e -d e2e_zero"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  zero-cache:
+    image: rocicorp/zero:1.12.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "4848:4848"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      ZERO_UPSTREAM_DB: postgres://e2e:e2e-demo@postgres:5432/e2e_zero
+      ZERO_REPLICA_FILE: /tmp/zero.db
+      ZERO_QUERY_URL: http://host.docker.internal:4849/api/zero/query
+      ZERO_MUTATE_URL: http://host.docker.internal:4849/api/zero/mutate
+      ZERO_PORT: "4848"
+      ZERO_ADMIN_PASSWORD: e2e-demo-admin # 로컬 데모 전용 값
+
+# 발주 테이블 정의(libs/sync-zero/src/schema.ts와 같아야 함). 파일을 마운트하지 않아 어느 경로에서든 동작
+configs:
+  init_sql:
+    content: |
+      CREATE TABLE IF NOT EXISTS orders (
+        id           text PRIMARY KEY,
+        store_id     text NOT NULL,
+        status       text NOT NULL,
+        service_date text NOT NULL,
+        created_at   text NOT NULL,
+        payload      jsonb NOT NULL
+      );
