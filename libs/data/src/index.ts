@@ -12,3 +12,13 @@ export {
   storageKeyFor,
 } from "./store";
 export { byServiceDate, ingredientOf, orderPacks, storeName } from "./selectors";
+export {
+  bindSyncStatus,
+  type ClosableStore,
+  CONNECTED_MESSAGE,
+  createSwitchableStore,
+  FALLBACK_MESSAGE,
+  type SwitchableStore,
+  type SyncInfo,
+  type SyncMode,
+} from "./sync";

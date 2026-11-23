@@ -1,6 +1,6 @@
 {
   "name": "@e2e/picking",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,6 +14,7 @@
   "dependencies": {
     "@e2e/data": "workspace:*",
     "@e2e/domain": "workspace:*",
+    "@e2e/sync-zero": "workspace:*",
     "@e2e/ui": "workspace:*",
     "@emotion/react": "^11.14.0",
     "@tanstack/react-router": "^1.170.46",

@@ -1,7 +1,7 @@
 # E2E - 발주에서 정산까지
 
 [![CI](https://github.com/ryushin01/E2E_monorepo/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/E2E_monorepo/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.1.0-f4e04d)
+![version](https://img.shields.io/badge/version-1.2.0-f4e04d)
 
 식당이 내일 팔 메뉴 수를 넣으면 레시피로 필요한 식자재 양을 계산하고, 영업일까지 유통기한이 남은 재고를 뺀 만큼 발주합니다. 그 발주가 **창고 피킹 → 출고 → 납품 검수 → 정산**까지 끊기지 않고 이어지는, 점주·창고·유통사를 하나로 잇는 서비스입니다.
 
@@ -51,6 +51,10 @@
 - **상태:** 발주 접수 → 피킹 중 → 피킹 완료 → 출고 → 납품 완료 → 정산 완료(접수 단계에서만 취소). 순서를 건너뛰면 이유를 알려 줍니다.
 
 계산은 모두 `libs/domain`의 순수 함수이고 단위 테스트로 검증합니다. 자세한 구조는 [docs/architecture.md](docs/architecture.md).
+
+## Zero 연결 모드(선택)
+
+기본 모드(공개 데모)는 서버 없이 브라우저 저장소로 동작합니다. 로컬에서 Docker로 Zero를 띄우면 발주가 다른 기기로 실시간 동기화됩니다(1단계: 발주). 켜는 방법·한계는 [docs/sync-zero.md](docs/sync-zero.md).
 
 ## 오프라인 동작
 

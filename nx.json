@@ -13,7 +13,13 @@
   "targetDefaults": {
     "build": {
       "dependsOn": ["^build"],
-      "inputs": ["production", "^production", { "env": "VITE_DEMO" }],
+      "inputs": [
+        "production",
+        "^production",
+        { "env": "VITE_DEMO" },
+        { "env": "VITE_SYNC" },
+        { "env": "VITE_ZERO_SERVER" }
+      ],
       "outputs": ["{projectRoot}/dist"],
       "cache": true
     },

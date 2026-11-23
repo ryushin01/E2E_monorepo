@@ -1,6 +1,6 @@
 {
   "name": "@e2e/owner",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "점주 모바일 앱(React Native). 웹 데모는 react-native-web + Vite로 빌드",
@@ -15,6 +15,7 @@
   "dependencies": {
     "@e2e/data": "workspace:*",
     "@e2e/domain": "workspace:*",
+    "@e2e/sync-zero": "workspace:*",
     "@e2e/ui": "workspace:*",
     "@tanstack/react-router": "^1.170.46",
     "lucide-react": "^1.77.0",
