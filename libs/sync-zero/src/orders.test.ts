@@ -1,7 +1,7 @@
 import { createDemoState } from "@e2e/data";
 import { describe, expect, it } from "vitest";
 
-import { changedOrders, rowsToOrders } from "./orders";
+import { changedById, rowsToOrders } from "./orders";
 
 const orders = createDemoState("2026-11-23").orders;
 
@@ -16,8 +16,8 @@ describe("주문 행 변환", () => {
     const [a, b] = orders;
     if (!a || !b) throw new Error("시드 주문이 모자랍니다");
     const changed = { ...a, status: "cancelled" as const };
-    expect(changedOrders([a, b], [changed, b])).toEqual([changed]);
-    expect(changedOrders([a], [a, b])).toEqual([b]);
-    expect(changedOrders([a, b], [a, b])).toEqual([]);
+    expect(changedById([a, b], [changed, b])).toEqual([changed]);
+    expect(changedById([a], [a, b])).toEqual([b]);
+    expect(changedById([a, b], [a, b])).toEqual([]);
   });
 });

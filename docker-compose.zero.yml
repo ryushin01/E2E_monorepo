@@ -49,3 +49,9 @@ configs:
         created_at   text NOT NULL,
         payload      jsonb NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS settlements (
+        id        text PRIMARY KEY,
+        store_id  text NOT NULL,
+        issued_at text NOT NULL,
+        payload   jsonb NOT NULL
+      );
