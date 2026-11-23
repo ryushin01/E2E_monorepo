@@ -18,7 +18,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "nx run-many -t typecheck",
-    "test": "nx run-many -t test && node --test scripts/",
+    "test": "nx run-many -t test && node --test scripts/seo.test.mjs",
     "validate:html": "html-validate \"dist/site/**/*.html\"",
     "e2e": "playwright test",
     "check": "pnpm lint && pnpm lint:fsd && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm validate:html && pnpm e2e"

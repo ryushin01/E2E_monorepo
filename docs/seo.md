@@ -5,4 +5,4 @@
 - `pnpm build`의 마지막 단계 `scripts/generate-seo.mjs`가 `dist/site/sitemap.xml`(허브와 세 앱 4개 주소, `lastmod`는 빌드 날짜 UTC)을 만들고 `og-image.png`가 PNG 1200×630인지 확인합니다. 외부 요청이 없어 오프라인에서도 빌드됩니다. `og-image.png` 자체는 원본 로고(`logo-original.jpg`)에서 만들어 `libs/ui/src/brand`에 둔 파일을 허브 빌드가 사이트 루트로 내보냅니다.
 - sitemap 주소: https://ryushin01.github.io/E2E_monorepo/sitemap.xml
 - 하위 경로 사이트(`/E2E_monorepo/`)라 도메인 루트의 `robots.txt`는 이 저장소에서 둘 수 없어 만들지 않습니다. 검색 도구(Search Console 등)에는 위 sitemap 주소를 직접 등록합니다.
-- 검사: `scripts/seo.test.mjs`(`pnpm test`에 포함, `node --test scripts/`), `e2e/seo.spec.ts`(빌드 결과의 sitemap·메타·canonical·h1·JSON-LD).
+- 검사: `scripts/seo.test.mjs`(`pnpm test`에 포함, `node --test scripts/seo.test.mjs`), `e2e/seo.spec.ts`(빌드 결과의 sitemap·메타·canonical·h1·JSON-LD).
