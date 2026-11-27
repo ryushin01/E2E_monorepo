@@ -8,7 +8,8 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../dist/site", import.meta.url));
+// SITE_DIR로 다른 빌드(예: Zero 연결 모드 확인용 dist/site-zero)를 띄울 수 있음
+const root = fileURLToPath(new URL(`../${process.env.SITE_DIR ?? "dist/site"}`, import.meta.url));
 const port = Number(process.env.PORT ?? 4300);
 const rawBase = process.env.VITE_SITE_BASE ?? "/E2E_monorepo/";
 const base = `/${rawBase.replace(/^\/+|\/+$/g, "")}/`.replace("//", "/");
@@ -20,6 +21,11 @@ const types = {
   ".woff2": "font/woff2",
   ".woff": "font/woff",
   ".json": "application/json",
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".ico": "image/x-icon",
+  ".xml": "application/xml; charset=utf-8",
 };
 
 function send(res, status, file) {

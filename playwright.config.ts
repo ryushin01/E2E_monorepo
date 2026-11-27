@@ -1,11 +1,21 @@
+import { existsSync } from "node:fs";
+
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4300;
+/** 다른 세션과 겹치지 않게 E2E_PORT로 바꿀 수 있음(Zero 확인용 서버는 그다음 번호) */
+const PORT = Number(process.env.E2E_PORT ?? 4300);
+const ZERO_PORT = PORT + 1;
+/** CI는 늘 검사하고, 로컬은 `pnpm build:zero`로 만든 뒤에만(없으면 이 프로젝트를 건너뜀) */
+const ZERO_SITE = Boolean(process.env.CI) || existsSync("dist/site-zero");
+if (!ZERO_SITE)
+  console.warn("dist/site-zero가 없어 zero-fallback 검사를 건너뜁니다(pnpm build:zero).");
 
 /**
  * 빌드한 사이트(dist/site)를 로컬 정적 서버로 띄워 검사합니다. 먼저 `pnpm build`.
  * - desktop·tablet·mobile: 화면 흐름, axe, html-validate, 키보드, 넘침
- * - offline: localhost 밖 요청을 모두 막고 모든 화면 축이 내용과 함께 뜨는지
+ * - offline: localhost 밖 요청을 모두 막고 모든 화면·주요 상태가 내용과 함께 뜨는지
+ * - zero-fallback: Zero 연결 모드로 빌드한 사이트(dist/site-zero, 먼저 `pnpm build:zero`)에서
+ *   zero-cache가 없을 때 기본 모드로 돌아가고 안내가 뜨는지
  */
 export default defineConfig({
   testDir: "./e2e",
@@ -20,14 +30,42 @@ export default defineConfig({
     locale: "ko-KR",
     timezoneId: "Asia/Seoul",
   },
-  webServer: {
-    command: "node scripts/serve-site.mjs",
-    url: `http://localhost:${PORT}/E2E_monorepo/`,
-    reuseExistingServer: !process.env.CI,
-    env: { PORT: String(PORT) },
-  },
+  webServer: [
+    {
+      command: "node scripts/serve-site.mjs",
+      url: `http://localhost:${PORT}/E2E_monorepo/`,
+      reuseExistingServer: !process.env.CI,
+      env: { PORT: String(PORT) },
+    },
+    ...(ZERO_SITE
+      ? [
+          {
+            command: "node scripts/serve-site.mjs",
+            url: `http://localhost:${ZERO_PORT}/E2E_monorepo/`,
+            reuseExistingServer: !process.env.CI,
+            env: { PORT: String(ZERO_PORT), SITE_DIR: "dist/site-zero" },
+          },
+        ]
+      : []),
+  ],
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: /offline\.spec/ },
+    {
+      name: "desktop",
+      use: { ...devices["Desktop Chrome"] },
+      testIgnore: /(offline|zero-fallback)\.spec/,
+    },
     { name: "offline", use: { ...devices["Desktop Chrome"] }, testMatch: /offline\.spec/ },
+    ...(ZERO_SITE
+      ? [
+          {
+            name: "zero-fallback",
+            use: {
+              ...devices["Desktop Chrome"],
+              baseURL: `http://localhost:${ZERO_PORT}/E2E_monorepo/`,
+            },
+            testMatch: /zero-fallback\.spec/,
+          },
+        ]
+      : []),
   ],
 });

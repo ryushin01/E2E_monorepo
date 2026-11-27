@@ -8,7 +8,8 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } fr
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const out = `${root}dist/site`;
+// SITE_OUT으로 다른 곳에 모을 수 있음(Zero 연결 모드 확인용 dist/site-zero 등)
+const out = `${root}${process.env.SITE_OUT ?? "dist/site"}`;
 const rawBase = process.env.VITE_SITE_BASE ?? "/E2E_monorepo/";
 const base = `/${rawBase.replace(/^\/+|\/+$/g, "")}/`.replace("//", "/");
 

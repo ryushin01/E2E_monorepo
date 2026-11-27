@@ -58,7 +58,7 @@
 
 ## 오프라인 동작
 
-이 프로젝트는 서버·외부 API·외부 글꼴이 없습니다. `.env` 없이 clone → install → dev/build만으로 시드 데이터로 세 화면 축이 모두 뜨고 발주 계산 → 피킹 → 재고 → 정산 흐름이 동작하며, 네트워크를 끊어도 그대로입니다. 글꼴·아이콘·로고는 번들에 들어 있습니다. Playwright `offline` 프로젝트가 localhost 밖 요청을 모두 막은 채 모든 화면을 검사합니다. 자세한 내용은 [docs/demo-offline.md](docs/demo-offline.md).
+이 프로젝트는 서버·외부 API·외부 글꼴이 없습니다. `.env` 없이 clone → install → dev/build만으로 시드 데이터로 세 화면 축이 모두 뜨고 발주 계산 → 피킹 → 재고 → 정산 흐름이 동작하며, 네트워크를 끊어도 그대로입니다. 글꼴·아이콘·로고는 번들에 들어 있습니다. Playwright `offline` 프로젝트가 localhost 밖 요청을 모두 막은 채 모든 화면(11개)과 주요 상태(발주·피킹·출고·검수·유통기한 재고·정산)를 axe와 함께 검사하고, `zero-fallback` 프로젝트가 Zero 연결 모드에서 zero-cache가 없을 때 기본 모드로 돌아가 안내가 뜨는지 봅니다. 자세한 내용은 [docs/demo-offline.md](docs/demo-offline.md).
 
 ## 기술 스택
 
