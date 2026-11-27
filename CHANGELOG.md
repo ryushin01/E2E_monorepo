@@ -2,6 +2,12 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.3.2 - 2026-11-27
+
+### 수정
+
+- `VITE_SITE_BASE`·`VITE_SITE_ORIGIN`만 바꿔 다시 빌드하면(예: Netlify용 `VITE_SITE_BASE=/`) Nx 캐시가 옛 하위 경로로 만든 결과를 그대로 내던 문제: 두 변수를 build 캐시 입력에 더함. 빌드가 읽는 `VITE_` 변수가 모두 캐시 입력에 있는지 보는 테스트(`scripts/nx-inputs.test.mjs`, `pnpm test`에 포함)
+
 ## 1.3.1 - 2026-11-27
 
 ### 수정

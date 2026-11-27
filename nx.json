@@ -18,7 +18,9 @@
         "^production",
         { "env": "VITE_DEMO" },
         { "env": "VITE_SYNC" },
-        { "env": "VITE_ZERO_SERVER" }
+        { "env": "VITE_ZERO_SERVER" },
+        { "env": "VITE_SITE_BASE" },
+        { "env": "VITE_SITE_ORIGIN" }
       ],
       "outputs": ["{projectRoot}/dist"],
       "cache": true
