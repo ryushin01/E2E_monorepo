@@ -67,6 +67,20 @@ test("점주 앱 버튼은 키보드로 누를 수 있다(react-native-web)", as
   await expect(page.getByRole("heading", { level: 1, name: "Stock" })).toBeVisible();
 });
 
+test("점주 재고: 폐기해서 본문에 버튼이 없어져도 본문을 키보드로 스크롤할 수 있다", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("owner/stock");
+  const discard = page.getByRole("button", { name: /폐기$/ });
+  while ((await discard.count()) > 0) await discard.first().click();
+  await expect(page.getByText(/묶음을 폐기했습니다/)).toBeVisible();
+  await expectNoAxeViolations(page);
+  const main = page.getByRole("main");
+  await main.focus();
+  await expect(main).toBeFocused();
+});
+
 test("CSP(<meta>) 아래에서 오류 없이 그려진다", async ({ page }) => {
   // GitHub Pages는 응답 헤더를 정할 수 없어 빌드한 HTML의 <meta http-equiv>로 CSP를 줌
   const errors: string[] = [];

@@ -86,9 +86,11 @@ export function RootLayout() {
         </Pressable>
         <Text style={text.eyebrow}>Owner · 한끼 성수점</Text>
       </View>
+      {/* 본문만 스크롤하므로, 안에 버튼이 하나도 없을 때도 키보드로 스크롤하도록 초점을 받게 함(WCAG 2.1.1) */}
       <ScrollView
         role="main"
         nativeID="main"
+        focusable
         style={styles.scroll}
         contentContainerStyle={styles.content}
       >
