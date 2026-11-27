@@ -24,6 +24,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
+  // CI 러너(4코어)를 다 씀. 로컬은 기본값(코어의 절반)
+  workers: process.env.CI ? "100%" : undefined,
   // CI는 실패할 때 올릴 HTML 리포트도 남김(열지 않음)
   reporter: process.env.CI
     ? [["github"], ["list"], ["html", { open: "never", outputFolder: "playwright-report" }]]

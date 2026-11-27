@@ -63,7 +63,8 @@ jobs:
         with:
           path: |
             .nx/cache
-            **/node_modules/.vite
+            apps/*/node_modules/.vite
+            libs/*/node_modules/.vite
           key: nx-check-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
           restore-keys: nx-check-${{ hashFiles('pnpm-lock.yaml') }}-
       - run: pnpm install --frozen-lockfile
@@ -74,7 +75,7 @@ jobs:
           NX_HEAD: ${{ github.sha }}
 
   e2e:
-    name: Build · Size · E2E · Visual · Lighthouse
+    name: Build · Size · E2E · Visual
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
@@ -91,14 +92,12 @@ jobs:
           cache: pnpm
       - uses: actions/cache@v4
         with:
-          path: |
-            .nx/cache
-            **/node_modules/.vite
-          key: nx-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
-          restore-keys: nx-e2e-${{ hashFiles('pnpm-lock.yaml') }}-
+          path: .nx/cache
+          key: nx-build-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: nx-build-
       - run: pnpm install --frozen-lockfile
-      # 한 번 빌드한 dist/site를 E2E·시각 회귀·Lighthouse가 다시 씀
-      - run: pnpm check build e2e visual lighthouse
+      # 한 번 빌드한 dist/site를 E2E·시각 회귀가 다시 씀
+      - run: pnpm check build e2e visual
       # 실패할 때만 리포트와 차이 이미지를 올림(7일 보관)
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -107,5 +106,34 @@ jobs:
           path: |
             playwright-report/
             test-results/
-            .lighthouseci/
+          retention-days: 7
+
+  # Lighthouse는 오래 걸려(4개 앱 × 3번) E2E와 나란히 돌림. 빌드는 Nx 캐시로 다시 씀
+  lighthouse:
+    name: Lighthouse
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - uses: actions/cache@v4
+        with:
+          path: .nx/cache
+          key: nx-build-lh-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: nx-build-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check site lighthouse
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: lighthouse-report
+          path: .lighthouseci/
           retention-days: 7

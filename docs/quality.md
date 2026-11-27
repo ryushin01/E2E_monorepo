@@ -12,7 +12,7 @@
 | `build`      | 사이트 빌드 · html-validate · Zero 모드 빌드(`dist/site-zero`) · size-limit                                      |
 | `e2e`        | Playwright `desktop`·`offline`·`zero-fallback`(흐름·axe·오프라인·Zero 대체 동작)                                 |
 | `visual`     | 시각 회귀(Playwright 공식 Docker 이미지에서)                                                                     |
-| `lighthouse` | Lighthouse CI(파일로만 저장)                                                                                     |
+| `lighthouse` | Lighthouse CI(파일로만 저장). `site`는 사이트 빌드만(Lighthouse 작업용)                                          |
 
 ```bash
 pnpm check                    # 모든 단계
@@ -40,7 +40,17 @@ E2E_PORT=4310 LHCI_PORT=4410 pnpm check   # 다른 세션과 포트가 겹칠 �
 ## 성능 예산
 
 - size-limit(`.size-limit.json`): 앱별 JS·CSS(gzip). 도입 때 잰 값(KB 올림)이 기준입니다.
-- Lighthouse CI(`lighthouserc.cjs`): 네 앱 첫 화면을 3번씩 재 중앙값으로 판단합니다. 기준은 아래 표(도입 때 CI에서 잰 값). 결과는 `.lighthouseci/`에만 남깁니다(`--upload.target=filesystem`).
+- Lighthouse CI(`lighthouserc.cjs`): 네 앱 첫 화면을 3번씩 재 중앙값으로 판단합니다. 결과는 `.lighthouseci/`에만 남깁니다(`--upload.target=filesystem`). 표는 CI 작업 요약과 로컬 화면에 찍습니다(`scripts/lighthouse-summary.mjs`).
+
+| 앱      | 성능(잰 값 → 하한) | 접근성 | 권장사항 | SEO |
+| ------- | ------------------ | ------ | -------- | --- |
+| 첫 화면 | 90 → 80            | 100    | 96       | 100 |
+| 점주    | 93 → 83            | 100    | 96       | 100 |
+| 피킹    | 97 → 87            | 100    | 96       | 100 |
+| 어드민  | 85 → 75            | 100    | 96       | 100 |
+
+- 성능 점수는 같은 빌드에서도 실행마다 흔들려(±0.08 관찰) 잰 값에서 0.1을 뺀 값을 하한으로 둡니다. 나머지는 잰 값 그대로입니다. 기준은 낮추지 않습니다.
+- 권장사항 96은 Chrome Issues 패널의 CSP 항목(`inspector-issues`) 때문입니다.
 
 ## 접근성
 
@@ -50,7 +60,8 @@ E2E_PORT=4310 LHCI_PORT=4410 pnpm check   # 다른 세션과 포트가 겹칠 �
 
 - `changes`: 문서(`*.md`, `docs/`)만 바뀌면 아래 작업을 건너뜀(건너뛴 작업은 필수 검사를 통과한 것으로 침)
 - `check`(필수 검사): `pnpm check static`(Nx affected)
-- `e2e`: Playwright 공식 이미지 컨테이너에서 `pnpm check build e2e visual lighthouse`. 한 번 빌드한 결과를 E2E·시각 회귀·Lighthouse가 다시 씀. 브라우저는 이미지에 들어 있어 내려받지 않음
-- 캐시: pnpm 저장소(`setup-node`), Nx 로컬 캐시(`NX_CACHE_DIRECTORY=.nx/cache`)와 Vite 캐시(`node_modules/.vite`)를 `actions/cache`로
+- `e2e`: Playwright 공식 이미지 컨테이너에서 `pnpm check build e2e visual`. 한 번 빌드한 결과를 E2E·시각 회귀가 다시 씀. 브라우저는 이미지에 들어 있어 내려받지 않음. 워커는 러너 코어 수만큼
+- `lighthouse`: 같은 컨테이너에서 `pnpm check site lighthouse`(E2E와 나란히). 빌드는 Nx 캐시로 다시 씀
+- 캐시: pnpm 저장소(`setup-node`), Nx 로컬 캐시(`NX_CACHE_DIRECTORY=.nx/cache`)와 Vitest·Vite 캐시(`apps/*`·`libs/*`의 `node_modules/.vite`)를 `actions/cache`로
 - `concurrency`로 같은 브랜치의 이전 실행 취소
 - 실패할 때만 Playwright 리포트·차이 이미지·Lighthouse 결과를 올림(7일 보관)

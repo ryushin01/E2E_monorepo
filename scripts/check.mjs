@@ -1,6 +1,6 @@
 // CI와 같은 검사를 한 명령으로 돌립니다. CI(.github/workflows/ci.yml)도 이 스크립트를 부릅니다.
 //   pnpm check                 모든 단계(static → build → e2e → visual → lighthouse)
-//   pnpm check static          단계만 골라서(여러 개 가능)
+//   pnpm check static          단계만 골라서(여러 개 가능). site는 사이트 빌드만(Lighthouse 작업용)
 //   pnpm check --all           Nx affected 대신 모든 프로젝트
 // Nx 단계(lint:fsd·typecheck·test)는 바뀐 프로젝트만(affected) 돌립니다. 기준은 NX_BASE(없으면 origin/main),
 // NX_HEAD(없으면 작업 트리). 시각 회귀는 Linux 컨테이너가 아니면 Docker(Playwright 공식 이미지)로 돌립니다.
@@ -8,7 +8,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const STAGES = ["static", "build", "e2e", "visual", "lighthouse"];
+const STAGES = ["static", "site", "build", "e2e", "visual", "lighthouse"];
 const argv = process.argv.slice(2);
 const all = argv.includes("--all");
 const picked = argv.filter((arg) => !arg.startsWith("--"));
@@ -17,7 +17,11 @@ if (unknown.length > 0) {
   console.error(`모르는 단계: ${unknown.join(", ")} (가능: ${STAGES.join(", ")})`);
   process.exit(2);
 }
-const stages = picked.length > 0 ? STAGES.filter((stage) => picked.includes(stage)) : STAGES;
+// 아무것도 고르지 않으면 site(build에 포함)를 뺀 모든 단계
+const stages =
+  picked.length > 0
+    ? STAGES.filter((stage) => picked.includes(stage))
+    : STAGES.filter((stage) => stage !== "site");
 
 const timings = [];
 function run(label, command, args, env = {}) {
@@ -91,6 +95,8 @@ for (const stage of stages) {
     ]);
     run("커버리지 표", "node", ["scripts/coverage-summary.mjs"]);
   }
+  // site: 사이트 빌드만(Lighthouse 작업용). build: 빌드 + HTML·Zero 모드·크기 검사
+  if (stage === "site" && !stages.includes("build")) run("사이트 빌드", "pnpm", ["build"]);
   if (stage === "build") {
     run("사이트 빌드", "pnpm", ["build"]);
     run("HTML 검사", "pnpm", ["validate:html"]);
