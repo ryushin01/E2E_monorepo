@@ -2,6 +2,12 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.3.1 - 2026-11-27
+
+### 수정
+
+- 점주 재고에서 묶음을 모두 폐기해 본문에 버튼이 없어지면 본문(스크롤 영역)을 키보드로 스크롤할 수 없던 문제(axe `scrollable-region-focusable`, WCAG 2.1.1): 본문이 초점을 받게 함(+단위·E2E 테스트)
+
 ## 1.3.0 - 2026-11-23
 
 ### 추가

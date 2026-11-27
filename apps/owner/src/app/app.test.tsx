@@ -35,6 +35,14 @@ describe("parseQuantity", () => {
 });
 
 describe("점주 앱", () => {
+  it("본문(스크롤 영역)은 키보드로 초점을 받아 스크롤할 수 있다", async () => {
+    setup("/stock");
+    expect(await screen.findByRole("heading", { level: 1, name: "Stock" })).toBeInTheDocument();
+    const main = screen.getByRole("main");
+    main.focus();
+    expect(main).toHaveFocus();
+  });
+
   it("판매 예정 개수로 발주를 계산해 넣는다", async () => {
     const { store, user } = setup();
     expect(await screen.findByRole("heading", { level: 1, name: "Order" })).toBeInTheDocument();
