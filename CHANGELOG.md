@@ -15,7 +15,7 @@
 
 ### 변경
 
-- CI: `check`(필수 검사)는 `pnpm check static`, `e2e`는 Playwright 이미지 컨테이너에서 `pnpm check build e2e visual`(한 번 빌드한 결과를 다시 씀, 브라우저 내려받기 없음), `lighthouse`는 앱마다 나란히 `pnpm check site lighthouse`. 문서만 바뀌면 건너뜀(작업 안의 경로 필터). pnpm·Nx 로컬 캐시(`.nx/cache`)·Vite 캐시. 실패할 때만 Playwright 리포트·차이 이미지·Lighthouse 결과를 올림(7일)
+- CI: `check`(필수 검사) `pnpm check static`, `e2e` `pnpm check build e2e`(한 번 빌드한 결과를 다시 씀), `visual`은 Playwright 이미지 컨테이너에서 `pnpm check site visual`, `lighthouse`는 앱마다 나란히. 문서만 바뀌면 건너뜀(작업 안의 경로 필터). 캐시: pnpm, Nx 로컬 캐시(`.nx/cache`), Vitest·Vite(`node_modules/.vite`), Playwright 브라우저. E2E 워커를 러너 코어 수만큼. 실패할 때만 Playwright 리포트·차이 이미지·Lighthouse 결과를 올림(7일)
 - ESLint가 `*.cjs`도 Node 전역으로 봄
 
 ## 1.3.3 - 2026-11-27

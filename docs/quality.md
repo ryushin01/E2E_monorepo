@@ -60,8 +60,11 @@ E2E_PORT=4310 LHCI_PORT=4410 pnpm check   # 다른 세션과 포트가 겹칠 �
 
 - 경로 필터: 작업마다 첫 단계(`scripts/ci-changes.sh`)에서 문서(`*.md`, `docs/`)만 바뀌었으면 나머지 단계를 건너뜀(작업은 통과). 필터 작업을 따로 두면 러너 배정을 한 번 더 기다려 느려져 작업 안에 둠
 - `check`(필수 검사): `pnpm check static`(Nx affected)
-- `e2e`: Playwright 공식 이미지 컨테이너에서 `pnpm check build e2e visual`. 한 번 빌드한 결과를 E2E·시각 회귀가 다시 씀. 브라우저는 이미지에 들어 있어 내려받지 않음. 워커는 러너 코어 수만큼
-- `lighthouse`: 같은 컨테이너에서 앱마다(매트릭스 4개) 나란히 `LHCI_APP=<앱> pnpm check site lighthouse`. 빌드는 Nx 캐시로 다시 씀
+- `e2e`: `pnpm check build e2e`. 한 번 빌드한 결과를 E2E가 다시 씀. Playwright 브라우저(`~/.cache/ms-playwright`)를 캐시해 맞으면 시스템 의존성만 설치. 워커는 러너 코어 수만큼
+- `visual`: Playwright 공식 이미지 컨테이너에서 `pnpm check site visual`(기준 이미지와 같은 글꼴 환경, 브라우저 포함)
+- `lighthouse`: 앱마다(매트릭스 4개) 나란히 `LHCI_APP=<앱> pnpm check site lighthouse`. 크롬은 캐시한 Playwright 브라우저
+- 빌드는 작업마다 Nx 캐시에서 되살리므로(4초 안팎) 작업을 나란히 두고 결과물을 주고받지 않음
 - 캐시: pnpm 저장소(`setup-node`), Nx 로컬 캐시(`NX_CACHE_DIRECTORY=.nx/cache`)와 Vitest·Vite 캐시(`apps/*`·`libs/*`의 `node_modules/.vite`)를 `actions/cache`로
 - `concurrency`로 같은 브랜치의 이전 실행 취소
 - 실패할 때만 Playwright 리포트·차이 이미지·Lighthouse 결과를 올림(7일 보관)
+- 필수 검사는 `Lint · FSD · Format · Typecheck · Test` 하나(이름을 바꾸면 main 보호 설정도 바꿔야 함)

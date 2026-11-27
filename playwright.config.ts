@@ -5,12 +5,12 @@ import { defineConfig, devices } from "@playwright/test";
 /** 다른 세션과 겹치지 않게 E2E_PORT로 바꿀 수 있음(Zero 확인용 서버는 그다음 번호) */
 const PORT = Number(process.env.E2E_PORT ?? 4300);
 const ZERO_PORT = PORT + 1;
-/** CI는 늘 검사하고, 로컬은 `pnpm build:zero`로 만든 뒤에만(없으면 이 프로젝트를 건너뜀) */
-const ZERO_SITE = Boolean(process.env.CI) || existsSync("dist/site-zero");
-if (!ZERO_SITE && process.env.E2E_VISUAL !== "1" && !process.env.TEST_WORKER_INDEX)
-  console.warn("dist/site-zero가 없어 zero-fallback 검사를 건너뜁니다(pnpm build:zero).");
 /** 시각 회귀는 E2E_VISUAL=1일 때만. Playwright 공식 Docker 이미지(Linux)에서 돌림(`pnpm e2e:visual`) */
 const VISUAL = process.env.E2E_VISUAL === "1";
+/** 시각 회귀 실행에는 필요 없음. CI는 늘 검사하고, 로컬은 `pnpm build:zero`로 만든 뒤에만(없으면 이 프로젝트를 건너뜀) */
+const ZERO_SITE = !VISUAL && (Boolean(process.env.CI) || existsSync("dist/site-zero"));
+if (!ZERO_SITE && !VISUAL && !process.env.TEST_WORKER_INDEX)
+  console.warn("dist/site-zero가 없어 zero-fallback 검사를 건너뜁니다(pnpm build:zero).");
 
 /**
  * 빌드한 사이트(dist/site)를 로컬 정적 서버로 띄워 검사합니다. 먼저 `pnpm build`.
