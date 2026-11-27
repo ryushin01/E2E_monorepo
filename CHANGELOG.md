@@ -2,6 +2,18 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.3.3 - 2026-11-27
+
+### 추가
+
+- 오프라인 E2E를 모든 화면·주요 상태로 넓힘: 어드민 주문 상세(빠져 있던 화면), 어드민 발주 상태별 목록 7가지, 발주 → 피킹 중 → 피킹 완료 → 출고 → 납품 검수 → 재고 → 정산서 발행 → 입금 → 정산 완료, 유통기한 재고(폐기, 입고 오류, 입고). 상태마다 내용·번들 글꼴·이미지 디코딩·아이콘(SVG)·외부 요청 0건·실패한 요청 0건·axe를 봄
+- `e2e/zero-fallback.spec.ts`(`zero-fallback` 프로젝트): Zero 연결 모드로 빌드한 사이트(`pnpm build:zero` → `dist/site-zero`)에서 zero-cache가 없으면 세 앱이 기본 모드로 돌아가 시드 데이터로 뜨고 `role="status"` 안내가 보이는지, 그 상태에서 발주가 피킹 대기열로 이어지는지. CI e2e 작업과 `pnpm check`가 함께 돌림
+
+### 변경
+
+- E2E 서버 포트를 `E2E_PORT`(기본 4300, Zero 확인용은 그다음 번호)로 바꿀 수 있게 함. 오프라인 검사는 `baseURL`의 출처 밖을 끊으므로 배포본 주소로도 같은 검사를 돌릴 수 있음
+- `scripts/serve-site.mjs`가 WebP·PNG·ICO·XML을 알맞은 Content-Type으로 보내고 `SITE_DIR`로 다른 빌드를 띄움. `scripts/assemble-site.mjs`는 `SITE_OUT`으로 모을 곳을 바꿈
+
 ## 1.3.2 - 2026-11-27
 
 ### 수정

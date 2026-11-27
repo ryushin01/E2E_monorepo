@@ -1,6 +1,6 @@
 {
   "name": "@e2e/owner",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": true,
   "type": "module",
   "description": "점주 모바일 앱(React Native). 웹 데모는 react-native-web + Vite로 빌드",

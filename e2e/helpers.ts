@@ -12,6 +12,7 @@ export const PAGES = [
   { name: "피킹 목록", path: "picking/order?id=__PICKING__", heading: null },
   { name: "어드민 흐름", path: "admin/", heading: "The flow" },
   { name: "어드민 발주", path: "admin/orders", heading: "발주" },
+  { name: "어드민 주문 상세", path: "admin/order?id=__ORDER__", heading: null },
   { name: "어드민 창고", path: "admin/inventory", heading: "창고 재고" },
   { name: "어드민 정산", path: "admin/settlements", heading: "정산" },
 ] as const;
@@ -53,8 +54,17 @@ export async function expectValidHtml(page: Page) {
   expect(messages).toEqual([]);
 }
 
-/** 데모 PO 번호는 날짜에 따라 바뀌므로 실제 피킹 중 주문 주소를 찾음 */
+/** 데모 PO 번호는 날짜에 따라 바뀌므로 실제 피킹 중 주문·첫 주문의 주소를 찾음 */
 export async function resolvePath(page: Page, path: string): Promise<string> {
+  if (path.includes("__ORDER__")) {
+    await page.goto("admin/orders");
+    const href = await page
+      .getByRole("table")
+      .getByRole("link", { name: /^PO-/ })
+      .first()
+      .getAttribute("href");
+    return href ?? path;
+  }
   if (!path.includes("__PICKING__")) return path;
   await page.goto("picking/");
   const href = await page

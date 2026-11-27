@@ -1,6 +1,6 @@
 {
   "name": "e2e",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": true,
   "description": "식당 식자재 발주 → 창고 피킹 → 출고·납품 → 정산을 잇는 모노레포",
   "packageManager": "pnpm@12.16.1",
@@ -12,6 +12,7 @@
     "dev:picking": "nx run picking:dev",
     "dev:admin": "nx run admin:dev",
     "build": "nx run-many -t build && node scripts/assemble-site.mjs && node scripts/generate-seo.mjs",
+    "build:zero": "VITE_SYNC=zero VITE_ZERO_SERVER=http://localhost:4849 nx run-many -t build && SITE_OUT=dist/site-zero node scripts/assemble-site.mjs",
     "preview": "node scripts/serve-site.mjs",
     "lint": "eslint . --max-warnings 0",
     "lint:fsd": "nx run-many -t lint:fsd",
@@ -25,7 +26,7 @@
     "sync:verify": "node scripts/verify-sync.mjs",
     "validate:html": "html-validate \"dist/site/**/*.html\"",
     "e2e": "playwright test",
-    "check": "pnpm lint && pnpm lint:fsd && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm validate:html && pnpm e2e"
+    "check": "pnpm lint && pnpm lint:fsd && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm validate:html && pnpm build:zero && pnpm e2e"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
