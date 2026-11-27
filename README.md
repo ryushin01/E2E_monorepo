@@ -81,9 +81,10 @@ pnpm dev          # http://localhost:4200/E2E_monorepo/ (첫 화면, owner/ pick
 pnpm build        # dist/site
 pnpm preview      # http://localhost:4300/E2E_monorepo/ (GitHub Pages와 같은 방식으로 띄움)
 pnpm exec playwright install chromium
-pnpm check        # lint · FSD · 서식 · 타입 · 단위 · 빌드 · HTML · E2E
+pnpm check        # CI와 같은 검사: lint · FSD · 서식 · 타입 · 단위(커버리지) · 빌드 · HTML · 크기 · E2E · 시각 회귀 · Lighthouse
 ```
 
+- 검사 단계·커버리지 기준·시각 회귀·성능 예산·CI는 [docs/quality.md](docs/quality.md)에 있습니다. 시각 회귀는 Docker(로컬 colima 가능)가 필요합니다.
 - Node.js 24 이상, pnpm은 `packageManager`에 고정된 버전을 씁니다.
 - 사이트 하위 경로는 기본 `/E2E_monorepo/`(GitHub Pages)입니다. 도메인 루트에 올릴 때는 `VITE_SITE_BASE=/ pnpm build`.
 - `VITE_DEMO=0 pnpm build`로 빌드하면 데모 안내·둘러보기 버튼 없이 카탈로그만 있는 빈 상태로 시작합니다.
@@ -109,5 +110,6 @@ pnpm check        # lint · FSD · 서식 · 타입 · 단위 · 빌드 · HTML 
 - [AGENTS.md](AGENTS.md): 작업 규칙·명령
 - [docs/architecture.md](docs/architecture.md): 구조와 데이터 흐름
 - [docs/demo-offline.md](docs/demo-offline.md): 데모 모드와 오프라인 동작
+- [docs/quality.md](docs/quality.md): 품질 검사(커버리지·시각 회귀·성능 예산·접근성)와 CI
 - [docs/design.md](docs/design.md): 디자인 토큰과 접근성
 - [CHANGELOG.md](CHANGELOG.md): 버전 기록

@@ -28,3 +28,6 @@ blob-report/
 .playwright-mcp/
 .vite/
 *.log
+
+# Lighthouse CI(파일로만 남김)
+.lighthouseci/

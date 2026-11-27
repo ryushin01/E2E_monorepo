@@ -2,6 +2,8 @@ import { appBase, e2eBrand, e2eSecurityMeta, siteBaseDefine } from "@e2e/ui/vite
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
+import { coverage } from "../../vitest.coverage.ts";
+
 /** react-native 코드를 react-native-web으로 바꿔 브라우저에서 돌림(점주 앱 웹 데모) */
 const webExtensions = [
   ".web.tsx",
@@ -38,6 +40,8 @@ export default defineConfig({
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/shared/lib/test-setup.ts"],
+    // 커버리지 기준선(도입 때 잰 값, vitest.coverage.ts)
+    coverage: coverage({ statements: 80, branches: 52, functions: 73, lines: 79 }),
     server: { deps: { inline: ["react-native-web", "react-native-svg", "lucide-react-native"] } },
   },
 });

@@ -2,6 +2,8 @@ import { appBase, e2eBrand, e2eSecurityMeta, siteBase, siteBaseDefine } from "@e
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
+import { coverage } from "../../vitest.coverage.ts";
+
 export default defineConfig({
   base: appBase("hub"),
   plugins: [react({ jsxImportSource: "@emotion/react" }), e2eBrand("hub"), e2eSecurityMeta()],
@@ -21,5 +23,7 @@ export default defineConfig({
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/shared/lib/test-setup.ts"],
+    // 커버리지 기준선(도입 때 잰 값, vitest.coverage.ts)
+    coverage: coverage({ statements: 81, branches: 25, functions: 90, lines: 82 }),
   },
 });

@@ -10,49 +10,191 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
   NX_DAEMON: "false"
   NX_NO_CLOUD: "true"
+  # Nx 로컬 캐시를 작업 공간 안에 두어 actions/cache로 다음 실행에 넘김(원격 캐시 없음)
+  NX_CACHE_DIRECTORY: .nx/cache
+  # 경로 필터 기준: PR은 대상 브랜치, push는 이전 커밋
+  BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
 
+# 경로 필터는 작업마다 첫 단계(scripts/ci-changes.sh)에서 함. 문서만 바뀌면 나머지 단계를 건너뛰고 작업은 통과
+# (작업을 나누어 기다리게 하면 러너 배정이 한 번 더 늘어 느려짐)
 jobs:
   check:
     name: Lint · FSD · Format · Typecheck · Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: changes
+        run: bash scripts/ci-changes.sh
       # pnpm 버전은 package.json의 packageManager를 따름
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - if: steps.changes.outputs.code == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm lint:fsd
-      - run: pnpm format:check
-      - run: pnpm typecheck
-      - run: pnpm test
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            .nx/cache
+            apps/*/node_modules/.vite
+            libs/*/node_modules/.vite
+          key: nx-check-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: nx-check-
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm install --frozen-lockfile
+      # Nx affected: 바뀐 프로젝트만 Steiger·타입·Vitest. 커버리지 표는 $GITHUB_STEP_SUMMARY에
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm check static
+        env:
+          NX_BASE: ${{ steps.changes.outputs.base }}
+          NX_HEAD: ${{ github.sha }}
 
   e2e:
-    name: Build · HTML · E2E(오프라인 포함)
+    name: Build · Size · E2E
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+        with:
+          fetch-depth: 0
+      - id: changes
+        run: bash scripts/ci-changes.sh
+      - if: steps.changes.outputs.code == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm validate:html
-      # Zero 연결 모드 빌드(dist/site-zero): zero-cache가 없을 때 기본 모드로 돌아가는지 E2E로 확인
-      - run: pnpm build:zero
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm e2e
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .nx/cache
+          key: nx-build-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: nx-build-
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm install --frozen-lockfile
+      # Playwright 브라우저 캐시: 맞으면 내려받지 않고 시스템 의존성만 설치
+      - if: steps.changes.outputs.code == 'true'
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-${{ runner.os }}-
+      - if: steps.changes.outputs.code == 'true' && steps.pw.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: steps.changes.outputs.code == 'true' && steps.pw.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
+      # 한 번 빌드한 dist/site를 E2E(흐름·axe·오프라인·Zero 대체)가 다시 씀
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm check build e2e
+      # 실패할 때만 리포트와 차이 이미지를 올림(7일 보관)
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-traces
-          path: test-results/
+          name: e2e-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  # 시각 회귀는 글꼴 렌더링이 같아야 하므로 기준 이미지를 만든 Playwright 공식 이미지에서 돌림(브라우저 포함)
+  visual:
+    name: Visual
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: changes
+        run: bash scripts/ci-changes.sh
+      - if: steps.changes.outputs.code == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .nx/cache
+          key: nx-build-visual-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: nx-build-
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm check site visual
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  # Lighthouse는 앱마다 따로 나란히 돌림(한 작업에서 12번 재면 2분 넘게 걸림). 크롬은 Playwright 브라우저를 씀
+  lighthouse:
+    name: Lighthouse (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [hub, owner, picking, admin]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: changes
+        run: bash scripts/ci-changes.sh
+      - if: steps.changes.outputs.code == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .nx/cache
+          key: nx-build-lh-${{ matrix.app }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: nx-build-
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm install --frozen-lockfile
+      # Playwright 브라우저 캐시: 맞으면 내려받지 않고 시스템 의존성만 설치
+      - if: steps.changes.outputs.code == 'true'
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-${{ runner.os }}-
+      - if: steps.changes.outputs.code == 'true' && steps.pw.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: steps.changes.outputs.code == 'true' && steps.pw.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm check site lighthouse
+        env:
+          LHCI_APP: ${{ matrix.app }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: lighthouse-${{ matrix.app }}
+          path: .lighthouseci/
           retention-days: 7

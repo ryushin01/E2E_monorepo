@@ -2,6 +2,22 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.3.4 - 2026-11-27
+
+### 추가
+
+- 커버리지(Vitest v8): 모든 프로젝트가 `vitest.coverage.ts`의 공통 설정으로 재고 기준 아래면 `pnpm test`가 실패. 로직 계층(`libs/domain` 전체, `libs/data`의 `reducer`·`store`·`sync`)은 80%, 그 밖은 도입 때 값의 기준선. `scripts/coverage-summary.mjs`가 표를 만들어 CI 작업 요약에 씀
+- `createSwitchableStore`·`bindSyncStatus`·`createBrowserStore` 테스트(연결 뒤 위임·구독 해제·안내 갱신·다른 탭 반영·저장소를 못 쓸 때). `libs/data` 줄 커버리지 79.7% → 92.8%
+- 시각 회귀(`e2e/visual.spec.ts`, `pnpm e2e:visual`): 11개 화면 × 데스크톱·태블릿·모바일 33장을 Playwright 공식 Docker 이미지에서 비교(시각 고정)
+- 성능 예산: size-limit(`.size-limit.json`, 앱별 JS·CSS gzip), Lighthouse CI(`lighthouserc.cjs`, 앱별 점수, 파일로만 저장). 도입 때 잰 값이 기준
+- `pnpm check [static|build|e2e|visual|lighthouse]`(`scripts/check.mjs`): CI와 같은 검사를 단계별로, Nx affected로 바뀐 프로젝트만. 단계별 시간 출력
+- 문서 `docs/quality.md`
+
+### 변경
+
+- CI: `check`(필수 검사) `pnpm check static`, `e2e` `pnpm check build e2e`(한 번 빌드한 결과를 다시 씀), `visual`은 Playwright 이미지 컨테이너에서 `pnpm check site visual`, `lighthouse`는 앱마다 나란히. 문서만 바뀌면 건너뜀(작업 안의 경로 필터). 캐시: pnpm, Nx 로컬 캐시(`.nx/cache`), Vitest·Vite(`node_modules/.vite`), Playwright 브라우저. E2E 워커를 러너 코어 수만큼. 실패할 때만 Playwright 리포트·차이 이미지·Lighthouse 결과를 올림(7일)
+- ESLint가 `*.cjs`도 Node 전역으로 봄
+
 ## 1.3.3 - 2026-11-27
 
 ### 추가
