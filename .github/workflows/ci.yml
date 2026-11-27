@@ -10,32 +10,78 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
   NX_DAEMON: "false"
   NX_NO_CLOUD: "true"
+  # Nx 로컬 캐시를 작업 공간 안에 두어 actions/cache로 다음 실행에 넘김(원격 캐시 없음)
+  NX_CACHE_DIRECTORY: .nx/cache
 
 jobs:
+  # 경로 필터: 문서만 바뀌면 아래 작업을 건너뜀(건너뛴 작업은 필수 검사를 통과한 것으로 침)
+  changes:
+    name: 바뀐 경로
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+      base: ${{ steps.filter.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: filter
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE="$(git rev-list --max-parents=0 HEAD | tail -1)"; fi
+          BASE="$(git merge-base "$BASE" HEAD)"
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          if git diff --name-only "$BASE" HEAD | grep -qvE '(\.md$|^docs/|^LICENSE$)'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
   check:
     name: Lint · FSD · Format · Typecheck · Test
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       # pnpm 버전은 package.json의 packageManager를 따름
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
           cache: pnpm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .nx/cache
+            **/node_modules/.vite
+          key: nx-check-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: nx-check-${{ hashFiles('pnpm-lock.yaml') }}-
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm lint:fsd
-      - run: pnpm format:check
-      - run: pnpm typecheck
-      - run: pnpm test
+      # Nx affected: 바뀐 프로젝트만 Steiger·타입·Vitest. 커버리지 표는 $GITHUB_STEP_SUMMARY에
+      - run: pnpm check static
+        env:
+          NX_BASE: ${{ needs.changes.outputs.base }}
+          NX_HEAD: ${{ github.sha }}
 
   e2e:
-    name: Build · HTML · E2E(오프라인 포함)
+    name: Build · Size · E2E · Visual · Lighthouse
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
+    # Playwright 공식 이미지: 브라우저·시스템 의존성이 들어 있어 내려받지 않고, 시각 회귀 기준 이미지와 같은 환경
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -43,16 +89,23 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .nx/cache
+            **/node_modules/.vite
+          key: nx-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: nx-e2e-${{ hashFiles('pnpm-lock.yaml') }}-
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm validate:html
-      # Zero 연결 모드 빌드(dist/site-zero): zero-cache가 없을 때 기본 모드로 돌아가는지 E2E로 확인
-      - run: pnpm build:zero
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm e2e
+      # 한 번 빌드한 dist/site를 E2E·시각 회귀·Lighthouse가 다시 씀
+      - run: pnpm check build e2e visual lighthouse
+      # 실패할 때만 리포트와 차이 이미지를 올림(7일 보관)
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-traces
-          path: test-results/
+          name: e2e-report
+          path: |
+            playwright-report/
+            test-results/
+            .lighthouseci/
           retention-days: 7

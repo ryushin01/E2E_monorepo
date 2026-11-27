@@ -26,7 +26,11 @@
       "cache": true
     },
     "typecheck": { "inputs": ["default", "^production"], "cache": true },
-    "test": { "inputs": ["default", "^production"], "cache": true },
+    "test": {
+      "inputs": ["default", "^production", "{workspaceRoot}/vitest.coverage.ts"],
+      "outputs": ["{projectRoot}/coverage"],
+      "cache": true
+    },
     "lint:fsd": { "inputs": ["default"], "cache": true }
   }
 }

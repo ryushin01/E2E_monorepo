@@ -1,6 +1,6 @@
 # E2E_monorepo — 에이전트 작업 안내
 
-이 파일은 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/architecture.md`, `docs/demo-offline.md`, `docs/design.md`, `CHANGELOG.md`에 있습니다.
+이 파일은 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/architecture.md`, `docs/demo-offline.md`, `docs/quality.md`, `docs/design.md`, `CHANGELOG.md`에 있습니다.
 
 ## 1. 프로젝트 개요
 
@@ -32,15 +32,17 @@
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `pnpm lint` / `pnpm lint:fsd`       | ESLint(경고 0, jsx-a11y·react-hooks·`as` 금지) / Steiger(FSD)                                               |
 | `pnpm format:check`                 | Prettier                                                                                                    |
-| `pnpm typecheck` / `pnpm test`      | 프로젝트마다 `tsc` / Vitest(도메인·데이터 단위, 앱 컴포넌트)                                                |
+| `pnpm typecheck` / `pnpm test`      | 프로젝트마다 `tsc` / Vitest + 커버리지 기준(로직 계층 80%, 그 밖은 기준선)                                  |
 | `pnpm build` / `pnpm validate:html` | 사이트 빌드 / 빌드한 HTML을 html-validate(`.htmlvalidate.json`)로 검사                                      |
 | `pnpm e2e`                          | Playwright(먼저 `pnpm build`): 흐름·axe·렌더링 DOM html-validate·키보드·넘침·CSP·새로 고침 200·404·오프라인 |
-| `pnpm check`                        | 위 전부를 차례로                                                                                            |
+| `pnpm e2e:visual`                   | 시각 회귀(Playwright 공식 Docker 이미지, 기준 이미지 `e2e/__screenshots__`)                                 |
+| `pnpm check [단계…]`                | CI와 같은 검사(`static`·`build`·`e2e`·`visual`·`lighthouse`, Nx affected). 자세한 내용은 `docs/quality.md`  |
 
 - Zero 모드 로컬 검증(CI 제외): `pnpm sync:up` → `pnpm sync:api` → `pnpm sync:verify`
 - E2E 전에 한 번 `pnpm exec playwright install chromium`
 - 오프라인 E2E(`e2e/offline.spec.ts`, `offline` 프로젝트)는 localhost 밖 요청을 모두 끊고 모든 화면·주요 상태가 내용·글꼴·이미지·아이콘과 함께 뜨는지, 외부 요청이 0건인지, axe 위반이 없는지 봅니다. `zero-fallback` 프로젝트는 `pnpm build:zero`(`dist/site-zero`) 결과에서 zero-cache가 없을 때 기본 모드로 돌아가 안내가 뜨는지 봅니다. 포트는 `E2E_PORT`(기본 4300). 외부 요청을 새로 만들면 짧은 시간 제한 뒤 내장 데이터로 대신하고 `role="status"` 안내를 띄우는 방식을 함께 둡니다(`docs/demo-offline.md`).
-- CI(`.github/workflows/ci.yml`, push main·pull_request): `check`(lint → lint:fsd → format:check → typecheck → test), `e2e`(build → validate:html → build:zero → e2e)
+- CI(`.github/workflows/ci.yml`, push main·pull_request): 문서만 바뀌면 건너뜀. `check`(필수 검사)는 `pnpm check static`, `e2e`는 Playwright 이미지 컨테이너에서 `pnpm check build e2e visual lighthouse`. 커버리지·Lighthouse 표는 작업 요약에, 실패할 때만 리포트·차이 이미지(7일). 예산: `.size-limit.json`·`lighthouserc.cjs`(기준을 낮추지 않음)
+- 화면을 일부러 바꿨다면 `pnpm build && pnpm e2e:visual --update-snapshots`로 기준 이미지를 다시 만들어 함께 커밋합니다.
 - 테스트 원칙(Testing Library): 사용자가 보는 동작을 검사하고 요소는 역할·이름(`getByRole`)으로 찾습니다. 계산 로직을 바꾸면 `libs/domain` 단위 테스트를 먼저 고칩니다. 버그를 고치면 고치기 전에 실패하는 테스트를 함께 넣습니다.
 
 ## 5. 코드 스타일

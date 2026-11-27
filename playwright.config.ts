@@ -7,8 +7,10 @@ const PORT = Number(process.env.E2E_PORT ?? 4300);
 const ZERO_PORT = PORT + 1;
 /** CI는 늘 검사하고, 로컬은 `pnpm build:zero`로 만든 뒤에만(없으면 이 프로젝트를 건너뜀) */
 const ZERO_SITE = Boolean(process.env.CI) || existsSync("dist/site-zero");
-if (!ZERO_SITE)
+if (!ZERO_SITE && process.env.E2E_VISUAL !== "1" && !process.env.TEST_WORKER_INDEX)
   console.warn("dist/site-zero가 없어 zero-fallback 검사를 건너뜁니다(pnpm build:zero).");
+/** 시각 회귀는 E2E_VISUAL=1일 때만. Playwright 공식 Docker 이미지(Linux)에서 돌림(`pnpm e2e:visual`) */
+const VISUAL = process.env.E2E_VISUAL === "1";
 
 /**
  * 빌드한 사이트(dist/site)를 로컬 정적 서버로 띄워 검사합니다. 먼저 `pnpm build`.
@@ -22,7 +24,13 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [["github"], ["list"]] : "list",
+  // CI는 실패할 때 올릴 HTML 리포트도 남김(열지 않음)
+  reporter: process.env.CI
+    ? [["github"], ["list"], ["html", { open: "never", outputFolder: "playwright-report" }]]
+    : "list",
+  // 기준 이미지는 Linux(공식 Docker 이미지·CI)에서만 만들므로 운영체제 이름을 붙이지 않음
+  snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
+  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.002 } },
   use: {
     // GitHub Pages와 같은 하위 경로. 테스트의 주소는 모두 이 기준의 상대 경로("owner/" 등)
     baseURL: `http://localhost:${PORT}/E2E_monorepo/`,
@@ -52,9 +60,12 @@ export default defineConfig({
     {
       name: "desktop",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /(offline|zero-fallback)\.spec/,
+      testIgnore: /(offline|zero-fallback|visual)\.spec/,
     },
     { name: "offline", use: { ...devices["Desktop Chrome"] }, testMatch: /offline\.spec/ },
+    ...(VISUAL
+      ? [{ name: "visual", use: { ...devices["Desktop Chrome"] }, testMatch: /visual\.spec/ }]
+      : []),
     ...(ZERO_SITE
       ? [
           {

@@ -1,6 +1,6 @@
 {
   "name": "@e2e/domain",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "private": true,
   "type": "module",
   "description": "발주·피킹·재고·정산 계산 순수 함수와 스키마",
