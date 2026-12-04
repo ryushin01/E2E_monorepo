@@ -1,6 +1,6 @@
-import { type AppState, storeName } from "@e2e/data";
-import { calculateOrderAmount, formatKRW, formatShortDate, type Order } from "@e2e/domain";
-import { dataTable, StatusBadge, TableScroll } from "@e2e/ui";
+import { type AppState, storeName } from "@eversync/data";
+import { calculateOrderAmount, formatKRW, formatShortDate, type Order } from "@eversync/domain";
+import { dataTable, StatusBadge, TableScroll } from "@eversync/ui";
 import { Link } from "@tanstack/react-router";
 
 interface Props {

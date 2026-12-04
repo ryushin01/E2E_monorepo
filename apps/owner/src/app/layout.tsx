@@ -1,4 +1,4 @@
-import { useAppStore } from "@e2e/data/react";
+import { useAppStore } from "@eversync/data/react";
 import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -61,12 +61,12 @@ function DemoBar() {
 export function RootLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const navigate = useNavigate();
-  // 새로 고침하면 GitHub Pages가 끝에 /를 붙이므로(…/stock/) 떼고 비교
+  // 새로 고침하면 정적 호스팅이 끝에 /를 붙이므로(…/stock/) 떼고 비교
   const path = pathname.replace(/\/+$/, "");
   const current = TABS.find((tab) => tab.to !== "/" && path.endsWith(tab.to)) ?? TABS[0];
 
   useEffect(() => {
-    if (Platform.OS === "web") document.title = `${current.title} · 점주 앱 · E2E`;
+    if (Platform.OS === "web") document.title = `${current.title} · 점주 앱 · EverSync`;
   }, [current.title]);
 
   return (
@@ -75,14 +75,14 @@ export function RootLayout() {
       <View role="banner" style={styles.header}>
         <Pressable
           role="link"
-          accessibilityLabel="E2E 첫 화면"
+          accessibilityLabel="EverSync 첫 화면"
           onPress={() => {
             if (Platform.OS === "web") window.location.assign(HUB_URL);
           }}
           style={styles.brand}
         >
           <Logo size={20} />
-          <Text style={[text.display, { fontSize: 22 }]}>E2E</Text>
+          <Text style={[text.display, { fontSize: 22 }]}>EverSync</Text>
         </Pressable>
         <Text style={text.eyebrow}>Owner · 한끼 성수점</Text>
       </View>

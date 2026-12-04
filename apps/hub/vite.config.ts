@@ -1,4 +1,10 @@
-import { appBase, e2eBrand, e2eSecurityMeta, siteBase, siteBaseDefine } from "@e2e/ui/vite";
+import {
+  appBase,
+  eversyncBrand,
+  eversyncSecurityMeta,
+  siteBase,
+  siteBaseDefine,
+} from "@eversync/ui/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
@@ -6,7 +12,11 @@ import { coverage } from "../../vitest.coverage.ts";
 
 export default defineConfig({
   base: appBase("hub"),
-  plugins: [react({ jsxImportSource: "@emotion/react" }), e2eBrand("hub"), e2eSecurityMeta()],
+  plugins: [
+    react({ jsxImportSource: "@emotion/react" }),
+    eversyncBrand("hub"),
+    eversyncSecurityMeta(),
+  ],
   define: siteBaseDefine(),
   server: {
     port: 4200,

@@ -1,5 +1,5 @@
 import { createBuilder, createSchema, json, string, table } from "@rocicorp/zero";
-import type { Order, Settlement } from "@e2e/domain";
+import type { Order, Settlement } from "@eversync/domain";
 
 /**
  * 주문 생애주기 전체(접수 → 피킹 → 출고 → 납품 → 정산)와 정산서를 동기화합니다. 주문 한 건의 전체(라인·피킹·이력)는 payload(jsonb)에 두고,

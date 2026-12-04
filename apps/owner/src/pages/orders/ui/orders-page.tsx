@@ -1,5 +1,5 @@
-import { ingredientOf } from "@e2e/data";
-import { useAppState, useAppStore } from "@e2e/data/react";
+import { ingredientOf } from "@eversync/data";
+import { useAppState, useAppStore } from "@eversync/data/react";
 import {
   calculateOrderAmount,
   formatKRW,
@@ -8,7 +8,7 @@ import {
   STATUS_FLOW,
   STATUS_LABEL,
   statusStep,
-} from "@e2e/domain";
+} from "@eversync/domain";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 

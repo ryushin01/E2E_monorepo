@@ -24,9 +24,12 @@ function isSiteAsset(name: string): name is SiteAsset {
   return Object.hasOwn(SITE_ASSETS, name);
 }
 
-/** 공개 사이트의 출처(OG·트위터 카드는 절대 주소가 필요). 기본은 GitHub Pages */
+/** 공개 사이트의 출처(OG·트위터 카드는 절대 주소가 필요). 기본은 Cloudflare Pages(https://eversync-ryushin01.pages.dev) */
 export function siteOrigin(): string {
-  return (process.env.VITE_SITE_ORIGIN ?? "https://ryushin01.github.io").replace(/\/+$/, "");
+  return (process.env.VITE_SITE_ORIGIN ?? "https://eversync-ryushin01.pages.dev").replace(
+    /\/+$/,
+    "",
+  );
 }
 
 type AppName = "hub" | "owner" | "picking" | "admin";
@@ -40,11 +43,11 @@ function textOf(html: string, pattern: RegExp): string {
  * 허브(사이트 루트) 빌드가 파비콘·아이콘·OG 이미지 파일을 내보내고, 다른 앱은 그 주소를 가리킴.
  * 개발 서버에서는 허브가 같은 주소로 파일을 돌려줌.
  */
-export function e2eBrand(app: AppName): Plugin {
+export function eversyncBrand(app: AppName): Plugin {
   const base = siteBase();
   const origin = siteOrigin();
   return {
-    name: "e2e-brand",
+    name: "eversync-brand",
     configureServer(server) {
       if (app !== "hub") return;
       server.middlewares.use((req, res, next) => {
@@ -69,7 +72,7 @@ export function e2eBrand(app: AppName): Plugin {
       // Prettier가 속성을 여러 줄로 나눌 수 있어 공백·줄바꿈을 모두 허용
       const description = textOf(html, /<meta\s+name="description"\s+content="([^"]*)"/);
       const image = `${origin}${base}og-image.png`;
-      const imageAlt = "팬케이크 일러스트와 E2E, 발주에서 정산까지 식당의 하루를 한 줄로";
+      const imageAlt = "EverSync 로고와 EverSync, 발주에서 정산까지 식당의 하루를 한 줄로";
       const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({
         tag: "meta",
         attrs,
@@ -85,7 +88,7 @@ export function e2eBrand(app: AppName): Plugin {
                 children: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebSite",
-                  name: "E2E",
+                  name: "EverSync",
                   url: `${origin}${appBase(app)}`,
                   description,
                   inLanguage: "ko",
@@ -118,7 +121,7 @@ export function e2eBrand(app: AppName): Plugin {
         },
         meta({ name: "theme-color", content: colors.bg }),
         meta({ property: "og:type", content: "website" }),
-        meta({ property: "og:site_name", content: "E2E" }),
+        meta({ property: "og:site_name", content: "EverSync" }),
         meta({ property: "og:locale", content: "ko_KR" }),
         meta({ property: "og:title", content: title }),
         meta({ property: "og:description", content: description }),
@@ -138,11 +141,11 @@ export function e2eBrand(app: AppName): Plugin {
 }
 
 /**
- * 사이트가 놓이는 하위 경로. GitHub Pages(https://ryushin01.github.io/E2E_monorepo/)에 맞춰 기본값을 둠.
+ * 사이트가 놓이는 하위 경로. Cloudflare Pages(https://eversync-ryushin01.pages.dev/, 도메인 루트)에 맞춰 기본값을 둠.
  * 다른 곳(예: 도메인 루트)에 올릴 때는 빌드할 때 VITE_SITE_BASE=/ 처럼 바꿈.
  */
 export function siteBase(): string {
-  const raw = process.env.VITE_SITE_BASE ?? "/E2E_monorepo/";
+  const raw = process.env.VITE_SITE_BASE ?? "/";
   const withLead = raw.startsWith("/") ? raw : `/${raw}`;
   return withLead.endsWith("/") ? withLead : `${withLead}/`;
 }
@@ -158,7 +161,7 @@ export function siteBaseDefine(): Record<string, string> {
 }
 
 /**
- * 콘텐츠 보안 정책. GitHub Pages는 응답 헤더를 정할 수 없어 빌드한 HTML에 <meta>로 넣음.
+ * 콘텐츠 보안 정책. 빌드한 HTML에 <meta>로도 넣음(Cloudflare Pages는 _headers로 응답 헤더도 줌).
  * frame-ancestors는 <meta>에서 무시되므로 뺌. 개발 서버(인라인 스크립트를 씀)에는 넣지 않음.
  */
 export const CONTENT_SECURITY_POLICY =
@@ -178,9 +181,9 @@ function contentSecurityPolicy(): string {
   );
 }
 
-export function e2eSecurityMeta(): Plugin {
+export function eversyncSecurityMeta(): Plugin {
   return {
-    name: "e2e-security-meta",
+    name: "eversync-security-meta",
     apply: "build",
     transformIndexHtml() {
       return [

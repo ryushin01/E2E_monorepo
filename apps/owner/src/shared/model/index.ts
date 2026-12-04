@@ -7,8 +7,8 @@ import {
   createMemoryStorage,
   createSwitchableStore,
   storageKeyFor,
-} from "@e2e/data";
-import { DEMO_STORE_ID } from "@e2e/domain";
+} from "@eversync/data";
+import { DEMO_STORE_ID } from "@eversync/domain";
 import { Platform } from "react-native";
 
 import { DEMO } from "../config";
@@ -35,7 +35,7 @@ export const appStore = createSwitchableStore(
  */
 if (Platform.OS === "web" && import.meta.env.VITE_SYNC === "zero") {
   void appStore.connect((base) =>
-    import("@e2e/sync-zero").then((zero) =>
+    import("@eversync/sync-zero").then((zero) =>
       zero.createZeroStore(base, {
         server: import.meta.env.VITE_ZERO_SERVER ?? "http://localhost:4848",
       }),

@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
-import { useAppState, useAppStore } from "@e2e/data/react";
-import { addDays, localToday } from "@e2e/domain";
-import { Button, card, eyebrow, SelectField, StatusMessage, TextField } from "@e2e/ui";
+import { useAppState, useAppStore } from "@eversync/data/react";
+import { addDays, localToday } from "@eversync/domain";
+import { Button, card, eyebrow, SelectField, StatusMessage, TextField } from "@eversync/ui";
 import { type FormEvent, useRef, useState } from "react";
 
 import { type ReceiveLotField, receiveLotFormSchema } from "../model/schema";

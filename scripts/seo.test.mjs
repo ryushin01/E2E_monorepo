@@ -12,17 +12,17 @@ import {
 } from "./generate-seo.mjs";
 
 const root = new URL("../", import.meta.url);
-const origin = "https://ryushin01.github.io";
-const base = "/E2E_monorepo/";
+const origin = "https://eversync-ryushin01.pages.dev";
+const base = "/";
 
 test("sitemap.xml: 허브와 세 앱 4개 절대 주소, lastmod는 빌드 날짜", () => {
   const xml = buildSitemap({ origin, base, date: "2026-11-23" });
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.deepEqual(locs, [
-    "https://ryushin01.github.io/E2E_monorepo/",
-    "https://ryushin01.github.io/E2E_monorepo/owner/",
-    "https://ryushin01.github.io/E2E_monorepo/picking/",
-    "https://ryushin01.github.io/E2E_monorepo/admin/",
+    "https://eversync-ryushin01.pages.dev/",
+    "https://eversync-ryushin01.pages.dev/owner/",
+    "https://eversync-ryushin01.pages.dev/picking/",
+    "https://eversync-ryushin01.pages.dev/admin/",
   ]);
   assert.equal(xml.match(/<lastmod>2026-11-23<\/lastmod>/g)?.length, 4);
   assert.match(
@@ -35,7 +35,7 @@ test("sitemap.xml: 허브와 세 앱 4개 절대 주소, lastmod는 빌드 날�
 });
 
 test("주소 정규화와 빌드 날짜", () => {
-  assert.equal(normalizeBase("E2E_monorepo"), "/E2E_monorepo/");
+  assert.equal(normalizeBase("EverSync_monorepo"), "/EverSync_monorepo/");
   assert.equal(normalizeBase("/"), "/");
   assert.equal(normalizeOrigin("https://a.example//"), "https://a.example");
   assert.equal(buildDate({ SOURCE_DATE_EPOCH: "1795392000" }), "2026-11-23");

@@ -4,7 +4,7 @@ import {
   type OrderLine,
   type StockLot,
   type WarehouseLot,
-} from "@e2e/domain";
+} from "@eversync/domain";
 
 import { type Action, reduce } from "./reducer";
 import { type AppState, createEmptyState } from "./state";

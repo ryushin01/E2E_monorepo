@@ -1,6 +1,6 @@
 import { css, keyframes } from "@emotion/react";
-import { useAppState, useAppStore } from "@e2e/data/react";
-import { groupUnsettledByStore } from "@e2e/domain";
+import { useAppState, useAppStore } from "@eversync/data/react";
+import { groupUnsettledByStore } from "@eversync/domain";
 import {
   Button,
   buttonStyle,
@@ -13,8 +13,7 @@ import {
   ruledList,
   serifLead,
   usePageTitle,
-} from "@e2e/ui";
-import { logoCredit } from "@e2e/ui/brand";
+} from "@eversync/ui";
 import { ArrowRight, Monitor, Smartphone, Tablet } from "lucide-react";
 import { useState } from "react";
 
@@ -170,9 +169,9 @@ export function LandingPage() {
             id="hub-title"
             css={[displayTitle, stagger(1), { fontSize: "clamp(72px, 13vw, 132px)" }]}
           >
-            <span lang="en">End to</span>
+            <span lang="en">Ever</span>
             <br />
-            <span lang="en">End</span>
+            <span lang="en">Sync</span>
           </h1>
           <p
             css={[
@@ -231,7 +230,7 @@ export function LandingPage() {
         >
           <section
             aria-labelledby="about-title"
-            className="e2e-enter"
+            className="eversync-enter"
             css={{ display: "grid", gap: 16 }}
           >
             <h2 id="about-title" css={[displayTitle, { fontSize: "clamp(44px, 6vw, 60px)" }]}>
@@ -323,19 +322,8 @@ export function LandingPage() {
             ]}
           >
             <p>
-              E2E · 포트폴리오 프로젝트 · 매장·식자재·주문은 모두 가상의 한식 체인 ‘한끼’의
+              EverSync · 포트폴리오 프로젝트 · 매장·식자재·주문은 모두 가상의 한식 체인 ‘한끼’의
               데이터입니다
-            </p>
-            <p>
-              로고 일러스트:{" "}
-              <a href={logoCredit.url} lang="en">
-                {logoCredit.title}
-              </a>{" "}
-              · <span lang="en">{logoCredit.author}</span> ·{" "}
-              <a href={logoCredit.siteUrl} lang="en">
-                {logoCredit.site}
-              </a>{" "}
-              (무료 라이선스, 저작자 표기)
             </p>
           </footer>
         </div>

@@ -11,7 +11,7 @@ import {
   type SalesPlanEntry,
   summarizePicking,
   transition,
-} from "@e2e/domain";
+} from "@eversync/domain";
 
 import type { AppState } from "./state";
 

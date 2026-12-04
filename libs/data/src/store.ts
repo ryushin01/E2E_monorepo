@@ -1,4 +1,4 @@
-import { type IsoDate, localToday } from "@e2e/domain";
+import { type IsoDate, localToday } from "@eversync/domain";
 
 import { type Action, DomainError, reduce } from "./reducer";
 import { type AppState, appStateSchema } from "./state";

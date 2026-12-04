@@ -1,5 +1,5 @@
-import { ingredientOf, storeName } from "@e2e/data";
-import { useAppState, useAppStore } from "@e2e/data/react";
+import { ingredientOf, storeName } from "@eversync/data";
+import { useAppState, useAppStore } from "@eversync/data/react";
 import {
   calculateOrderAmount,
   expiryLabel,
@@ -8,7 +8,7 @@ import {
   formatShortDate,
   localToday,
   STATUS_LABEL,
-} from "@e2e/domain";
+} from "@eversync/domain";
 import {
   Button,
   buttonStyle,
@@ -21,7 +21,7 @@ import {
   StatusMessage,
   TableScroll,
   usePageTitle,
-} from "@e2e/ui";
+} from "@eversync/ui";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";

@@ -1,5 +1,5 @@
 import { css } from "@emotion/react";
-import { useAppStore } from "@e2e/data/react";
+import { useAppStore } from "@eversync/data/react";
 import {
   expiryLabel,
   expiryStatus,
@@ -7,8 +7,8 @@ import {
   type Ingredient,
   type IsoDate,
   type PickLine,
-} from "@e2e/domain";
-import { Button, colors, displayTitle, ExpiryBadge, eyebrow, fonts } from "@e2e/ui";
+} from "@eversync/domain";
+import { Button, colors, displayTitle, ExpiryBadge, eyebrow, fonts } from "@eversync/ui";
 import { Check, Minus, Plus } from "lucide-react";
 
 interface Props {

@@ -1,4 +1,4 @@
-import { buttonStyle, navLink, PageHeading, Shell, usePageTitle } from "@e2e/ui";
+import { buttonStyle, navLink, PageHeading, Shell, usePageTitle } from "@eversync/ui";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 

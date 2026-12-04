@@ -1,5 +1,5 @@
 import { css } from "@emotion/react";
-import { useAppStore } from "@e2e/data/react";
+import { useAppStore } from "@eversync/data/react";
 import { RotateCcw } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
@@ -146,7 +146,7 @@ export function Shell({ code, label, hubHref, demo, nav, width = 680, children }
               letterSpacing: "0.04em",
             }}
           >
-            E2E
+            EverSync
           </span>
           <span css={eyebrow}>
             {code} · {label}

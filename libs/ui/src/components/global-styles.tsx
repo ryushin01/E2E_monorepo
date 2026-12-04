@@ -72,7 +72,7 @@ const styles = css`
     white-space: nowrap;
     border: 0;
   }
-  @keyframes e2e-enter {
+  @keyframes eversync-enter {
     from {
       opacity: 0;
       transform: translateY(12px);
@@ -82,8 +82,8 @@ const styles = css`
       transform: none;
     }
   }
-  .e2e-enter {
-    animation: e2e-enter ${motion.slow} ${motion.enter} both;
+  .eversync-enter {
+    animation: eversync-enter ${motion.slow} ${motion.enter} both;
   }
   @media (prefers-reduced-motion: reduce) {
     *,

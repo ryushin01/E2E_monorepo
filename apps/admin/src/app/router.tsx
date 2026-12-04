@@ -1,4 +1,4 @@
-import { orderStatusSchema } from "@e2e/domain";
+import { orderStatusSchema } from "@eversync/domain";
 import {
   createRootRoute,
   createRoute,
@@ -28,7 +28,7 @@ const routes = [
     component: OrdersPage,
     validateSearch: (search) => ordersSearchSchema.parse(search),
   }),
-  // 정적 호스팅(GitHub Pages)에서 새로 고쳐도 열리도록 주문 번호는 경로가 아니라 ?id=로 받음
+  // 정적 호스팅(Cloudflare Pages)에서 새로 고쳐도 열리도록 주문 번호는 경로가 아니라 ?id=로 받음
   createRoute({
     getParentRoute: () => rootRoute,
     path: "/order",

@@ -5,7 +5,7 @@ import {
   createEmptyState,
   createSwitchableStore,
   storageKeyFor,
-} from "@e2e/data";
+} from "@eversync/data";
 
 import { DEMO } from "../config";
 
@@ -24,7 +24,7 @@ export const appStore = createSwitchableStore(
  */
 if (import.meta.env.VITE_SYNC === "zero") {
   void appStore.connect((base) =>
-    import("@e2e/sync-zero").then((zero) =>
+    import("@eversync/sync-zero").then((zero) =>
       zero.createZeroStore(base, {
         server: import.meta.env.VITE_ZERO_SERVER ?? "http://localhost:4848",
       }),

@@ -1,5 +1,5 @@
-import { createAppStore, createDemoState, createMemoryStorage } from "@e2e/data";
-import { AppStoreProvider } from "@e2e/data/react";
+import { createAppStore, createDemoState, createMemoryStorage } from "@eversync/data";
+import { AppStoreProvider } from "@eversync/data/react";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";

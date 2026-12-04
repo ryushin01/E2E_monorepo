@@ -10,7 +10,7 @@ import {
   STORES,
   storeSchema,
   warehouseLotSchema,
-} from "@e2e/domain";
+} from "@eversync/domain";
 import { z } from "zod";
 
 export const STATE_VERSION = 1;

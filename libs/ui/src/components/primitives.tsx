@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
-import type { ExpiryStatus, OrderStatus } from "@e2e/domain";
-import { STATUS_LABEL } from "@e2e/domain";
+import type { ExpiryStatus, OrderStatus } from "@eversync/domain";
+import { STATUS_LABEL } from "@eversync/domain";
 import { type ButtonHTMLAttributes, type ReactNode, useEffect } from "react";
 
 import { colors, fonts, motion, TOUCH } from "../tokens";
@@ -184,7 +184,7 @@ export function PageHeading({
 }: PageHeadingProps) {
   return (
     <header
-      className="e2e-enter"
+      className="eversync-enter"
       css={css`
         display: grid;
         justify-items: start;
@@ -203,7 +203,7 @@ export function PageHeading({
 /** 화면마다 다른 <title> */
 export function usePageTitle(title: string, app: string) {
   useEffect(() => {
-    document.title = `${title} · ${app} · E2E`;
+    document.title = `${title} · ${app} · EverSync`;
   }, [title, app]);
 }
 

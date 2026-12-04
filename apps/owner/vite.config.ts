@@ -1,4 +1,4 @@
-import { appBase, e2eBrand, e2eSecurityMeta, siteBaseDefine } from "@e2e/ui/vite";
+import { appBase, eversyncBrand, eversyncSecurityMeta, siteBaseDefine } from "@eversync/ui/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
@@ -20,7 +20,7 @@ const webExtensions = [
 
 export default defineConfig({
   base: appBase("owner"),
-  plugins: [react(), e2eBrand("owner"), e2eSecurityMeta()],
+  plugins: [react(), eversyncBrand("owner"), eversyncSecurityMeta()],
   resolve: {
     alias: [{ find: /^react-native$/, replacement: "react-native-web" }],
     extensions: webExtensions,

@@ -1,7 +1,7 @@
 // 앱 네 개의 빌드 결과를 한 사이트(dist/site)로 모읍니다.
 // 같은 출처에 두어야 점주·피킹·어드민이 브라우저 저장소를 함께 씁니다.
 //
-// GitHub Pages는 없는 경로를 앱으로 돌려주는(SPA) 설정이 없으므로, 앱의 화면 경로마다
+// 정적 호스팅(Cloudflare Pages)은 없는 경로를 앱으로 돌려주는(SPA) 설정이 없으므로, 앱의 화면 경로마다
 // index.html 복사본을 만들어 새로 고쳐도 200으로 열리게 합니다. 주문 번호처럼 바뀌는 값은
 // 경로가 아니라 ?id=로 받으므로 아래 목록이 모든 화면입니다. 그 밖의 주소는 404.html.
 import { copyFileSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 // SITE_OUT으로 다른 곳에 모을 수 있음(Zero 연결 모드 확인용 dist/site-zero 등)
 const out = `${root}${process.env.SITE_OUT ?? "dist/site"}`;
-const rawBase = process.env.VITE_SITE_BASE ?? "/E2E_monorepo/";
+const rawBase = process.env.VITE_SITE_BASE ?? "/";
 const base = `/${rawBase.replace(/^\/+|\/+$/g, "")}/`.replace("//", "/");
 
 /** 앱 → 화면 경로(앱 base 기준) */
@@ -51,7 +51,7 @@ writeFileSync(
       p { margin: 0; color: #aaa59d; }
       a { justify-self: center; padding: 10px 22px; border: 1px solid rgba(236, 230, 220, 0.68); color: #ece6dc; text-decoration: none; }
       a:hover { background: #ece6dc; color: #050608; }
-      a:focus-visible { outline: 2px solid #f4e04d; outline-offset: 3px; }
+      a:focus-visible { outline: 2px solid #00a6ed; outline-offset: 3px; }
     </style>
   </head>
   <body>

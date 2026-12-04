@@ -6,7 +6,7 @@
 - 켜졌을 때: 오늘 기준 시드 데이터(`createDemoState`), 첫 화면의 **점주로 둘러보기**·**피커로 둘러보기**·**유통사로 둘러보기**, 화면마다 위쪽 데모 안내와 **데이터 초기화**(한 번 더 확인, 결과는 `role="status"`)
 - 꺼졌을 때: 카탈로그(식자재·메뉴·매장)만 있는 빈 상태에서 시작하고, 데모 안내와 둘러보기 문구가 사라집니다(첫 화면 버튼은 "점주 앱 열기" 등). 계산·흐름은 같습니다.
 - 두 모드는 저장 키가 다릅니다(`e2e:demo:v1`, `e2e:v1`). 서로의 데이터를 읽지 않습니다.
-- 공개 데모(GitHub Pages, https://ryushin01.github.io/E2E_monorepo/)는 `.github/workflows/pages.yml`에서 `VITE_DEMO=1`로 빌드합니다. 실제 DB·유료 API 키·비밀 값은 없습니다.
+- 공개 데모(Cloudflare Pages, https://eversync-ryushin01.pages.dev/)는 `.github/workflows/deploy.yml`에서 `VITE_DEMO=1`로 빌드합니다. 실제 DB·유료 API 키·비밀 값은 없습니다.
 
 ## 오프라인 동작
 
@@ -28,7 +28,7 @@
 - E2E 서버 포트는 `E2E_PORT`(기본 4300)로 바꿀 수 있습니다.
 - `e2e/flow.spec.ts`가 같은 서버에서 점주 발주 → 피킹·출고 → 납품 검수 → 정산·입금을 끝까지 돌립니다.
 
-## 정적 호스팅(GitHub Pages)
+## 정적 호스팅(Cloudflare Pages)
 
 - Pages는 없는 경로를 앱으로 돌려주는 설정이 없습니다. 그래서 화면 경로를 고정 경로로만 만들고(주문 번호는 `?id=`), `scripts/assemble-site.mjs`가 경로마다 그 앱의 `index.html` 복사본을 둡니다. 새로 고쳐도 200으로 열리고, 그 밖의 주소는 스크립트 없는 `404.html`이 첫 화면 링크를 보여 줍니다.
 - Pages는 폴더 주소 끝에 `/`를 붙여(301) 돌려주므로, 라우터와 점주 앱 탭은 끝 `/`가 있어도 같은 화면으로 봅니다.

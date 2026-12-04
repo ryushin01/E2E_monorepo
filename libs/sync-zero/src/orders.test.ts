@@ -1,4 +1,4 @@
-import { createDemoState } from "@e2e/data";
+import { createDemoState } from "@eversync/data";
 import { describe, expect, it } from "vitest";
 
 import { changedById, rowsToOrders } from "./orders";
