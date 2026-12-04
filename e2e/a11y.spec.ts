@@ -14,7 +14,7 @@ for (const target of PAGES) {
       await page.waitForTimeout(1500); // 등장 애니메이션이 끝난 뒤 대비를 봄
       await expectNoAxeViolations(page);
       await expectValidHtml(page);
-      await expect(page).toHaveTitle(/ · E2E$/);
+      await expect(page).toHaveTitle(/ · EverSync$/);
     });
 
     for (const width of [360, 820, 1366]) {
@@ -82,7 +82,7 @@ test("점주 재고: 폐기해서 본문에 버튼이 없어져도 본문을 키
 });
 
 test("CSP(<meta>) 아래에서 오류 없이 그려진다", async ({ page }) => {
-  // GitHub Pages는 응답 헤더를 정할 수 없어 빌드한 HTML의 <meta http-equiv>로 CSP를 줌
+  // 빌드한 HTML의 <meta http-equiv>로도 CSP를 줌(정적 서버만으로 띄워도 적용되게)
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
@@ -99,7 +99,7 @@ test("CSP(<meta>) 아래에서 오류 없이 그려진다", async ({ page }) => 
   expect(errors).toEqual([]);
 });
 
-test.describe("GitHub Pages처럼 새로 고쳐도 열림", () => {
+test.describe("정적 호스팅처럼 새로 고쳐도 열림", () => {
   for (const target of PAGES) {
     test(`${target.name}: 바로 열면 200`, async ({ page }) => {
       const path = await resolvePath(page, target.path);
@@ -123,7 +123,7 @@ test.describe("GitHub Pages처럼 새로 고쳐도 열림", () => {
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1, name: "404" })).toBeVisible();
     await page.getByRole("link", { name: "첫 화면으로" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/End to\s*End/i);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ever\s*Sync/i);
   });
 });
 
@@ -138,20 +138,22 @@ test.describe("로고·파비콘·OG", () => {
 
   test("네 앱 모두 파비콘 링크와 절대 주소 OG·트위터 메타가 있다", async ({ page }) => {
     for (const [path, appUrl] of [
-      ["", "/E2E_monorepo/"],
-      ["owner/", "/E2E_monorepo/owner/"],
-      ["picking/", "/E2E_monorepo/picking/"],
-      ["admin/", "/E2E_monorepo/admin/"],
+      ["", "/"],
+      ["owner/", "/owner/"],
+      ["picking/", "/picking/"],
+      ["admin/", "/admin/"],
     ] as const) {
       await page.goto(path);
       const meta = (selector: string) => page.locator(selector).getAttribute("content");
       await expect(page.locator('link[rel="icon"][href$="favicon.ico"]')).toHaveCount(1);
       await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
       expect(await meta('meta[property="og:image"]')).toBe(
-        "https://ryushin01.github.io/E2E_monorepo/og-image.png",
+        "https://eversync-ryushin01.pages.dev/og-image.png",
       );
-      expect(await meta('meta[property="og:url"]')).toBe(`https://ryushin01.github.io${appUrl}`);
-      expect(await meta('meta[property="og:title"]')).toMatch(/ · E2E$/);
+      expect(await meta('meta[property="og:url"]')).toBe(
+        `https://eversync-ryushin01.pages.dev${appUrl}`,
+      );
+      expect(await meta('meta[property="og:title"]')).toMatch(/ · EverSync$/);
       expect(await meta('meta[property="og:description"]')).toBe(
         await meta('meta[name="description"]'),
       );
@@ -160,17 +162,13 @@ test.describe("로고·파비콘·OG", () => {
     }
   });
 
-  test("로고 이미지가 실제로 그려지고 첫 화면에서는 대체 텍스트가 E2E", async ({ page }) => {
+  test("로고 이미지가 실제로 그려지고 첫 화면에서는 대체 텍스트가 EverSync", async ({ page }) => {
     await page.goto("");
-    const logo = page.getByRole("img", { name: "E2E" });
+    const logo = page.getByRole("img", { name: "EverSync" });
     await expect(logo).toBeVisible();
     await expect
       .poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
-    await expect(page.getByRole("link", { name: "Vecteezy", exact: true })).toHaveAttribute(
-      "href",
-      "https://www.vecteezy.com/",
-    );
     for (const path of ["owner/", "picking/", "admin/"]) {
       await page.goto(path);
       const header = page.locator("img").first();

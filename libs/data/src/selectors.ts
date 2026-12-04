@@ -1,5 +1,5 @@
 import type { AppState } from "./state";
-import type { Ingredient, Order } from "@e2e/domain";
+import type { Ingredient, Order } from "@eversync/domain";
 
 export function storeName(state: AppState, storeId: string): string {
   return state.stores.find((store) => store.id === storeId)?.name ?? storeId;

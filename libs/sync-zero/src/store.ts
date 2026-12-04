@@ -6,8 +6,8 @@ import {
   type AppStore,
   type Action,
   type DispatchResult,
-} from "@e2e/data";
-import { localToday, type Order, type Settlement } from "@e2e/domain";
+} from "@eversync/data";
+import { localToday, type Order, type Settlement } from "@eversync/domain";
 import { Zero } from "@rocicorp/zero";
 
 import { mutators } from "./mutators";

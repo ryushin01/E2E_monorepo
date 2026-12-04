@@ -10,4 +10,4 @@ const router = createAppRouter({
   history: createMemoryHistory({ initialEntries: ["/"] }),
 });
 
-AppRegistry.registerComponent("E2EOwner", () => () => <App router={router} />);
+AppRegistry.registerComponent("EverSyncOwner", () => () => <App router={router} />);

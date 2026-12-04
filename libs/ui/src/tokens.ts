@@ -12,8 +12,8 @@ export const colors = {
   subtle: "#8a867f",
   line: "rgba(236, 230, 220, 0.16)",
   lineStrong: "rgba(236, 230, 220, 0.68)",
-  /** 신호색: 진행·초점 */
-  signal: "#f4e04d",
+  /** 신호색(프라이머리, 로고의 무한대 색): 진행·초점. bg 대비 7.4:1, 그 위 onLight 글자 7.4:1 */
+  signal: "#00a6ed",
   warn: "#f2a65a",
   danger: "#ff7a6b",
   ok: "#8fd4a4",

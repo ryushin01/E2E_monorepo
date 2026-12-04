@@ -1,4 +1,4 @@
-import { useAppState, useAppStore } from "@e2e/data/react";
+import { useAppState, useAppStore } from "@eversync/data/react";
 import {
   addDays,
   formatAmount,
@@ -8,7 +8,7 @@ import {
   planOrder,
   type SalesPlanEntry,
   toOrderLines,
-} from "@e2e/domain";
+} from "@eversync/domain";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";

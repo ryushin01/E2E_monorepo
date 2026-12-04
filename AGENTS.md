@@ -1,30 +1,30 @@
-# E2E_monorepo — 에이전트 작업 안내
+# EverSync_monorepo — 에이전트 작업 안내
 
 이 파일은 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/architecture.md`, `docs/demo-offline.md`, `docs/quality.md`, `docs/design.md`, `CHANGELOG.md`에 있습니다.
 
 ## 1. 프로젝트 개요
 
-- E2E(End-to-End): 식당의 일일 식자재 발주 → 창고 피킹 → 출고·납품 → 정산과 유통기한 기준 재고를 하나로 잇는 서비스입니다. 매장·식자재·주문은 모두 가상의 한식 체인 '한끼'의 데이터입니다.
+- EverSync(에버싱크, 옛 이름 E2E): 식당의 일일 식자재 발주 → 창고 피킹 → 출고·납품 → 정산과 유통기한 기준 재고를 하나로 잇는 서비스입니다. 매장·식자재·주문은 모두 가상의 한식 체인 '한끼'의 데이터입니다.
 - 화면 축: 점주 모바일 앱(React Native, `/owner/`) · 피킹 태블릿 앱(`/picking/`) · 유통사 어드민 웹(`/admin/`), 그리고 세 축으로 들어가는 첫 화면(`/`)
-- 운영(공개 데모): https://ryushin01.github.io/E2E_monorepo/ — GitHub Pages, 네 앱을 한 사이트(`/E2E_monorepo/` 아래)에 올려 브라우저 저장소를 함께 씀. Netlify 설정(`netlify.toml`)은 준비만 되어 있음(2026-11-22 계정 사용 한도로 사이트를 만들지 못함)
+- 운영(공개 데모): https://eversync-ryushin01.pages.dev/ — Cloudflare Pages(프로젝트 `eversync-ryushin01`), 네 앱을 한 사이트(도메인 루트)에 올려 브라우저 저장소를 함께 씀. 2026-12-05 GitHub Pages에서 옮기고 이름을 E2E에서 EverSync로 바꿈
 - 기본 모드는 백엔드가 없습니다(선택 모드: 로컬 Docker의 Zero 연결, `docs/sync-zero.md`). 데이터는 브라우저 `localStorage`(네이티브는 메모리)에만 둡니다. 백엔드를 새로 만들게 되면 먼저 보고합니다.
 
 ## 2. 기술 스택과 구조
 
-- Nx 24 + pnpm workspaces, Vite 8, React 19, TypeScript 6(strict), TanStack Router(코드 기반 라우트), Emotion(웹), React Native 0.88 + react-native-web(점주 앱), Lucide 아이콘, 로고 이미지(WebP·PNG), zod 4, GitHub Pages(Netlify 설정 준비), html-validate
+- Nx 24 + pnpm workspaces, Vite 8, React 19, TypeScript 6(strict), TanStack Router(코드 기반 라우트), Emotion(웹), React Native 0.88 + react-native-web(점주 앱), Lucide 아이콘, 로고 이미지(WebP·PNG), zod 4, Cloudflare Pages, html-validate
 - `libs/domain`: 계산 순수 함수(레시피 필요량, FEFO 할당, 발주 계획, 피킹, 납품 검수, 정산·부가세, 상태 전이)와 zod 스키마·카탈로그. 화면 코드 없이 단위 테스트로만 검증합니다.
-- `libs/data`: 전체 상태 스키마, 순수 리듀서(`reduce`), 데모 시드(`createDemoState`, 리듀서로 만듦), 저장소(`createAppStore`·`createBrowserStore`, 다른 탭 변경 반영), React 훅(`@e2e/data/react`), 선택자
-- `libs/ui`: 디자인 토큰(`@e2e/ui/tokens`, RN과 공용), 웹 공통 컴포넌트(Emotion), 글꼴(`@e2e/ui/fonts.css`), 로고·파비콘·OG 이미지(`src/brand/` 한 폴더, `@e2e/ui/brand`), 브랜드 Vite 플러그인(`e2eBrand`: 파비콘·아이콘 링크와 OG·트위터 메타, `@e2e/ui/vite`)
+- `libs/data`: 전체 상태 스키마, 순수 리듀서(`reduce`), 데모 시드(`createDemoState`, 리듀서로 만듦), 저장소(`createAppStore`·`createBrowserStore`, 다른 탭 변경 반영), React 훅(`@eversync/data/react`), 선택자
+- `libs/ui`: 디자인 토큰(`@eversync/ui/tokens`, RN과 공용), 웹 공통 컴포넌트(Emotion), 글꼴(`@eversync/ui/fonts.css`), 로고·파비콘·OG 이미지(`src/brand/` 한 폴더, `@eversync/ui/brand`), 브랜드 Vite 플러그인(`eversyncBrand`: 파비콘·아이콘 링크와 OG·트위터 메타, `@eversync/ui/vite`)
 - `apps/hub`(4200) · `apps/owner`(4201, RN) · `apps/picking`(4202) · `apps/admin`(4203). 앱 안은 Feature-Sliced Design(`app → pages → widgets → features → entities → shared`)이고 Steiger(`pnpm lint:fsd`)가 검사합니다. 한 페이지에서만 쓰는 UI는 그 페이지 슬라이스에 둡니다.
 - 점주 앱: 화면은 React Native 컴포넌트로 쓰고, 웹 데모는 Vite에서 `react-native` → `react-native-web` 별칭으로 빌드합니다. 웹에서 HTML이 어긋나는 부분(버튼·탭·로고·아이콘)은 `*.web.tsx` 플랫폼 파일로 나눕니다. 네이티브 진입점은 `apps/owner/index.native.tsx`(Metro 설정·기기 빌드는 아직 없음).
-- 로고는 팬케이크 일러스트(Vecteezy 무료 라이선스, 저작자 표기 필요: README 서드파티 고지와 첫 화면 바닥글)입니다. 원본 `libs/ui/src/brand/logo-original.jpg`에서 바탕을 걷어 낸 투명 `logo-160/320/640.webp`·`logo-640.png`, `favicon.ico`(16·32·48), `icon-512.png`, `apple-touch-icon.png`, `og-image.png`(1200×630)를 같은 폴더에 둡니다. 웹·점주 앱·플러그인이 모두 이 폴더에서만 읽습니다. 바꾸는 방법은 `docs/design.md`의 "로고"를 봅니다. 대체 텍스트는 "E2E"이고, 옆에 "E2E" 글자가 있으면 장식(`alt=""`)입니다.
+- 로고는 파란 무한대 표시(`libs/ui/src/brand/logo.svg`, 프로젝트 소유자 제공)입니다. 그 SVG에서 만든 `logo-160/320/640.webp`·`logo-640.png`, `favicon.ico`(16·32·48), `icon-512.png`·`apple-touch-icon.png`(로고 바탕색으로 꽉 채움), `og-image.png`(1200×630)를 같은 폴더에 둡니다. 웹·점주 앱·플러그인이 모두 이 폴더에서만 읽습니다. 바꾸는 방법은 `docs/design.md`의 "로고"를 봅니다. 대체 텍스트는 "EverSync"이고, 옆에 "EverSync" 글자가 있으면 장식(`alt=""`)입니다. 프라이머리 컬러는 로고의 `#00a6ed`(토큰 `signal`)입니다.
 
 ## 3. 설치·개발 명령
 
 - 패키지 매니저: pnpm(`packageManager` 고정), Node.js 24 이상(`.node-version`)
-- `pnpm install` → `pnpm dev`(네 앱, http://localhost:4200/E2E_monorepo/ 에서 프록시로 같은 출처) / 하나만: `pnpm dev:owner` 등
-- `pnpm build`: Nx로 네 앱을 빌드하고 `scripts/assemble-site.mjs`가 `dist/site`로 모읍니다. `pnpm preview`: `dist/site`를 GitHub Pages처럼(하위 경로, SPA 대체 없음, 없는 주소는 404.html) http://localhost:4300/E2E_monorepo/ 에 띄움
-- 환경 변수(이름만): `VITE_SITE_BASE`(기본 `/E2E_monorepo/`, `libs/ui/src/brand/vite-plugin.ts`의 `siteBase()`), `VITE_SITE_ORIGIN`(OG 절대 주소의 출처, 기본 `https://ryushin01.github.io`), `VITE_SYNC=zero`·`VITE_ZERO_SERVER`(Zero 연결 모드, 기본 꺼짐, 켜면 Docker 필요, 꺼져 있으면 번들에 Zero 코드 없음), `VITE_DEMO`(기본 켜짐, `0`이면 데모 안내 없이 카탈로그만 있는 빈 상태). 비밀 값은 없습니다. `.env` 없이 clone → install → dev/build만으로 시드 데이터로 모든 화면이 동작합니다.
+- `pnpm install` → `pnpm dev`(네 앱, http://localhost:4200/ 에서 프록시로 같은 출처) / 하나만: `pnpm dev:owner` 등
+- `pnpm build`: Nx로 네 앱을 빌드하고 `scripts/assemble-site.mjs`가 `dist/site`로 모읍니다. `pnpm preview`: `dist/site`를 배포처럼(SPA 대체 없음, 없는 주소는 404.html) http://localhost:4300/ 에 띄움
+- 환경 변수(이름만): `VITE_SITE_BASE`(기본 `/`, `libs/ui/src/brand/vite-plugin.ts`의 `siteBase()`), `VITE_SITE_ORIGIN`(OG 절대 주소의 출처, 기본 `https://eversync-ryushin01.pages.dev`), `VITE_SYNC=zero`·`VITE_ZERO_SERVER`(Zero 연결 모드, 기본 꺼짐, 켜면 Docker 필요, 꺼져 있으면 번들에 Zero 코드 없음), `VITE_DEMO`(기본 켜짐, `0`이면 데모 안내 없이 카탈로그만 있는 빈 상태). 비밀 값은 없습니다. `.env` 없이 clone → install → dev/build만으로 시드 데이터로 모든 화면이 동작합니다.
 
 ## 4. 검사·테스트 명령
 
@@ -65,10 +65,9 @@
 
 ## 7. 배포·릴리스
 
-- GitHub Pages: `.github/workflows/pages.yml`이 main 푸시 때 빌드(`VITE_SITE_BASE=/E2E_monorepo/`, `VITE_DEMO=1`) → `validate:html` → `actions/deploy-pages`로 올립니다. 저장소 Pages 설정은 `build_type=workflow`. Pages는 응답 헤더를 정할 수 없어 CSP를 빌드한 HTML의 `<meta http-equiv>`로 넣습니다(`e2eSecurityMeta`, `frame-ancestors`는 meta에서 무시되어 뺌).
-- Netlify(준비만 됨): `netlify.toml`(도메인 루트용 `VITE_SITE_BASE=/`, 앱별 리디렉션, 보안 헤더). 쓰게 되면 GitHub 연결·main만 배포로 사이트 `e2e-ryushin01`을 만듭니다. 유료 기능이 필요한 설정은 하지 않고 보고합니다.
-- 배포 뒤 `/E2E_monorepo/`, `owner/`, `picking/`, `admin/`과 하위 화면(새로 고침 포함)이 200인지, 화면이 실제로 그려지는지 확인합니다.
-- 릴리스: 병합 뒤 태그·GitHub 릴리스 `vX.Y.Z`(대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 해당 절) → `bash ~/Documents/Archive/Backup/backup.sh` → 보관함 `E2E_monorepo v1.0.0 고도화 계획.md`에 진행 기록 → 소개가 바뀌면 프로필 README 표 갱신
+- Cloudflare Pages: `.github/workflows/deploy.yml`이 main 푸시 때 빌드(`VITE_SITE_BASE=/`, `VITE_SITE_ORIGIN=https://eversync-ryushin01.pages.dev`, `VITE_DEMO=1`) → `validate:html` → `deploy/_headers`(보안·캐시 헤더)를 넣어 `wrangler pages deploy`로 올립니다. 시크릿 `CLOUDFLARE_API_TOKEN`(Pages 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`. 없는 주소는 404.html(SPA 대체 없음)이라 화면 경로마다 `index.html` 복사본을 만듭니다. CSP는 `_headers`와 빌드한 HTML의 `<meta>`(`eversyncSecurityMeta`) 둘 다로 줍니다.
+- 배포 뒤 `/`, `owner/`, `picking/`, `admin/`과 하위 화면(새로 고침 포함)이 200인지, 화면이 실제로 그려지는지 확인합니다.
+- 릴리스: 병합 뒤 태그·GitHub 릴리스 `vX.Y.Z`(대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 해당 절) → `bash ~/Documents/Archive/Backup/backup.sh` → 보관함 `EverSync_monorepo v1.0.0 고도화 계획.md`에 진행 기록 → 소개가 바뀌면 프로필 README 표 갱신
 
 ## 8. 보안·주의사항
 

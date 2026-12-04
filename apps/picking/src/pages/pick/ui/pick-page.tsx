@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
-import { useAppState, useAppStore } from "@e2e/data/react";
-import { formatShortDate, localToday, STATUS_LABEL, summarizePicking } from "@e2e/domain";
+import { useAppState, useAppStore } from "@eversync/data/react";
+import { formatShortDate, localToday, STATUS_LABEL, summarizePicking } from "@eversync/domain";
 import {
   Button,
   buttonStyle,
@@ -13,12 +13,12 @@ import {
   StatusBadge,
   StatusMessage,
   usePageTitle,
-} from "@e2e/ui";
+} from "@eversync/ui";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 
-import { ingredientOf, storeName } from "@e2e/data";
+import { ingredientOf, storeName } from "@eversync/data";
 import { PickLineControl } from "./pick-line-control";
 
 const route = getRouteApi("/order");

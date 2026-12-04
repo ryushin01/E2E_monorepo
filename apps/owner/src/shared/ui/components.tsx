@@ -1,4 +1,4 @@
-import type { ExpiryStatus } from "@e2e/domain";
+import type { ExpiryStatus } from "@eversync/domain";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 

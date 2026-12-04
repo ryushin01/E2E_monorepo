@@ -1,5 +1,5 @@
-import { createAppStore, createDemoState, createMemoryStorage } from "@e2e/data";
-import { AppStoreProvider } from "@e2e/data/react";
+import { createAppStore, createDemoState, createMemoryStorage } from "@eversync/data";
+import { AppStoreProvider } from "@eversync/data/react";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
@@ -19,21 +19,21 @@ describe("첫 화면", () => {
         <LandingPage />
       </AppStoreProvider>,
     );
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("End toEnd");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("EverSync");
     const nav = screen.getByRole("navigation", { name: "화면 축 둘러보기" });
     expect(within(nav).getByRole("link", { name: "점주로 둘러보기" })).toHaveAttribute(
       "href",
-      "/E2E_monorepo/owner/",
+      "/owner/",
     );
     expect(within(nav).getByRole("link", { name: "피커로 둘러보기" })).toHaveAttribute(
       "href",
-      "/E2E_monorepo/picking/",
+      "/picking/",
     );
     expect(within(nav).getByRole("link", { name: "유통사로 둘러보기" })).toHaveAttribute(
       "href",
-      "/E2E_monorepo/admin/",
+      "/admin/",
     );
-    expect(document.title).toBe("발주에서 정산까지 · 첫 화면 · E2E");
+    expect(document.title).toBe("발주에서 정산까지 · 첫 화면 · EverSync");
 
     const orderId = store.getState().orders.find((order) => order.status === "submitted")?.id ?? "";
     store.dispatch({ type: "cancelOrder", orderId });

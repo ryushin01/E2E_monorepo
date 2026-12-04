@@ -1,4 +1,9 @@
-import { createBrowserStore, createDemoState, createEmptyState, storageKeyFor } from "@e2e/data";
+import {
+  createBrowserStore,
+  createDemoState,
+  createEmptyState,
+  storageKeyFor,
+} from "@eversync/data";
 
 import { DEMO } from "../config";
 

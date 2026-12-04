@@ -1,7 +1,7 @@
-import { byServiceDate } from "@e2e/data";
-import { useAppState } from "@e2e/data/react";
-import { orderStatusSchema, STATUS_LABEL } from "@e2e/domain";
-import { PageHeading, SelectField, usePageTitle } from "@e2e/ui";
+import { byServiceDate } from "@eversync/data";
+import { useAppState } from "@eversync/data/react";
+import { orderStatusSchema, STATUS_LABEL } from "@eversync/domain";
+import { PageHeading, SelectField, usePageTitle } from "@eversync/ui";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 
 import { OrderTable } from "../../../widgets/order-table";

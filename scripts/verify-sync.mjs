@@ -5,7 +5,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { chromium } from "@playwright/test";
 
 const PORT = 4310;
-const BASE = `http://localhost:${PORT}/E2E_monorepo/`;
+const BASE = `http://localhost:${PORT}/`;
 const sh = (cmd, args, env = {}) =>
   execFileSync(cmd, args, { stdio: "inherit", env: { ...process.env, ...env } });
 

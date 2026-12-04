@@ -3,7 +3,7 @@ import { logoImage, logoSrcSet, logoWidthFor } from "../brand";
 interface LogoProps {
   /** 높이(px). 너비는 비율대로 */
   size?: number;
-  /** 옆에 "E2E" 글자가 없으면 true(대체 텍스트 "E2E"), 있으면 장식(alt="") */
+  /** 옆에 "EverSync" 글자가 없으면 true(대체 텍스트 "EverSync"), 있으면 장식(alt="") */
   labelled?: boolean;
   className?: string;
 }

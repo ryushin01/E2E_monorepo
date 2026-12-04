@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
-import { storeName } from "@e2e/data";
-import { useAppState } from "@e2e/data/react";
+import { storeName } from "@eversync/data";
+import { useAppState } from "@eversync/data/react";
 import {
   calculateOrderAmount,
   expiryStatus,
@@ -10,7 +10,7 @@ import {
   localToday,
   STATUS_LABEL,
   type OrderStatus,
-} from "@e2e/domain";
+} from "@eversync/domain";
 import {
   colors,
   eyebrow,
@@ -20,7 +20,7 @@ import {
   Stat,
   StatusBadge,
   usePageTitle,
-} from "@e2e/ui";
+} from "@eversync/ui";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 

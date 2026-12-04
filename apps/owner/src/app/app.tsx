@@ -1,4 +1,4 @@
-import { AppStoreProvider } from "@e2e/data/react";
+import { AppStoreProvider } from "@eversync/data/react";
 import { RouterProvider } from "@tanstack/react-router";
 
 import { appStore } from "../shared/model";

@@ -1,4 +1,4 @@
-import { type Order, orderSchema, type Settlement, settlementSchema } from "@e2e/domain";
+import { type Order, orderSchema, type Settlement, settlementSchema } from "@eversync/domain";
 
 /** Zero 행(payload)에서 주문을 꺼냄. 모양이 어긋난 행은 건너뜀(외부 입력 검증) */
 export function rowsToOrders(rows: readonly { payload: unknown }[]): Order[] {

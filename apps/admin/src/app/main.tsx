@@ -1,7 +1,7 @@
-import "@e2e/ui/fonts.css";
+import "@eversync/ui/fonts.css";
 
-import { AppStoreProvider } from "@e2e/data/react";
-import { GlobalStyles } from "@e2e/ui";
+import { AppStoreProvider } from "@eversync/data/react";
+import { GlobalStyles } from "@eversync/ui";
 import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

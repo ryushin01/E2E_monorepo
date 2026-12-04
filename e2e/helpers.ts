@@ -4,7 +4,7 @@ import { HtmlValidate } from "html-validate";
 
 /** 공개 데모의 모든 화면(세 화면 축 + 첫 화면) */
 export const PAGES = [
-  { name: "첫 화면", path: "", heading: /End to\s*End/i },
+  { name: "첫 화면", path: "", heading: /Ever\s*Sync/i },
   { name: "점주 발주", path: "owner/", heading: "Order" },
   { name: "점주 재고", path: "owner/stock", heading: "Stock" },
   { name: "점주 주문", path: "owner/orders", heading: "Orders" },

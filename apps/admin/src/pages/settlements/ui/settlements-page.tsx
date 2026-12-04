@@ -1,7 +1,12 @@
 import { css } from "@emotion/react";
-import { storeName } from "@e2e/data";
-import { useAppState, useAppStore } from "@e2e/data/react";
-import { draftSettlement, formatDateTime, formatKRW, groupUnsettledByStore } from "@e2e/domain";
+import { storeName } from "@eversync/data";
+import { useAppState, useAppStore } from "@eversync/data/react";
+import {
+  draftSettlement,
+  formatDateTime,
+  formatKRW,
+  groupUnsettledByStore,
+} from "@eversync/domain";
 import {
   Button,
   card,
@@ -13,7 +18,7 @@ import {
   StatusMessage,
   TableScroll,
   usePageTitle,
-} from "@e2e/ui";
+} from "@eversync/ui";
 import { useState } from "react";
 
 import { OrderTable } from "../../../widgets/order-table";

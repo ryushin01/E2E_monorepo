@@ -1,5 +1,5 @@
-import { useAppState, useAppStore } from "@e2e/data/react";
-import { formatShortDate, localToday, summarizePicking, type Order } from "@e2e/domain";
+import { useAppState, useAppStore } from "@eversync/data/react";
+import { formatShortDate, localToday, summarizePicking, type Order } from "@eversync/domain";
 import {
   Button,
   buttonStyle,
@@ -10,11 +10,11 @@ import {
   ruledList,
   StatusMessage,
   usePageTitle,
-} from "@e2e/ui";
+} from "@eversync/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 
-import { byServiceDate, orderPacks, storeName } from "@e2e/data";
+import { byServiceDate, orderPacks, storeName } from "@eversync/data";
 
 function Section({
   id,

@@ -234,21 +234,21 @@ importers:
 
   apps/admin:
     dependencies:
-      '@e2e/data':
-        specifier: workspace:*
-        version: link:../../libs/data
-      '@e2e/domain':
-        specifier: workspace:*
-        version: link:../../libs/domain
-      '@e2e/sync-zero':
-        specifier: workspace:*
-        version: link:../../libs/sync-zero
-      '@e2e/ui':
-        specifier: workspace:*
-        version: link:../../libs/ui
       '@emotion/react':
         specifier: ^11.14.0
         version: 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      '@eversync/data':
+        specifier: workspace:*
+        version: link:../../libs/data
+      '@eversync/domain':
+        specifier: workspace:*
+        version: link:../../libs/domain
+      '@eversync/sync-zero':
+        specifier: workspace:*
+        version: link:../../libs/sync-zero
+      '@eversync/ui':
+        specifier: workspace:*
+        version: link:../../libs/ui
       '@tanstack/react-router':
         specifier: ^1.170.46
         version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -307,18 +307,18 @@ importers:
 
   apps/hub:
     dependencies:
-      '@e2e/data':
-        specifier: workspace:*
-        version: link:../../libs/data
-      '@e2e/domain':
-        specifier: workspace:*
-        version: link:../../libs/domain
-      '@e2e/ui':
-        specifier: workspace:*
-        version: link:../../libs/ui
       '@emotion/react':
         specifier: ^11.14.0
         version: 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      '@eversync/data':
+        specifier: workspace:*
+        version: link:../../libs/data
+      '@eversync/domain':
+        specifier: workspace:*
+        version: link:../../libs/domain
+      '@eversync/ui':
+        specifier: workspace:*
+        version: link:../../libs/ui
       lucide-react:
         specifier: ^1.77.0
         version: 1.77.0(@types/react@19.3.0)(react@19.3.1)
@@ -374,16 +374,16 @@ importers:
 
   apps/owner:
     dependencies:
-      '@e2e/data':
+      '@eversync/data':
         specifier: workspace:*
         version: link:../../libs/data
-      '@e2e/domain':
+      '@eversync/domain':
         specifier: workspace:*
         version: link:../../libs/domain
-      '@e2e/sync-zero':
+      '@eversync/sync-zero':
         specifier: workspace:*
         version: link:../../libs/sync-zero
-      '@e2e/ui':
+      '@eversync/ui':
         specifier: workspace:*
         version: link:../../libs/ui
       '@tanstack/react-router':
@@ -453,21 +453,21 @@ importers:
 
   apps/picking:
     dependencies:
-      '@e2e/data':
-        specifier: workspace:*
-        version: link:../../libs/data
-      '@e2e/domain':
-        specifier: workspace:*
-        version: link:../../libs/domain
-      '@e2e/sync-zero':
-        specifier: workspace:*
-        version: link:../../libs/sync-zero
-      '@e2e/ui':
-        specifier: workspace:*
-        version: link:../../libs/ui
       '@emotion/react':
         specifier: ^11.14.0
         version: 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      '@eversync/data':
+        specifier: workspace:*
+        version: link:../../libs/data
+      '@eversync/domain':
+        specifier: workspace:*
+        version: link:../../libs/domain
+      '@eversync/sync-zero':
+        specifier: workspace:*
+        version: link:../../libs/sync-zero
+      '@eversync/ui':
+        specifier: workspace:*
+        version: link:../../libs/ui
       '@tanstack/react-router':
         specifier: ^1.170.46
         version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -526,7 +526,7 @@ importers:
 
   libs/data:
     dependencies:
-      '@e2e/domain':
+      '@eversync/domain':
         specifier: workspace:*
         version: link:../domain
       zod:
@@ -564,10 +564,10 @@ importers:
 
   libs/sync-zero:
     dependencies:
-      '@e2e/data':
+      '@eversync/data':
         specifier: workspace:*
         version: link:../data
-      '@e2e/domain':
+      '@eversync/domain':
         specifier: workspace:*
         version: link:../domain
       '@rocicorp/zero':
@@ -592,15 +592,15 @@ importers:
 
   libs/ui:
     dependencies:
-      '@e2e/data':
-        specifier: workspace:*
-        version: link:../data
-      '@e2e/domain':
-        specifier: workspace:*
-        version: link:../domain
       '@emotion/react':
         specifier: ^11.14.0
         version: 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      '@eversync/data':
+        specifier: workspace:*
+        version: link:../data
+      '@eversync/domain':
+        specifier: workspace:*
+        version: link:../domain
       '@fontsource/barlow-condensed':
         specifier: ^5.3.0
         version: 5.3.0

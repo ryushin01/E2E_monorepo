@@ -1,6 +1,12 @@
-import { ingredientOf } from "@e2e/data";
-import { useAppState, useAppStore } from "@e2e/data/react";
-import { expiryLabel, expiryStatus, formatAmount, localToday, sortByExpiry } from "@e2e/domain";
+import { ingredientOf } from "@eversync/data";
+import { useAppState, useAppStore } from "@eversync/data/react";
+import {
+  expiryLabel,
+  expiryStatus,
+  formatAmount,
+  localToday,
+  sortByExpiry,
+} from "@eversync/domain";
 import { useState } from "react";
 import { Text, View } from "react-native";
 

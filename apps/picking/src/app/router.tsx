@@ -21,7 +21,7 @@ const queueRoute = createRoute({
 });
 const pickRoute = createRoute({
   getParentRoute: () => rootRoute,
-  // 정적 호스팅(GitHub Pages)에서 새로 고쳐도 열리도록 주문 번호는 경로가 아니라 ?id=로 받음
+  // 정적 호스팅(Cloudflare Pages)에서 새로 고쳐도 열리도록 주문 번호는 경로가 아니라 ?id=로 받음
   path: "/order",
   validateSearch: (search: Record<string, unknown>) => orderSearchSchema.parse(search),
   component: PickPage,

@@ -34,8 +34,8 @@ export default defineConfig({
   snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.002 } },
   use: {
-    // GitHub Pages와 같은 하위 경로. 테스트의 주소는 모두 이 기준의 상대 경로("owner/" 등)
-    baseURL: `http://localhost:${PORT}/E2E_monorepo/`,
+    // 배포와 같은 경로. 테스트의 주소는 모두 이 기준의 상대 경로("owner/" 등)
+    baseURL: `http://localhost:${PORT}/`,
     trace: "retain-on-failure",
     locale: "ko-KR",
     timezoneId: "Asia/Seoul",
@@ -43,7 +43,7 @@ export default defineConfig({
   webServer: [
     {
       command: "node scripts/serve-site.mjs",
-      url: `http://localhost:${PORT}/E2E_monorepo/`,
+      url: `http://localhost:${PORT}/`,
       reuseExistingServer: !process.env.CI,
       env: { PORT: String(PORT) },
     },
@@ -51,7 +51,7 @@ export default defineConfig({
       ? [
           {
             command: "node scripts/serve-site.mjs",
-            url: `http://localhost:${ZERO_PORT}/E2E_monorepo/`,
+            url: `http://localhost:${ZERO_PORT}/`,
             reuseExistingServer: !process.env.CI,
             env: { PORT: String(ZERO_PORT), SITE_DIR: "dist/site-zero" },
           },
@@ -74,7 +74,7 @@ export default defineConfig({
             name: "zero-fallback",
             use: {
               ...devices["Desktop Chrome"],
-              baseURL: `http://localhost:${ZERO_PORT}/E2E_monorepo/`,
+              baseURL: `http://localhost:${ZERO_PORT}/`,
             },
             testMatch: /zero-fallback\.spec/,
           },

@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-const ORIGIN = "https://ryushin01.github.io";
+const ORIGIN = "https://eversync-ryushin01.pages.dev";
 const APPS = [
-  ["", "/E2E_monorepo/"],
-  ["owner/", "/E2E_monorepo/owner/"],
-  ["picking/", "/E2E_monorepo/picking/"],
-  ["admin/", "/E2E_monorepo/admin/"],
+  ["", "/"],
+  ["owner/", "/owner/"],
+  ["picking/", "/picking/"],
+  ["admin/", "/admin/"],
 ] as const;
 
 test.describe("SEO 기초", () => {
@@ -39,11 +39,11 @@ test.describe("SEO 기초", () => {
     test(`${url}: title·description·canonical·OG 메타`, async ({ request }) => {
       // JS를 돌리기 전 HTML 그대로(크롤러가 처음 보는 모양)
       const html = await (await request.get(path)).text();
-      expect(html).toMatch(/<title>[^<]+ · E2E<\/title>/);
+      expect(html).toMatch(/<title>[^<]+ · EverSync<\/title>/);
       expect(html).toMatch(/<meta\s+name="description"\s+content="[^"]{20,}"/);
       expect(html).toContain(`<link rel="canonical" href="${ORIGIN}${url}">`);
       expect(html).toContain(`<meta property="og:url" content="${ORIGIN}${url}">`);
-      expect(html).toContain(`content="${ORIGIN}/E2E_monorepo/og-image.png"`);
+      expect(html).toContain(`content="${ORIGIN}/og-image.png"`);
     });
   }
 
@@ -60,8 +60,8 @@ test.describe("SEO 기초", () => {
     const data: unknown = JSON.parse(text ?? "");
     expect(data).toMatchObject({
       "@type": "WebSite",
-      name: "E2E",
-      url: `${ORIGIN}/E2E_monorepo/`,
+      name: "EverSync",
+      url: `${ORIGIN}/`,
       inLanguage: "ko",
       description: expect.stringMatching(/.{10,}/),
     });

@@ -2,6 +2,22 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.4.0 - 2026-12-05
+
+### 변경
+
+- 서비스 이름을 E2E에서 **EverSync(에버싱크)**로 바꿈: 화면 제목·`<title>`·메타·OG·대체 텍스트, 첫 화면 큰 제목(End to End → Ever Sync), 패키지 범위(`@e2e/*` → `@eversync/*`), 저장소 이름(`E2E_monorepo` → `EverSync_monorepo`)
+- 로고를 팬케이크 일러스트에서 파란 무한대 표시(`libs/ui/src/brand/logo.svg`)로 바꾸고 크기별 WebP·PNG, 파비콘(16·32·48), 앱 아이콘, OG 이미지(1200×630)를 그 SVG로 다시 만듦
+- 프라이머리 컬러(신호색 `signal`)를 노랑 `#f4e04d`에서 로고의 파랑 `#00a6ed`로 바꿈(바탕 대비 7.4:1, 그 위 글자 7.4:1)
+- 배포를 GitHub Pages(`/E2E_monorepo/` 하위 경로)에서 Cloudflare Pages(https://eversync-ryushin01.pages.dev/, 도메인 루트)로 옮김. `deploy.yml`이 빌드·HTML 검사 뒤 `wrangler pages deploy`로 올리고, 보안·캐시 헤더는 `deploy/_headers`
+- `VITE_SITE_BASE` 기본값을 `/`로, `VITE_SITE_ORIGIN` 기본값을 Pages 주소로 바꿈
+- 로고 이미지는 `?no-inline`으로 가져와 늘 파일로 둠(새 로고의 160px WebP가 4KB보다 작아 JS에 base64로 들어가 앱마다 번들이 약 3KB 커지던 것을 막음)
+
+### 제거
+
+- 팬케이크 일러스트 원본(`logo-original.jpg`)과 첫 화면 바닥글·README의 Vecteezy 저작자 표기
+- GitHub Pages 워크플로(`pages.yml`)와 쓰지 않던 Netlify 설정(`netlify.toml`)
+
 ## 1.3.5 - 2026-12-05
 
 ### 보안

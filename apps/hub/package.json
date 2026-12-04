@@ -1,6 +1,6 @@
 {
-  "name": "@e2e/hub",
-  "version": "1.3.5",
+  "name": "@eversync/hub",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,9 +12,9 @@
     "lint:fsd": "steiger ./src"
   },
   "dependencies": {
-    "@e2e/data": "workspace:*",
-    "@e2e/domain": "workspace:*",
-    "@e2e/ui": "workspace:*",
+    "@eversync/data": "workspace:*",
+    "@eversync/domain": "workspace:*",
+    "@eversync/ui": "workspace:*",
     "@emotion/react": "^11.14.0",
     "lucide-react": "^1.77.0",
     "react": "^19.3.1",

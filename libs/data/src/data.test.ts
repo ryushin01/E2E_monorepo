@@ -1,4 +1,4 @@
-import { addDays, summarizePicking } from "@e2e/domain";
+import { addDays, summarizePicking } from "@eversync/domain";
 import { describe, expect, it } from "vitest";
 
 import { reduce } from "./reducer";

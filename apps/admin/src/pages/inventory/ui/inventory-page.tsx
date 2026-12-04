@@ -1,7 +1,13 @@
-import { ingredientOf } from "@e2e/data";
-import { useAppState } from "@e2e/data/react";
-import { expiryLabel, expiryStatus, formatAmount, localToday, sortByExpiry } from "@e2e/domain";
-import { dataTable, ExpiryBadge, PageHeading, TableScroll, usePageTitle } from "@e2e/ui";
+import { ingredientOf } from "@eversync/data";
+import { useAppState } from "@eversync/data/react";
+import {
+  expiryLabel,
+  expiryStatus,
+  formatAmount,
+  localToday,
+  sortByExpiry,
+} from "@eversync/domain";
+import { dataTable, ExpiryBadge, PageHeading, TableScroll, usePageTitle } from "@eversync/ui";
 
 import { ReceiveLotForm } from "./receive-lot-form";
 

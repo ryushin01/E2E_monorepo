@@ -1,4 +1,4 @@
-import { colors, fonts, TOUCH } from "@e2e/ui/tokens";
+import { colors, fonts, TOUCH } from "@eversync/ui/tokens";
 import { Platform, StyleSheet } from "react-native";
 
 export { colors, TOUCH };

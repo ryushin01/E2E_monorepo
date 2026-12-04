@@ -1,6 +1,6 @@
 # Zero 연결 모드 (선택)
 
-공개 GitHub Pages 데모는 서버 없이 브라우저 저장소로 동작하며, 이 모드는 **켜지지 않습니다**. Zero(Rocicorp)는 상시 서버(zero-cache)와 Postgres가 필요해 로컬 Docker에서만 켜는 선택 기능입니다.
+공개 Cloudflare Pages 데모는 서버 없이 브라우저 저장소로 동작하며, 이 모드는 **켜지지 않습니다**. Zero(Rocicorp)는 상시 서버(zero-cache)와 Postgres가 필요해 로컬 Docker에서만 켜는 선택 기능입니다.
 
 ## 확인한 사실(zero.rocicorp.dev, `@rocicorp/zero` 1.12.0)
 
@@ -24,7 +24,7 @@ pnpm sync:down        # 정리(데이터 삭제)
 
 - `libs/data` `createSwitchableStore`: 앱이 쓰는 `AppStore` 인터페이스는 그대로 두고 안쪽 구현만 바꿈. 3초 안에 연결되면 Zero 어댑터, 아니면 기본 저장소로 남고 `role="status"`로 안내.
 - `libs/sync-zero`: 스키마(`orders` 테이블, 주문 전체는 `payload` jsonb), mutator(`orders.put`, zod 검증, 클라이언트에서 먼저 실행하고 API가 Postgres 트랜잭션으로 다시 실행), 질의(`orders.all`), 어댑터, API 서버.
-- 앱(점주·피킹·어드민)은 `import.meta.env.VITE_SYNC === "zero"`일 때만 `import("@e2e/sync-zero")`합니다. 꺼져 있으면 분기가 빌드에서 지워져 Zero 코드가 번들에 없고(기본 빌드에서 `rocicorp` 문자열 0건 확인), 앱별 JS 증가는 약 0.9 kB입니다.
+- 앱(점주·피킹·어드민)은 `import.meta.env.VITE_SYNC === "zero"`일 때만 `import("@eversync/sync-zero")`합니다. 꺼져 있으면 분기가 빌드에서 지워져 Zero 코드가 번들에 없고(기본 빌드에서 `rocicorp` 문자열 0건 확인), 앱별 JS 증가는 약 0.9 kB입니다.
 
 ## 기본 모드와의 차이와 한계
 

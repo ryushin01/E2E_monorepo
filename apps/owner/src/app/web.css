@@ -13,7 +13,7 @@ body,
   flex-direction: column;
 }
 :focus-visible {
-  outline: 2px solid #f4e04d;
+  outline: 2px solid #00a6ed;
   outline-offset: 3px;
 }
 .skip-link {
@@ -30,7 +30,7 @@ body,
   top: 12px;
 }
 
-/* 점주 앱 버튼(button.web.tsx). 웹 공용 Button(@e2e/ui)과 같은 모양 */
+/* 점주 앱 버튼(button.web.tsx). 웹 공용 Button(@eversync/ui)과 같은 모양 */
 .rn-btn {
   display: inline-flex;
   align-items: center;
@@ -55,8 +55,8 @@ body,
     border-color 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 .rn-btn:hover {
-  background: #f4e04d;
-  border-color: #f4e04d;
+  background: #00a6ed;
+  border-color: #00a6ed;
   color: #050608;
 }
 .rn-btn--compact {
@@ -111,5 +111,5 @@ body,
   border-bottom: 2px solid transparent;
 }
 .rn-tab[aria-selected="true"] span {
-  border-bottom-color: #f4e04d;
+  border-bottom-color: #00a6ed;
 }
