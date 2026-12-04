@@ -95,13 +95,13 @@ pnpm check        # CI와 같은 검사: lint · FSD · 서식 · 타입 · 단�
 
 ## 서드파티 고지
 
-| 자료                                        | 라이선스             | 출처                                                          |
-| ------------------------------------------- | -------------------- | ------------------------------------------------------------- |
-| Barlow Condensed(제목·버튼 글꼴)            | SIL OFL 1.1          | Jeremy Tribby, `@fontsource/barlow-condensed`                 |
-| PT Serif Italic(부제 글꼴)                  | SIL OFL 1.1          | ParaType, `@fontsource/pt-serif`                              |
-| Lucide 아이콘                               | ISC                  | `lucide-react`, `lucide-react-native`                         |
-| EverSync 로고(무한대 표시)·파비콘·OG 이미지 | 프로젝트 소유자 제공 | `libs/ui/src/brand/logo.svg`에서 크기별 이미지를 만듦         |
-| 디자인 레퍼런스                             | 사용 허락            | The Last Reviews — Amnistie internationale Canada francophone |
+| 자료                                        | 라이선스    | 출처                                                          |
+| ------------------------------------------- | ----------- | ------------------------------------------------------------- |
+| Barlow Condensed(제목·버튼 글꼴)            | SIL OFL 1.1 | Jeremy Tribby, `@fontsource/barlow-condensed`                 |
+| PT Serif Italic(부제 글꼴)                  | SIL OFL 1.1 | ParaType, `@fontsource/pt-serif`                              |
+| Lucide 아이콘                               | ISC         | `lucide-react`, `lucide-react-native`                         |
+| EverSync 로고(무한대 표시)·파비콘·OG 이미지 | 직접 제작   | `libs/ui/src/brand/logo.svg`에서 크기별 이미지를 만듦         |
+| 디자인 레퍼런스                             | 사용 허락   | The Last Reviews — Amnistie internationale Canada francophone |
 
 한글은 시스템 글꼴(Apple SD Gothic Neo, Noto Sans KR 등)로 보입니다. 공유 미리보기(OG·트위터 카드)는 1200×630 `og-image.png`(EverSync 로고 + EverSync + 한 줄 소개)를 씁니다.
 
