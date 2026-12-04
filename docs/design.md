@@ -34,7 +34,7 @@
 
 ## 로고
 
-- 파란 무한대 표시(`libs/ui/src/brand/logo.svg`, 32×32 viewBox, 짙은 둥근 사각형 `#111214` 위 `#00a6ed`). 프로젝트 소유자가 제공한 SVG입니다.
+- 파란 무한대 표시(`libs/ui/src/brand/logo.svg`, 32×32 viewBox, 짙은 둥근 사각형 `#111214` 위 `#00a6ed`). 직접 만든 SVG입니다.
 - 파일: `logo-160/320/640.webp`(웹 `srcset`), `logo-640.png`(네이티브), `favicon.ico`(16·32·48, PNG를 묶은 ICO), `icon-512.png`·`apple-touch-icon.png`(모서리를 로고 바탕색 `#111214`로 꽉 채움), `og-image.png`(1200×630, 사이트 바탕 위 로고 + EverSync + 한 줄 소개, 위의 짧은 줄은 프라이머리 `#00a6ed`).
 - 다시 만들 때: `logo.svg`를 sharp로 크기별 래스터로 바꾸고(ICO는 16·32·48 PNG를 묶음), OG는 Playwright로 HTML을 찍어 만듭니다(제목 Barlow Condensed 600, 소개 명조). 같은 이름으로 바꾸면 웹·점주 앱·파비콘·OG가 모두 따라 바뀝니다.
 - 대체 텍스트는 "EverSync". 머리글처럼 옆에 "EverSync" 글자가 있으면 장식(`alt=""`)으로 둡니다.

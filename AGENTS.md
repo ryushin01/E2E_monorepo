@@ -17,7 +17,7 @@
 - `libs/ui`: 디자인 토큰(`@eversync/ui/tokens`, RN과 공용), 웹 공통 컴포넌트(Emotion), 글꼴(`@eversync/ui/fonts.css`), 로고·파비콘·OG 이미지(`src/brand/` 한 폴더, `@eversync/ui/brand`), 브랜드 Vite 플러그인(`eversyncBrand`: 파비콘·아이콘 링크와 OG·트위터 메타, `@eversync/ui/vite`)
 - `apps/hub`(4200) · `apps/owner`(4201, RN) · `apps/picking`(4202) · `apps/admin`(4203). 앱 안은 Feature-Sliced Design(`app → pages → widgets → features → entities → shared`)이고 Steiger(`pnpm lint:fsd`)가 검사합니다. 한 페이지에서만 쓰는 UI는 그 페이지 슬라이스에 둡니다.
 - 점주 앱: 화면은 React Native 컴포넌트로 쓰고, 웹 데모는 Vite에서 `react-native` → `react-native-web` 별칭으로 빌드합니다. 웹에서 HTML이 어긋나는 부분(버튼·탭·로고·아이콘)은 `*.web.tsx` 플랫폼 파일로 나눕니다. 네이티브 진입점은 `apps/owner/index.native.tsx`(Metro 설정·기기 빌드는 아직 없음).
-- 로고는 파란 무한대 표시(`libs/ui/src/brand/logo.svg`, 프로젝트 소유자 제공)입니다. 그 SVG에서 만든 `logo-160/320/640.webp`·`logo-640.png`, `favicon.ico`(16·32·48), `icon-512.png`·`apple-touch-icon.png`(로고 바탕색으로 꽉 채움), `og-image.png`(1200×630)를 같은 폴더에 둡니다. 웹·점주 앱·플러그인이 모두 이 폴더에서만 읽습니다. 바꾸는 방법은 `docs/design.md`의 "로고"를 봅니다. 대체 텍스트는 "EverSync"이고, 옆에 "EverSync" 글자가 있으면 장식(`alt=""`)입니다. 프라이머리 컬러는 로고의 `#00a6ed`(토큰 `signal`)입니다.
+- 로고는 파란 무한대 표시(`libs/ui/src/brand/logo.svg`, 직접 제작)입니다. 그 SVG에서 만든 `logo-160/320/640.webp`·`logo-640.png`, `favicon.ico`(16·32·48), `icon-512.png`·`apple-touch-icon.png`(로고 바탕색으로 꽉 채움), `og-image.png`(1200×630)를 같은 폴더에 둡니다. 웹·점주 앱·플러그인이 모두 이 폴더에서만 읽습니다. 바꾸는 방법은 `docs/design.md`의 "로고"를 봅니다. 대체 텍스트는 "EverSync"이고, 옆에 "EverSync" 글자가 있으면 장식(`alt=""`)입니다. 프라이머리 컬러는 로고의 `#00a6ed`(토큰 `signal`)입니다.
 
 ## 3. 설치·개발 명령
 
