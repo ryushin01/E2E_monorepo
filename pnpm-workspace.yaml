@@ -7,3 +7,21 @@ allowBuilds:
   # Zero 클라이언트·서버 어댑터만 쓰고 zero-cache는 Docker로 돌리므로 네이티브 빌드는 하지 않음
   "@rocicorp/zero-sqlite3": false
   protobufjs: false
+minimumReleaseAgeExclude:
+  - "@nx/nx-darwin-arm64@24.1.1"
+  - "@nx/nx-darwin-x64@24.1.1"
+  - "@nx/nx-freebsd-x64@24.1.1"
+  - "@nx/nx-linux-arm-gnueabihf@24.1.1"
+  - "@nx/nx-linux-arm64-gnu@24.1.1"
+  - "@nx/nx-linux-arm64-musl@24.1.1"
+  - "@nx/nx-linux-x64-gnu@24.1.1"
+  - "@nx/nx-linux-x64-musl@24.1.1"
+  - "@nx/nx-win32-arm64-msvc@24.1.1"
+  - "@nx/nx-win32-x64-msvc@24.1.1"
+  - nx@24.1.1
+overrides:
+  "cross-spawn@>=7 <7.1.0": ^7.1.0
+  # gcp-metadata가 gaxios 7.1.3에 고정 — 7.3.1부터 rimraf(glob 10)를 쓰지 않음
+  "gaxios@>=7 <7.3.1": ^7.3.1
+  # cloudevents(@rocicorp/zero)는 require("uuid").v4만 씀
+  "uuid@<11.1.1": ^11.1.1
