@@ -11,6 +11,7 @@
 - 프라이머리 컬러(신호색 `signal`)를 노랑 `#f4e04d`에서 로고의 파랑 `#00a6ed`로 바꿈(바탕 대비 7.4:1, 그 위 글자 7.4:1)
 - 배포를 GitHub Pages(`/E2E_monorepo/` 하위 경로)에서 Cloudflare Pages(https://eversync-ryushin01.pages.dev/, 도메인 루트)로 옮김. `deploy.yml`이 빌드·HTML 검사 뒤 `wrangler pages deploy`로 올리고, 보안·캐시 헤더는 `deploy/_headers`
 - `VITE_SITE_BASE` 기본값을 `/`로, `VITE_SITE_ORIGIN` 기본값을 Pages 주소로 바꿈
+- 로고 이미지는 `?no-inline`으로 가져와 늘 파일로 둠(새 로고의 160px WebP가 4KB보다 작아 JS에 base64로 들어가 앱마다 번들이 약 3KB 커지던 것을 막음)
 
 ### 제거
 

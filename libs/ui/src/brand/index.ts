@@ -3,11 +3,12 @@
  * 크기별 이미지(logo-160/320/640.webp, logo-640.png)와 파비콘·앱 아이콘·OG 이미지를
  * 이 폴더에서만 만들어 둡니다. 웹·점주 앱(RN)·파비콘 플러그인이 모두 여기서 읽습니다.
  * 로고를 바꾸려면 이 폴더의 파일만 바꾸면 됩니다(만드는 방법은 docs/design.md).
+ * 4KB보다 작은 이미지는 Vite가 JS에 base64로 넣어 번들이 커지므로 ?no-inline으로 늘 파일로 둡니다.
  */
-import logo160 from "./logo-160.webp";
-import logo320 from "./logo-320.webp";
-import logo640 from "./logo-640.webp";
-import logoPng from "./logo-640.png";
+import logo160 from "./logo-160.webp?no-inline";
+import logo320 from "./logo-320.webp?no-inline";
+import logo640 from "./logo-640.webp?no-inline";
+import logoPng from "./logo-640.png?no-inline";
 
 export interface LogoSource {
   src: string;
