@@ -2,6 +2,16 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.3.5 - 2026-12-05
+
+### 보안
+
+- nx 24.0.6 → 24.1.1(minimatch 10.2.5 → 11.0.8, GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4)
+- `pnpm-workspace.yaml`의 `overrides`로 하위 의존성을 올림
+  - cross-spawn 7.0.6 → 7.1.2(GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh)
+  - gaxios 7.1.3 → 7.3.1: rimraf 5·glob 10.5.0 의존이 빠짐(GHSA-3g3m-2fjr-6pw4)
+  - uuid 8.3.2 → 11.1.1(cloudevents, GHSA-w5hq-g745-h8pq)
+
 ## 1.3.4 - 2026-11-27
 
 ### 추가

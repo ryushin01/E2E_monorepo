@@ -1,6 +1,6 @@
 {
   "name": "@e2e/sync-zero",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "private": true,
   "type": "module",
   "description": "Zero(Rocicorp) 연결 모드: 스키마·mutator·저장소 어댑터. 앱은 동적 import로만 불러옴",
