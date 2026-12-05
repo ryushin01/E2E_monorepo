@@ -1,7 +1,7 @@
 # EverSync(에버싱크) - 발주에서 정산까지
 
-[![CI](https://github.com/ryushin01/EverSync_monorepo/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/EverSync_monorepo/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.4.0-00a6ed)
+[![CI](https://github.com/ryushin01/EverSync_monorepo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/EverSync_monorepo/actions/workflows/ci.yml)
+![version](https://img.shields.io/badge/version-1.4.1-00a6ed)
 
 식당이 내일 팔 메뉴 수를 넣으면 레시피로 필요한 식자재 양을 계산하고, 영업일까지 유통기한이 남은 재고를 뺀 만큼 발주합니다. 그 발주가 **창고 피킹 → 출고 → 납품 검수 → 정산**까지 끊기지 않고 이어지는, 점주·창고·유통사를 하나로 잇는 서비스입니다.
 
@@ -112,4 +112,9 @@ pnpm check        # CI와 같은 검사: lint · FSD · 서식 · 타입 · 단�
 - [docs/demo-offline.md](docs/demo-offline.md): 데모 모드와 오프라인 동작
 - [docs/quality.md](docs/quality.md): 품질 검사(커버리지·시각 회귀·성능 예산·접근성)와 CI
 - [docs/design.md](docs/design.md): 디자인 토큰과 접근성
+- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): 개발 준비·명령·규칙 요약
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Cloudflare Pages 배포·되돌리기
+- [docs/RUNBOOK.md](docs/RUNBOOK.md): 운영 매뉴얼
+- [docs/adr/](docs/adr/): 주요 결정 기록
+- [ROADMAP.md](ROADMAP.md) · [SECURITY.md](SECURITY.md)
 - [CHANGELOG.md](CHANGELOG.md): 버전 기록
