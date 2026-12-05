@@ -1,6 +1,6 @@
 {
   "name": "@eversync/data",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "type": "module",
   "description": "브라우저 저장소 기반 상태·리듀서·데모 시드",

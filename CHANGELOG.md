@@ -2,6 +2,20 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.4.1 - 2026-12-05
+
+### 추가
+
+- Husky + lint-staged: 커밋 전에 스테이징된 파일에만 ESLint(--fix)·Stylelint(--fix)·Prettier를 실행(`prepare` 스크립트로 설치, 실패해도 설치는 계속)
+- Stylelint(`stylelint-config-standard`)와 `pnpm lint:css`. `pnpm check static`(CI)에 포함
+- `SECURITY.md`, `ROADMAP.md`, `docs/DEVELOPMENT.md`·`DEPLOYMENT.md`·`RUNBOOK.md`, `docs/adr/001`, PR 템플릿
+
+### 변경
+
+- 기존 CSS(`apps/owner/src/app/web.css`)의 형식 위반을 고침(빈 줄, `rgb()` 색 표기 등). BEM 클래스 이름과 `@import "…"` 문자열 표기는 허용
+- README CI 배지가 main 기준으로 보이게 함
+- `docs/architecture.md`의 `VITE_SITE_BASE` 기본값을 실제 값(`/`)으로 바로잡음
+
 ## 1.4.0 - 2026-12-05
 
 ### 변경

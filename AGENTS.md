@@ -1,6 +1,6 @@
 # EverSync_monorepo — 에이전트 작업 안내
 
-이 파일은 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/architecture.md`, `docs/demo-offline.md`, `docs/quality.md`, `docs/design.md`, `CHANGELOG.md`에 있습니다.
+이 파일은 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/architecture.md`, `docs/demo-offline.md`, `docs/quality.md`, `docs/design.md`, `CHANGELOG.md`에 있습니다. 개발·운영 문서: `docs/DEVELOPMENT.md`·`DEPLOYMENT.md`·`RUNBOOK.md`, 결정 기록 `docs/adr/`, 로드맵 `ROADMAP.md`, 보안 `SECURITY.md`.
 
 ## 1. 프로젝트 개요
 
@@ -31,6 +31,7 @@
 | 명령                                | 내용                                                                                                        |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `pnpm lint` / `pnpm lint:fsd`       | ESLint(경고 0, jsx-a11y·react-hooks·`as` 금지) / Steiger(FSD)                                               |
+| `pnpm lint:css`                     | Stylelint(CSS, `stylelint.config.mjs`)                                                                      |
 | `pnpm format:check`                 | Prettier                                                                                                    |
 | `pnpm typecheck` / `pnpm test`      | 프로젝트마다 `tsc` / Vitest + 커버리지 기준(로직 계층 80%, 그 밖은 기준선)                                  |
 | `pnpm build` / `pnpm validate:html` | 사이트 빌드 / 빌드한 HTML을 html-validate(`.htmlvalidate.json`)로 검사                                      |
@@ -47,7 +48,7 @@
 
 ## 5. 코드 스타일
 
-- Prettier(`.prettierrc`): 너비 100, 큰따옴표, 세미콜론, trailing comma all
+- Prettier(`.prettierrc`): 너비 100, 큰따옴표, 세미콜론, trailing comma all. CSS는 Stylelint(`stylelint-config-standard`). pre-commit(husky)이 스테이징 파일에만 lint-staged(eslint --fix, stylelint --fix, prettier)를 돌립니다.
 - TypeScript strict(`noUncheckedIndexedAccess` 포함). `any`·`as` 단언(`as const`만 허용)·`@ts-ignore` 금지. 외부 입력(브라우저 저장소, 주소의 검색 값, 폼)은 zod로 검증합니다(`appStateSchema`, 어드민 `/orders?status=`, 주문 상세 `/order?id=`, 입고 폼).
 - 정적 호스팅에서 새로 고쳐도 열리도록 화면 경로는 고정 경로만 씁니다(바뀌는 값은 `?id=` 같은 검색 값). 새 화면 경로를 만들면 `scripts/assemble-site.mjs`의 경로 목록에 더합니다(그 경로에 `index.html` 복사본을 만듦).
 - 상태 변경은 모두 `store.dispatch(action)` → 순수 리듀서로 합니다. 규칙 위반은 `DomainError` 메시지로 돌려 화면에 보여 줍니다.

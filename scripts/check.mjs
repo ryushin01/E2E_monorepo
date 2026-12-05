@@ -76,6 +76,7 @@ function chromePath() {
 for (const stage of stages) {
   if (stage === "static") {
     run("ESLint", "pnpm", ["lint"]);
+    run("Stylelint", "pnpm", ["lint:css"]);
     run("Prettier", "pnpm", ["format:check"]);
     run("Steiger·타입·Vitest(커버리지)", "pnpm", [
       "exec",

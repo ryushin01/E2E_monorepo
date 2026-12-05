@@ -24,7 +24,7 @@ scripts/     사이트 조립(assemble-site.mjs: 앱 합치기·화면 경로별
 
 ## 주소
 
-- 사이트 하위 경로 `VITE_SITE_BASE`(기본 `/EverSync_monorepo/`) 아래에 첫 화면, `owner/`, `picking/`, `admin/`이 있습니다. 각 앱의 Vite `base`와 라우터 `basepath`가 이 값에서 나옵니다(`appBase()`).
+- 사이트 하위 경로 `VITE_SITE_BASE`(기본 `/`) 아래에 첫 화면, `owner/`, `picking/`, `admin/`이 있습니다. 각 앱의 Vite `base`와 라우터 `basepath`가 이 값에서 나옵니다(`appBase()`).
 - 화면 경로: 점주 `/`·`/stock`·`/orders`, 피킹 `/`·`/order?id=`, 어드민 `/`·`/orders?status=`·`/order?id=`·`/inventory`·`/settlements`. 검색 값은 zod로 검증합니다.
 
 ## 데이터 흐름
